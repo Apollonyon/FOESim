@@ -164,15 +164,16 @@ func buildPrecomputedRegions(sc Scenario) []precomputedRegion {
 	return out
 }
 
-func simulateRegionForecastRun(
+func simulateRegionForecastVotes(
 	pre precomputedRegion,
 	temperature float64,
 	swing float64,
 	tactical float64,
+	splitTicket float64,
 	seed int64,
 	shock nationalRunShock,
 	nationalShift map[string]float64,
-) (votes map[string]int, seats map[string]int, districtWinners map[string]string) {
+) (votes map[string]int, districtVotes map[string]map[string]int, districtFirstVotes map[string]map[string]int, eligible int) {
 	r := pre.region
 	parties := applyNationalAppealShifts(pre.partiesWithBonus, r.Bloc, shock, nationalShift, swing)
 	units := pre.units
@@ -230,7 +231,6 @@ func simulateRegionForecastRun(
 	}
 
 	votes = make(map[string]int, len(parties))
-	var districtVotes map[string]map[string]int
 	if r.DistrictSeats > 0 {
 		districtVotes = make(map[string]map[string]int, len(pre.sortedDistrictIDs))
 	}
@@ -283,6 +283,7 @@ func simulateRegionForecastRun(
 
 		for gi, g := range r.Groups {
 			pop := float64(g.Population) * tilts[gi] * norm * u.Weight
+			eligible += int(math.Round(pop))
 			effTurnout := math.Max(0.0, math.Min(1.0, g.Turnout*unitTurnoutMult*turnoutNoise*groupTurnoutMult[gi]))
 			voters := pop * effTurnout
 			for partyID, share := range groupShares[gi] {
@@ -301,7 +302,7 @@ func simulateRegionForecastRun(
 	}
 
 	if tactical > 0 && !isNonFinite(tactical) {
-		if r.DistrictSeats > 0 {
+		if r.DistrictSeats > 0 && splitTicket <= 0 {
 			var fallback []tacticalTransfer
 			if len(nonDistrictVotes) > 0 && (r.Method == MethodFPTP || r.Threshold > 0) {
 				fallback = computeTacticalTransfers(votes, parties, r.Method, r.Threshold, tactical)
@@ -331,7 +332,36 @@ func simulateRegionForecastRun(
 		}
 	}
 
-	seats, districtWinners = allocateRegionSeatsWithDistricts(votes, districtVotes, r, pre.effectiveParties, pre.sortedDistrictIDs)
+	if splitTicket > 0 && r.DistrictSeats > 0 {
+		effSplit := math.Max(splitTicket, tactical)
+		districtFirstVotes = make(map[string]map[string]int, len(districtVotes))
+		for _, did := range pre.sortedDistrictIDs {
+			dv := districtVotes[did]
+			if len(dv) == 0 {
+				continue
+			}
+			districtFirstVotes[did] = ComputeSplitTicketFirstVotes(dv, parties, effSplit)
+		}
+	}
+	return votes, districtVotes, districtFirstVotes, eligible
+}
+
+func simulateRegionForecastRun(
+	pre precomputedRegion,
+	temperature float64,
+	swing float64,
+	tactical float64,
+	seed int64,
+	shock nationalRunShock,
+	nationalShift map[string]float64,
+) (votes map[string]int, seats map[string]int, districtWinners map[string]string) {
+	votes, districtVotes, _, elig := simulateRegionForecastVotes(pre, temperature, swing, tactical, 0, seed, shock, nationalShift)
+	r := pre.region
+	if r.DistrictSeats <= 0 && r.Method == MethodRunoff {
+		seats, _ = AllocateRunoff(votes, r.Seats, elig, pre.effectiveParties, r.Runoff, temperature)
+		return votes, seats, nil
+	}
+	seats, districtWinners = allocateRegionSeatsWithTemp(votes, districtVotes, r, pre.effectiveParties, pre.sortedDistrictIDs, temperature)
 	return votes, seats, districtWinners
 }
 
@@ -396,12 +426,95 @@ func RunForecast(ctx context.Context, sc Scenario, cfg ForecastConfig) (Forecast
 	shockKeys := collectNationalShockKeys(sc.Regions, sc.Parties)
 	blocs := collectBlocs(sc.Regions)
 
-	baseRegSeats := make(map[string]map[string]int, len(preRegions))
-	for ri, pre := range preRegions {
-		_, seats, _ := simulateRegionForecastRun(pre, cfg.Temperature, 0, cfg.Tactical, cfg.BaseSeed+int64(ri), nationalRunShock{}, cfg.NationalShift)
-		baseRegSeats[pre.region.ID] = seats
+	usesNational := sc.Rules.Mode != NationalModeNone
+	evalFullRun := func(runSeed int64, swing float64, shock nationalRunShock) (singleRunOutcome, bool) {
+		regSeatsMap := make(map[string]map[string]int, len(preRegions))
+		regSeatsSlice := make([]map[string]int, len(preRegions))
+		regWinnersSlice := make([][]string, len(preRegions))
+		distWinnersSlice := make([]map[string]string, len(preRegions))
+
+		if !usesNational {
+			for ri, pre := range preRegions {
+				if ctx.Err() != nil {
+					return singleRunOutcome{}, false
+				}
+				votes, seats, distW := simulateRegionForecastRun(pre, cfg.Temperature, swing, cfg.Tactical, runSeed+int64(ri), shock, cfg.NationalShift)
+				regSeatsMap[pre.region.ID] = seats
+				regSeatsSlice[ri] = seats
+				regWinnersSlice[ri] = winningParties(votes, seats, pre.effectiveParties)
+				distWinnersSlice[ri] = distW
+			}
+			return singleRunOutcome{
+				euSeats:         sc.AggregateEUSeats(regSeatsMap),
+				regionSeats:     regSeatsSlice,
+				regionWinners:   regWinnersSlice,
+				districtWinners: distWinnersSlice,
+			}, true
+		}
+
+		regVotesMap := make(map[string]map[string]int, len(preRegions))
+		distFirstMap := make(map[string]map[string]map[string]int, len(preRegions))
+		eligSlice := make([]int, len(preRegions))
+		for ri, pre := range preRegions {
+			if ctx.Err() != nil {
+				return singleRunOutcome{}, false
+			}
+			votes, distV, distFirst, elig := simulateRegionForecastVotes(pre, cfg.Temperature, swing, cfg.Tactical, sc.Rules.SplitTicket, runSeed+int64(ri), shock, cfg.NationalShift)
+			regVotesMap[pre.region.ID] = votes
+			eligSlice[ri] = elig
+			srcDist := distFirst
+			if len(srcDist) == 0 {
+				srcDist = distV
+			}
+			if len(srcDist) > 0 {
+				distFirstMap[pre.region.ID] = srcDist
+				dw := make(map[string]string, len(srcDist))
+				for did, dv := range srcDist {
+					for pid := range allocateFPTP(dv, 1) {
+						dw[did] = pid
+					}
+				}
+				distWinnersSlice[ri] = dw
+			}
+		}
+
+		if sc.Rules.Mode == NationalModeRunoff {
+			_, regRunoffs, regSeats := computeNationalRunoffOutcome(sc, regVotesMap, eligSlice, cfg.Temperature)
+			for ri, pre := range preRegions {
+				seats := regSeats[pre.region.ID]
+				regSeatsMap[pre.region.ID] = seats
+				regSeatsSlice[ri] = seats
+				v := regVotesMap[pre.region.ID]
+				if rr, ok := regRunoffs[pre.region.ID]; ok && len(rr.Round2Votes) > 0 {
+					v = rr.Round2Votes
+				}
+				regWinnersSlice[ri] = winningParties(v, seats, pre.effectiveParties)
+			}
+			return singleRunOutcome{
+				euSeats:         sc.AggregateEUSeats(regSeatsMap),
+				regionSeats:     regSeatsSlice,
+				regionWinners:   regWinnersSlice,
+				districtWinners: distWinnersSlice,
+			}, true
+		}
+
+		res := AllocateNationalSeats(sc, regVotesMap, distFirstMap, nil)
+		for ri, pre := range preRegions {
+			seats := res.RegionSeats[pre.region.ID]
+			regSeatsMap[pre.region.ID] = seats
+			regSeatsSlice[ri] = seats
+			regWinnersSlice[ri] = winningParties(regVotesMap[pre.region.ID], seats, pre.effectiveParties)
+		}
+		return singleRunOutcome{
+			euSeats:         sc.AggregateEUSeats(regSeatsMap),
+			regionSeats:     regSeatsSlice,
+			regionWinners:   regWinnersSlice,
+			districtWinners: distWinnersSlice,
+		}, true
 	}
-	baseline := sc.AggregateEUSeats(baseRegSeats)
+
+	baseOut, _ := evalFullRun(cfg.BaseSeed, 0, nationalRunShock{})
+	baseline := baseOut.euSeats
 
 	outcomes := make([]singleRunOutcome, cfg.Runs)
 
@@ -422,28 +535,11 @@ func RunForecast(ctx context.Context, sc Scenario, cfg ForecastConfig) (Forecast
 				runSeed := cfg.BaseSeed + int64(idx)*forecastSeedStride
 				shock := computeNationalShock(runSeed, cfg.Swing, shockKeys, blocs)
 
-				regSeatsMap := make(map[string]map[string]int, len(preRegions))
-				regSeatsSlice := make([]map[string]int, len(preRegions))
-				regWinnersSlice := make([][]string, len(preRegions))
-				distWinnersSlice := make([]map[string]string, len(preRegions))
-
-				for ri, pre := range preRegions {
-					if ctx.Err() != nil {
-						return
-					}
-					votes, seats, distW := simulateRegionForecastRun(pre, cfg.Temperature, cfg.Swing, cfg.Tactical, runSeed+int64(ri), shock, cfg.NationalShift)
-					regSeatsMap[pre.region.ID] = seats
-					regSeatsSlice[ri] = seats
-					regWinnersSlice[ri] = winningParties(votes, seats, pre.effectiveParties)
-					distWinnersSlice[ri] = distW
+				out, ok := evalFullRun(runSeed, cfg.Swing, shock)
+				if !ok {
+					return
 				}
-
-				outcomes[idx] = singleRunOutcome{
-					euSeats:         sc.AggregateEUSeats(regSeatsMap),
-					regionSeats:     regSeatsSlice,
-					regionWinners:   regWinnersSlice,
-					districtWinners: distWinnersSlice,
-				}
+				outcomes[idx] = out
 			}
 		}()
 	}
@@ -453,10 +549,7 @@ func RunForecast(ctx context.Context, sc Scenario, cfg ForecastConfig) (Forecast
 		return ForecastResult{}, err
 	}
 
-	totalSeats := 0
-	for _, r := range sc.Regions {
-		totalSeats += r.Seats
-	}
+	totalSeats := sc.TotalSeats()
 	majority := totalSeats/2 + 1
 
 	// Collect stable list of all parliament-level groups or parties.

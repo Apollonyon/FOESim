@@ -1,6 +1,17 @@
 {
-  "version": "0.2.3",
+  "version": "0.3.0",
   "entries": [
+    {
+      "version": "0.3.0",
+      "date": "2026-11-27",
+      "title": "Universal Electoral Systems Engine (Germany 2025 & France 2024)",
+      "notes": [
+        "Added National PR, two-vote MMP (fixed-size Zweitstimmendeckung & compensatory leveling seats), parallel mixed systems, Grundmandatsklausel (min direct mandates), and minority party threshold exemptions.",
+        "Added Two-Round / Runoff engine with Round 1 outright-majority rules, triangulaire qualification, Front Républicain tactical withdrawals (désistement), PolicyVec voter transfers, and a Round 1 / Round 2 map toggle.",
+        "Upgraded STV & added IRV (Ranked-Choice Voting) to ballot-level Droop-quota Gregory surplus transfers with ballot exhaustion and a round-by-round inspector trace.",
+        "Added Germany 2025 Bundestag (16 Länder, 299 Wahlkreise, 630 fixed seats calibrated to certified Feb 2025 Bundeswahlleiterin results) and France 2024 Assemblée Nationale (13 Régions, 539 metropolitan circonscriptions, 2-round runoffs calibrated to certified June 2024 results)."
+      ]
+    },
     {
       "version": "0.2.3",
       "date": "2026-11-27",

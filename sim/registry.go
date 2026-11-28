@@ -27,16 +27,12 @@ type ScenarioEntry struct {
 // Summary builds a lightweight ScenarioSummary for s under the given id.
 func (s Scenario) Summary(id string) ScenarioSummary {
 	meta := s.EffectiveMeta()
-	totalSeats := 0
-	for _, reg := range s.Regions {
-		totalSeats += reg.Seats
-	}
 	return ScenarioSummary{
 		ID:        id,
 		Name:      s.Name,
 		Title:     meta.Title,
 		SeatLabel: meta.SeatLabel,
-		Seats:     totalSeats,
+		Seats:     s.TotalSeats(),
 		Regions:   len(s.Regions),
 	}
 }

@@ -133,14 +133,16 @@
           </label>
 
           <label class="mini-field"
-            title="Override seat allocation rule across all regions (drops two-tier district splits; STV is a party-level approximation)">
+            title="Override seat allocation rule across all regions (drops national rules & two-tier district splits)">
             <span>System</span>
             <select id="method-select" aria-label="Electoral system override">
               <option value="">Native</option>
               <option value="sainte_lague">Sainte-Laguë</option>
               <option value="dhondt">D'Hondt</option>
               <option value="hare">Hare</option>
-              <option value="stv">STV (approx)</option>
+              <option value="stv">STV (Ballot)</option>
+              <option value="irv">IRV / Ranked</option>
+              <option value="runoff">Two-Round</option>
               <option value="fptp">FPTP</option>
             </select>
           </label>
@@ -191,6 +193,14 @@
                 title="Groups when zoomed out, regional parties when zoomed in">Auto</button>
               <button class="cm-btn" data-colormode="group">Groups</button>
               <button class="cm-btn" data-colormode="national">National</button>
+            </div>
+          </div>
+
+          <div id="ballot-view-row" class="sub-control-row hidden">
+            <span id="ballot-view-label" class="sub-label">Round</span>
+            <div class="segmented" role="group" aria-label="Ballot or round map view">
+              <button id="bv-primary-btn" class="bv-btn active" data-bview="primary">Round 2</button>
+              <button id="bv-secondary-btn" class="bv-btn" data-bview="secondary">Round 1</button>
             </div>
           </div>
 

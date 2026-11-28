@@ -15,6 +15,8 @@ const (
 	MethodHare        AllocationMethod = "hare"
 	MethodFPTP        AllocationMethod = "fptp"
 	MethodSTV         AllocationMethod = "stv"
+	MethodIRV         AllocationMethod = "irv"
+	MethodRunoff      AllocationMethod = "runoff"
 )
 
 type SeatAllocator interface {
@@ -22,22 +24,22 @@ type SeatAllocator interface {
 }
 type hareAllocator struct{}
 
-func (hareAllocator) Allocate(votes map[string]int, r Region, _ []Party) map[string]int {
-	return allocateHare(votes, r.Seats, r.Threshold)
+func (hareAllocator) Allocate(votes map[string]int, r Region, parties []Party) map[string]int {
+	return allocateHareWithParties(votes, r.Seats, r.Threshold, r.EffectiveParties(parties))
 }
 
 type dHondtAllocator struct{}
 
-func (dHondtAllocator) Allocate(votes map[string]int, r Region, _ []Party) map[string]int {
-	return allocateHighestAverages(votes, r.Seats, r.Threshold, func(seats int) float64 {
+func (dHondtAllocator) Allocate(votes map[string]int, r Region, parties []Party) map[string]int {
+	return allocateHighestAveragesWithParties(votes, r.Seats, r.Threshold, r.EffectiveParties(parties), func(seats int) float64 {
 		return float64(seats + 1)
 	})
 }
 
 type sainteLagueAllocator struct{}
 
-func (sainteLagueAllocator) Allocate(votes map[string]int, r Region, _ []Party) map[string]int {
-	return allocateHighestAverages(votes, r.Seats, r.Threshold, func(seats int) float64 {
+func (sainteLagueAllocator) Allocate(votes map[string]int, r Region, parties []Party) map[string]int {
+	return allocateHighestAveragesWithParties(votes, r.Seats, r.Threshold, r.EffectiveParties(parties), func(seats int) float64 {
 		return float64(2*seats + 1)
 	})
 }
@@ -54,6 +56,19 @@ func (stvAllocator) Allocate(votes map[string]int, r Region, parties []Party) ma
 	return allocateSTV(votes, r.Seats, r.EffectiveParties(parties))
 }
 
+type irvAllocator struct{}
+
+func (irvAllocator) Allocate(votes map[string]int, r Region, parties []Party) map[string]int {
+	return allocateIRV(votes, r.Seats, r.EffectiveParties(parties))
+}
+
+type runoffAllocator struct{}
+
+func (runoffAllocator) Allocate(votes map[string]int, r Region, parties []Party) map[string]int {
+	seats, _ := AllocateRunoff(votes, r.Seats, r.TotalPopulation(), r.EffectiveParties(parties), r.Runoff, 0.45)
+	return seats
+}
+
 func NewAllocator(method AllocationMethod) SeatAllocator {
 	switch method {
 	case MethodDHondt:
@@ -64,6 +79,10 @@ func NewAllocator(method AllocationMethod) SeatAllocator {
 		return fptpAllocator{}
 	case MethodSTV:
 		return stvAllocator{}
+	case MethodIRV:
+		return irvAllocator{}
+	case MethodRunoff:
+		return runoffAllocator{}
 	default:
 		return sainteLagueAllocator{}
 	}
@@ -96,6 +115,17 @@ func allocateRegionSeatsWithDistricts(
 	r Region,
 	parties []Party,
 	cachedDistricts []string,
+) (map[string]int, map[string]string) {
+	return allocateRegionSeatsWithTemp(regionVotes, districtVotes, r, parties, cachedDistricts, 0.45)
+}
+
+func allocateRegionSeatsWithTemp(
+	regionVotes map[string]int,
+	districtVotes map[string]map[string]int,
+	r Region,
+	parties []Party,
+	cachedDistricts []string,
+	temperature float64,
 ) (map[string]int, map[string]string) {
 	if r.DistrictSeats <= 0 {
 		return AllocateSeats(regionVotes, r, parties), nil
@@ -138,22 +168,73 @@ func allocateRegionSeatsWithDistricts(
 		}
 	}
 
+	effParties := r.EffectiveParties(parties)
 	for _, did := range districts {
 		dv := districtVotes[did]
 		if len(dv) == 0 {
 			continue
 		}
-		for pid, count := range allocateFPTP(dv, r.DistrictSeats) {
+		var dSeats map[string]int
+		switch r.Method {
+		case MethodRunoff:
+			dElig := estimateDistrictEligible(r, dv)
+			dSeats, _ = AllocateRunoff(dv, r.DistrictSeats, dElig, effParties, r.Runoff, temperature)
+		case MethodIRV:
+			dSeats = allocateIRV(dv, r.DistrictSeats, effParties)
+		case MethodSTV:
+			if r.DistrictSeats > 1 {
+				dSeats = allocateSTV(dv, r.DistrictSeats, effParties)
+			} else {
+				dSeats = allocateIRV(dv, r.DistrictSeats, effParties)
+			}
+		default:
+			dSeats = allocateFPTP(dv, r.DistrictSeats)
+		}
+		bestPid := ""
+		bestCount := 0
+		for pid, count := range dSeats {
 			if count > 0 {
 				totalSeats[pid] += count
-				districtWinners[did] = pid
+				if count > bestCount || (count == bestCount && (bestPid == "" || pid < bestPid)) {
+					bestCount = count
+					bestPid = pid
+				}
 			}
+		}
+		if bestPid != "" {
+			districtWinners[did] = bestPid
 		}
 	}
 	return totalSeats, districtWinners
 }
 
-func filterEligible(votes map[string]int, threshold float64) (map[string]int, int) {
+func estimateDistrictEligible(r Region, dv map[string]int) int {
+	totalCast := 0
+	for _, v := range dv {
+		if v > 0 {
+			totalCast += v
+		}
+	}
+	if totalCast == 0 {
+		return 0
+	}
+	// Estimate registered electorate from average group turnout (fallback 0.65).
+	totalPop := 0.0
+	expected := 0.0
+	for _, g := range r.Groups {
+		if g.Population > 0 {
+			totalPop += float64(g.Population)
+			expected += float64(g.Population) * g.Turnout
+		}
+	}
+	avgTurnout := 0.65
+	if totalPop > 0 && expected > 0 {
+		avgTurnout = math.Max(0.20, math.Min(0.98, expected/totalPop))
+	}
+	return int(math.Round(float64(totalCast) / avgTurnout))
+}
+
+func filterEligibleParties(votes map[string]int, threshold float64, parties []Party) (map[string]int, int) {
 	totalVotes := 0
 	for _, v := range votes {
 		if v > 0 {
@@ -164,11 +245,18 @@ func filterEligible(votes map[string]int, threshold float64) (map[string]int, in
 		return map[string]int{}, 0
 	}
 
+	exempt := make(map[string]bool)
+	for _, p := range parties {
+		if p.ExemptThreshold {
+			exempt[p.ID] = true
+		}
+	}
+
 	eligible := make(map[string]int)
 	eligibleVotes := 0
 	minVotes := threshold * float64(totalVotes)
 	for id, v := range votes {
-		if v > 0 && float64(v) >= minVotes {
+		if v > 0 && (float64(v) >= minVotes || exempt[id]) {
 			eligible[id] = v
 			eligibleVotes += v
 		}
@@ -186,10 +274,14 @@ func filterEligible(votes map[string]int, threshold float64) (map[string]int, in
 	return eligible, eligibleVotes
 }
 func allocateHighestAverages(votes map[string]int, totalSeats int, threshold float64, divisor func(seats int) float64) map[string]int {
+	return allocateHighestAveragesWithParties(votes, totalSeats, threshold, nil, divisor)
+}
+
+func allocateHighestAveragesWithParties(votes map[string]int, totalSeats int, threshold float64, parties []Party, divisor func(seats int) float64) map[string]int {
 	if totalSeats <= 0 || len(votes) == 0 {
 		return map[string]int{}
 	}
-	eligible, _ := filterEligible(votes, threshold)
+	eligible, _ := filterEligibleParties(votes, threshold, parties)
 	if len(eligible) == 0 {
 		return map[string]int{}
 	}
@@ -211,10 +303,14 @@ func allocateHighestAverages(votes map[string]int, totalSeats int, threshold flo
 }
 
 func allocateHare(votes map[string]int, totalSeats int, threshold float64) map[string]int {
+	return allocateHareWithParties(votes, totalSeats, threshold, nil)
+}
+
+func allocateHareWithParties(votes map[string]int, totalSeats int, threshold float64, parties []Party) map[string]int {
 	if totalSeats <= 0 || len(votes) == 0 {
 		return map[string]int{}
 	}
-	eligible, eligibleVotes := filterEligible(votes, threshold)
+	eligible, eligibleVotes := filterEligibleParties(votes, threshold, parties)
 	if len(eligible) == 0 {
 		return map[string]int{}
 	}

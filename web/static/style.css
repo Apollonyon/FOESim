@@ -2731,3 +2731,174 @@ html[data-theme="dark"] .editor-error {
     height: 28px;
   }
 }
+
+/* v0.3.0 Universal Electoral Systems Inspector UI */
+.inspector-banner {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 6px 9px;
+  border-radius: 7px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--hud-hairline);
+  color: var(--text);
+  margin-bottom: 4px;
+}
+
+.inspector-banner-warn {
+  background: rgba(245, 158, 11, 0.14);
+  border-color: rgba(245, 158, 11, 0.42);
+  color: #b45309;
+}
+
+html[data-theme="dark"] .inspector-banner-warn {
+  color: #fcd34d;
+}
+
+.inspector-subhead {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 4px 0 2px;
+}
+
+.inspector-details {
+  margin-top: 8px;
+  border: 1px solid var(--hud-hairline);
+  border-radius: 8px;
+  padding: 6px 8px;
+  background: var(--surface-subtle);
+}
+
+.inspector-details > summary {
+  cursor: pointer;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text);
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.inspector-details > summary::after {
+  content: '▾';
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.inspector-details[open] > summary::after {
+  content: '▴';
+}
+
+.inspector-details[open] > summary {
+  margin-bottom: 8px;
+}
+
+.transfer-list {
+  margin-top: 8px;
+  padding-top: 6px;
+  border-top: 1px solid var(--hud-hairline);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.transfer-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11px;
+  color: var(--text);
+}
+
+.transfer-flow {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.stv-trace-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.stv-round-card {
+  border: 1px solid var(--hud-hairline);
+  border-radius: 6px;
+  padding: 6px 7px;
+  background: var(--select-bg);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.stv-round-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+  font-size: 10px;
+}
+
+.stv-pill {
+  font-size: 10px;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: var(--surface-subtle);
+  color: var(--muted);
+}
+
+.stv-pill-elected {
+  background: rgba(16, 185, 129, 0.16);
+  color: #047857;
+}
+
+html[data-theme="dark"] .stv-pill-elected {
+  color: #6ee7b7;
+}
+
+.stv-pill-elim {
+  background: rgba(239, 68, 68, 0.14);
+  color: #b91c1c;
+}
+
+html[data-theme="dark"] .stv-pill-elim {
+  color: #fca5a5;
+}
+
+.stv-mini-row {
+  display: grid;
+  grid-template-columns: 62px 1fr 38px;
+  align-items: center;
+  gap: 6px;
+  font-size: 10px;
+}
+
+.stv-mini-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.stv-mini-track {
+  height: 5px;
+  border-radius: 999px;
+  background: var(--dot-empty);
+  overflow: hidden;
+}
+
+.stv-mini-fill {
+  height: 100%;
+  border-radius: 999px;
+}
+
+.stv-mini-val {
+  text-align: right;
+  color: var(--muted);
+}

@@ -37,10 +37,24 @@ type ScenarioMeta struct {
 type Scenario struct {
 	Name      string         `json:"name"`
 	Meta      ScenarioMeta   `json:"meta,omitzero"`
+	Rules     NationalRules  `json:"national_rules,omitzero"`
 	Groups    []EUGroup      `json:"groups,omitempty"`
 	Parties   []Party        `json:"parties,omitempty"`
 	PrevSeats map[string]int `json:"prev_seats,omitempty"`
 	Regions   []Region       `json:"regions"`
+}
+
+// TotalSeats returns the parliament's baseline seat total: Rules.TotalSeats when
+// explicitly configured, otherwise the sum of Region.Seats across all regions.
+func (s Scenario) TotalSeats() int {
+	if s.Rules.TotalSeats > 0 {
+		return s.Rules.TotalSeats
+	}
+	total := 0
+	for _, r := range s.Regions {
+		total += r.Seats
+	}
+	return total
 }
 
 // EffectiveMeta returns s.Meta with EU-27 defaults filled in for any empty fields.
@@ -203,6 +217,9 @@ func (s Scenario) Validate() error {
 	if err := validateGeoURL(s.Name, "units_url", s.Meta.UnitsURL); err != nil {
 		return err
 	}
+	if err := validateNationalRules(s.Name, s.Rules); err != nil {
+		return err
+	}
 
 	knownGroups := make(map[string]bool, len(s.Groups))
 	for _, g := range s.Groups {
@@ -353,10 +370,16 @@ func (s Scenario) Validate() error {
 		}
 
 		switch r.Method {
-		case "", MethodSainteLague, MethodDHondt, MethodHare, MethodFPTP, MethodSTV:
+		case "", MethodSainteLague, MethodDHondt, MethodHare, MethodFPTP, MethodSTV, MethodIRV, MethodRunoff:
 		default:
 			return fmt.Errorf("region %q has unknown allocation method %q", r.ID, r.Method)
 		}
+		if err := validateRunoffConfig(s.Name, r.ID, r.Runoff); err != nil {
+			return err
+		}
+	}
+	if s.Rules.TotalSeats > MaxScenarioTotalSeats {
+		return fmt.Errorf("scenario %q national_rules.total_seats (%d) exceeds limit of %d", s.Name, s.Rules.TotalSeats, MaxScenarioTotalSeats)
 	}
 	if totalSeats > MaxScenarioTotalSeats {
 		return fmt.Errorf("scenario %q total seats (%d) exceed limit of %d", s.Name, totalSeats, MaxScenarioTotalSeats)
@@ -391,6 +414,54 @@ func nonFiniteAxis(v PolicyVec) (int, bool) {
 		}
 	}
 	return -1, false
+}
+
+func validateNationalRules(scenarioName string, nr NationalRules) error {
+	switch nr.Mode {
+	case NationalModeNone, NationalModePR, NationalModeMMPFixed, NationalModeMMPLeveling, NationalModeParallel, NationalModeRunoff:
+	default:
+		return fmt.Errorf("scenario %q has unknown national_rules.mode %q", scenarioName, nr.Mode)
+	}
+	switch nr.Method {
+	case "", MethodSainteLague, MethodDHondt, MethodHare:
+	default:
+		return fmt.Errorf("scenario %q has unsupported national_rules.method %q", scenarioName, nr.Method)
+	}
+	if nr.TotalSeats < 0 || nr.TotalSeats > MaxScenarioTotalSeats {
+		return fmt.Errorf("scenario %q has invalid national_rules.total_seats %d", scenarioName, nr.TotalSeats)
+	}
+	if nr.Threshold < 0 || nr.Threshold > 1 || isNonFinite(nr.Threshold) {
+		return fmt.Errorf("scenario %q has invalid national_rules.threshold %g", scenarioName, nr.Threshold)
+	}
+	if nr.MinDirectMandates < 0 || nr.MinDirectMandates > MaxScenarioTotalSeats {
+		return fmt.Errorf("scenario %q has invalid national_rules.min_direct_mandates %d", scenarioName, nr.MinDirectMandates)
+	}
+	if nr.SplitTicket < 0 || nr.SplitTicket > 1 || isNonFinite(nr.SplitTicket) {
+		return fmt.Errorf("scenario %q has invalid national_rules.split_ticket %g", scenarioName, nr.SplitTicket)
+	}
+	if nr.MaxLevelingSeats < 0 || nr.MaxLevelingSeats > MaxScenarioTotalSeats {
+		return fmt.Errorf("scenario %q has invalid national_rules.max_leveling_seats %d", scenarioName, nr.MaxLevelingSeats)
+	}
+	return validateRunoffConfig(scenarioName, "national_rules", nr.Runoff)
+}
+
+func validateRunoffConfig(scenarioName, scope string, cfg RunoffConfig) error {
+	if cfg.MajorityThreshold < 0 || cfg.MajorityThreshold > 1 || isNonFinite(cfg.MajorityThreshold) {
+		return fmt.Errorf("scenario %q (%s) has invalid runoff majority_threshold %g", scenarioName, scope, cfg.MajorityThreshold)
+	}
+	if cfg.MinRegisteredWinShare < 0 || cfg.MinRegisteredWinShare > 1 || isNonFinite(cfg.MinRegisteredWinShare) {
+		return fmt.Errorf("scenario %q (%s) has invalid runoff min_registered_win_share %g", scenarioName, scope, cfg.MinRegisteredWinShare)
+	}
+	if cfg.QualifyShare < 0 || cfg.QualifyShare > 1 || isNonFinite(cfg.QualifyShare) {
+		return fmt.Errorf("scenario %q (%s) has invalid runoff qualify_share %g", scenarioName, scope, cfg.QualifyShare)
+	}
+	if cfg.MaxFinalists < 0 || cfg.MaxFinalists > 4 {
+		return fmt.Errorf("scenario %q (%s) has invalid runoff max_finalists %d (must be 0..4)", scenarioName, scope, cfg.MaxFinalists)
+	}
+	if cfg.AbstentionScale < 0 || cfg.AbstentionScale > 1 || isNonFinite(cfg.AbstentionScale) {
+		return fmt.Errorf("scenario %q (%s) has invalid runoff abstention_scale %g", scenarioName, scope, cfg.AbstentionScale)
+	}
+	return nil
 }
 
 func validateGeoURL(scenarioName, field, raw string) error {

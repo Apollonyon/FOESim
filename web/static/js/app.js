@@ -39,6 +39,7 @@ const state = {
   methodOverride: '',
   overlay: 'winner',
   colorMode: 'auto',
+  ballotView: 'primary', // 'primary' = R2 / List (2nd vote), 'secondary' = R1 / Direct (1st vote)
   heatmapPartyId: '',
   zoomedIn: false,
 
@@ -50,7 +51,13 @@ const state = {
   hemiTab: 'seats',
   regionSeats: {},
   regionVotes: {},
+  regionFirstVotes: {},
   districtWinners: {},
+  uncoveredDistricts: {},
+  nationalRunoff: null,
+  regionRunoffs: {},
+  districtRunoffs: {},
+  stvTraces: {},
   regionReportedCount: {},
   regionTotalCount: {},
   regionPct: {},
@@ -90,6 +97,10 @@ const progressFill = document.getElementById('progress-fill');
 const progressLabel = document.getElementById('progress-label');
 const partyPickerWrap = document.getElementById('party-picker-wrap');
 const colorModeRow = document.getElementById('color-mode-row');
+const ballotViewRow = document.getElementById('ballot-view-row');
+const ballotViewLabel = document.getElementById('ballot-view-label');
+const bvPrimaryBtn = document.getElementById('bv-primary-btn');
+const bvSecondaryBtn = document.getElementById('bv-secondary-btn');
 const partySelect = document.getElementById('party-select');
 const countrySelect = document.getElementById('country-select');
 const scenarioTrigger = document.getElementById('scenario-trigger');
@@ -722,6 +733,12 @@ async function loadScenario({
       focusPills.appendChild(btn);
     }
   }
+  if (!state.methodOverride && loaded.national_rules?.total_seats > 0) {
+    totalSeats = loaded.national_rules.total_seats;
+  }
+
+  state.ballotView = 'primary';
+  syncBallotViewControls();
 
   document.getElementById('hemicycle-total').textContent = totalSeats;
   document.getElementById('hemicycle-maj').textContent = Math.floor(totalSeats / 2) + 1;
@@ -764,7 +781,30 @@ function focusRegion(rid) {
   map.focusRegion(rid);
 }
 
+function syncBallotViewControls() {
+  if (!ballotViewRow || !state.scenario) return;
+  const nr = state.scenario.national_rules || {};
+  const isRunoff = state.methodOverride === 'runoff' ||
+    (!state.methodOverride && (nr.mode === 'runoff' || state.scenario.regions.some((r) => r.method === 'runoff')));
+  const isTwoVote = !state.methodOverride && nr.split_ticket > 0 && state.scenario.regions.some((r) => r.district_seats > 0);
+  const show = state.viewMode === 'live' && (isRunoff || isTwoVote);
+  ballotViewRow.classList.toggle('hidden', !show);
+  if (!show) return;
+  if (isRunoff) {
+    ballotViewLabel.textContent = 'Round';
+    bvPrimaryBtn.textContent = 'Round 2';
+    bvSecondaryBtn.textContent = 'Round 1';
+  } else {
+    ballotViewLabel.textContent = 'Ballot';
+    bvPrimaryBtn.textContent = 'List (2nd)';
+    bvSecondaryBtn.textContent = 'Direct (1st)';
+  }
+  bvPrimaryBtn.classList.toggle('active', state.ballotView === 'primary');
+  bvSecondaryBtn.classList.toggle('active', state.ballotView === 'secondary');
+}
+
 function refreshLegend() {
+  syncBallotViewControls();
   renderLegend(state, legendEl, partyPickerWrap, colorModeRow);
 }
 
@@ -929,7 +969,13 @@ function resetStreamState() {
   state.selectedCoalitionKey = null;
   state.regionSeats = {};
   state.regionVotes = {};
+  state.regionFirstVotes = {};
   state.districtWinners = {};
+  state.uncoveredDistricts = {};
+  state.nationalRunoff = null;
+  state.regionRunoffs = {};
+  state.districtRunoffs = {};
+  state.stvTraces = {};
   state.regionReportedCount = {};
   state.regionPctSum = {};
   state.regionPct = {};
@@ -966,6 +1012,9 @@ function applyExitPoll(data) {
   state.coalitions = data.coalitions || [];
   state.regionSeats = data.region_seats || {};
   state.districtWinners = data.district_winners || {};
+  state.uncoveredDistricts = data.uncovered_districts || {};
+  state.nationalRunoff = data.national_runoff || null;
+  state.regionRunoffs = data.region_runoffs || {};
   state.totalPrecincts = data.total_precincts || state.totalPrecincts;
 
   updateProgress();
@@ -984,19 +1033,49 @@ function applyPrecinct(data) {
     state.precincts[rep.precinct_id] = {
       ...rep,
       reported_pct: curPct,
-      votes: { ...rep.votes }
+      votes: { ...rep.votes },
+      first_votes: rep.first_votes ? { ...rep.first_votes } : undefined
     };
   } else {
     existing.reported_pct = Math.max(existing.reported_pct, curPct);
     for (const [pid, v] of Object.entries(rep.votes || {})) {
       existing.votes[pid] = (existing.votes[pid] || 0) + v;
     }
+    if (rep.first_votes) {
+      if (!existing.first_votes) existing.first_votes = {};
+      for (const [pid, v] of Object.entries(rep.first_votes)) {
+        existing.first_votes[pid] = (existing.first_votes[pid] || 0) + v;
+      }
+    }
   }
 
   state.regionVotes[rep.region_id] = data.region_votes;
-  state.regionSeats[rep.region_id] = data.region_seats;
+  if (data.region_first_votes) {
+    state.regionFirstVotes[rep.region_id] = data.region_first_votes;
+  }
+  if (data.all_region_seats) {
+    state.regionSeats = data.all_region_seats;
+  } else {
+    state.regionSeats[rep.region_id] = data.region_seats;
+  }
   if (data.district_winners) {
     state.districtWinners[rep.region_id] = data.district_winners;
+  }
+  if (data.uncovered_districts) {
+    state.uncoveredDistricts = data.uncovered_districts;
+  }
+  if (data.national_runoff) {
+    state.nationalRunoff = data.national_runoff;
+  }
+  if (data.region_runoff) {
+    state.regionRunoffs[rep.region_id] = data.region_runoff;
+  }
+  if (data.district_runoff && rep.district_id) {
+    if (!state.districtRunoffs[rep.region_id]) state.districtRunoffs[rep.region_id] = {};
+    state.districtRunoffs[rep.region_id][rep.district_id] = data.district_runoff;
+  }
+  if (data.stv_rounds) {
+    state.stvTraces[rep.region_id] = data.stv_rounds;
   }
   if (data.eu_seats) {
     state.euSeats = data.eu_seats;
@@ -1025,8 +1104,17 @@ function applyPrecinct(data) {
   scheduleHudFlush();
 }
 
-function applyComplete() {
+function applyComplete(data = null) {
   state.runPhase = 'done';
+  if (data) {
+    if (data.eu_seats) state.euSeats = data.eu_seats;
+    if (data.region_seats) state.regionSeats = data.region_seats;
+    if (data.coalitions) state.coalitions = data.coalitions;
+    if (data.uncovered_districts) state.uncoveredDistricts = data.uncovered_districts;
+    if (data.national_runoff) state.nationalRunoff = data.national_runoff;
+    if (data.region_runoffs) state.regionRunoffs = data.region_runoffs;
+    if (data.stv_traces) state.stvTraces = data.stv_traces;
+  }
   if (drainRafId) {
     cancelAnimationFrame(drainRafId);
     drainRafId = 0;
@@ -1046,7 +1134,7 @@ function applyComplete() {
   syncRunControls();
   updateProgress();
   updateClock(100, true);
-  map.flushRecolor();
+  map.recolorAll();
   map.refreshHoverTooltip();
   scheduleHemicycleRender();
   inspector.render();
@@ -1081,7 +1169,7 @@ function drainQueue(now) {
     } else if (item.kind === 'precinct') {
       applyPrecinct(item.data);
     } else if (item.kind === 'complete') {
-      applyComplete();
+      applyComplete(item.data);
       break;
     }
   }
@@ -1102,7 +1190,7 @@ function enqueueOrApply(kind, data) {
   if (state.runPhase === 'running' && queueHead >= eventQueue.length) {
     if (kind === 'exit_poll') applyExitPoll(data);
     else if (kind === 'precinct') applyPrecinct(data);
-    else if (kind === 'complete') applyComplete();
+    else if (kind === 'complete') applyComplete(data);
     return;
   }
   eventQueue.push({
@@ -1441,11 +1529,17 @@ function startStream(retried = false) {
     enqueueOrApply('precinct', JSON.parse(ev.data));
   });
 
-  es.addEventListener('complete', () => {
+  es.addEventListener('complete', (ev) => {
     if (state.source !== es) return;
     es.close();
     state.source = null;
-    enqueueOrApply('complete', null);
+    let payload = null;
+    try {
+      if (ev.data) payload = JSON.parse(ev.data);
+    } catch {
+      payload = null;
+    }
+    enqueueOrApply('complete', payload);
   });
 
   es.onerror = async () => {
@@ -1607,6 +1701,16 @@ function wireEvents() {
     });
   });
 
+  document.querySelectorAll('.bv-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.ballotView = btn.dataset.bview === 'secondary' ? 'secondary' : 'primary';
+      syncBallotViewControls();
+      map.recolorAll();
+      inspector.render();
+      map.refreshHoverTooltip();
+    });
+  });
+
   document.getElementById('btn-rand-seed').addEventListener('click', () => {
     inputSeed.value = Math.floor(Math.random() * 9999) + 1;
     onSettingChanged();
@@ -1642,6 +1746,19 @@ function wireEvents() {
 
   methodSelect.addEventListener('change', () => {
     state.methodOverride = methodSelect.value;
+    if (state.scenario) {
+      const regSum = state.scenario.regions.reduce((acc, r) => acc + (r.seats || 0), 0);
+      const nextTotal = (!state.methodOverride && state.scenario.national_rules?.total_seats > 0)
+        ? state.scenario.national_rules.total_seats
+        : regSum;
+      if (nextTotal !== hemicycle.totalSeats) {
+        document.getElementById('hemicycle-total').textContent = nextTotal;
+        document.getElementById('hemicycle-maj').textContent = Math.floor(nextTotal / 2) + 1;
+        const meta = state.scenario.meta || {};
+        hemicycle.build(nextTotal, meta.chart_type || 'hemicycle', meta.seat_label || 'seats');
+      }
+    }
+    syncBallotViewControls();
     onSettingChanged();
   });
 

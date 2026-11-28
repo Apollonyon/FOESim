@@ -1,0 +1,7770 @@
+{
+  "meta": {
+    "age_label": "Age 65+ share",
+    "attribution": "Map: data.gouv.fr (LO 2.0) · Results: Ministère de l'Intérieur",
+    "axis2_label": "Pro-EU",
+    "axis2_poles": [
+      "Eurosceptic",
+      "Neutral",
+      "Pro-EU"
+    ],
+    "chart_type": "hemicycle",
+    "clock_end_hour": 23.5,
+    "clock_start_hour": 19,
+    "description": "2024 French Legislative Election across 539 metropolitan circonscriptions with two-round runoffs (\u003e50% \u0026 25% registered wins R1, 12.5% registered triangulaires, Front Républicain désistement).",
+    "hide_coalitions": false,
+    "overview_label": "France",
+    "region_label": "Région",
+    "regions_url": "/geo/fr_regions.json",
+    "seat_label": "seats",
+    "timezone": "CEST",
+    "title": "Assemblée Nationale",
+    "unit_label": "Circonscription",
+    "units_url": "/geo/fr_circonscriptions.json",
+    "view_box": "0 0 800 820",
+    "wealth_label": "Regional income"
+  },
+  "name": "France 2024 Assemblée Nationale — 539 Circonscriptions (2-Round)",
+  "parties": [
+    {
+      "id": "nfp",
+      "name": "Nouveau Front Populaire",
+      "short_name": "NFP",
+      "color": "#e11d48",
+      "position": [
+        -0.76,
+        -0.72,
+        0.25,
+        -0.35,
+        0.85,
+        -0.65
+      ],
+      "appeal": 0
+    },
+    {
+      "id": "ens",
+      "name": "Ensemble (Renaissance / MoDem / Horizons)",
+      "short_name": "ENS",
+      "color": "#f59e0b",
+      "position": [
+        0.28,
+        -0.25,
+        0.92,
+        0.6,
+        0.22,
+        0.08
+      ],
+      "appeal": 0
+    },
+    {
+      "id": "div",
+      "name": "Régionalistes \u0026 Divers",
+      "short_name": "DIV",
+      "color": "#64748b",
+      "position": [
+        -0.05,
+        -0.1,
+        0.35,
+        0.05,
+        0.3,
+        -0.1
+      ],
+      "appeal": 0
+    },
+    {
+      "id": "lr",
+      "name": "Les Républicains \u0026 Droite",
+      "short_name": "LR",
+      "color": "#0066cc",
+      "position": [
+        0.62,
+        0.48,
+        0.45,
+        0.68,
+        -0.22,
+        0.58
+      ],
+      "appeal": 0
+    },
+    {
+      "id": "rn",
+      "name": "Rassemblement National \u0026 UXD",
+      "short_name": "RN",
+      "color": "#0d378a",
+      "position": [
+        0.18,
+        0.82,
+        -0.82,
+        0.35,
+        -0.78,
+        0.96
+      ],
+      "appeal": 0
+    },
+    {
+      "id": "rec",
+      "name": "Reconquête \u0026 Extrême Droite",
+      "short_name": "REC",
+      "color": "#581c87",
+      "position": [
+        0.78,
+        0.94,
+        -0.88,
+        0.55,
+        -0.88,
+        0.98
+      ],
+      "appeal": 0
+    }
+  ],
+  "prev_seats": {
+    "div": 10,
+    "ens": 236,
+    "lr": 68,
+    "nfp": 136,
+    "rec": 0,
+    "rn": 89
+  },
+  "regions": [
+    {
+      "id": "idf",
+      "name": "Île-de-France",
+      "bloc": "paris",
+      "seats": 97,
+      "precincts": 97,
+      "method": "runoff",
+      "threshold": 0,
+      "geo_pack": "fr_circonscriptions",
+      "district_seats": 1,
+      "poll_close_hour": 20,
+      "runoff": {
+        "majority_threshold": 0.5,
+        "min_registered_win_share": 0.25,
+        "qualify_share": 0.125,
+        "max_finalists": 4,
+        "abstention_scale": 0.35,
+        "desistement": true
+      },
+      "parties": [
+        {
+          "id": "nfp",
+          "name": "Nouveau Front Populaire",
+          "short_name": "NFP",
+          "color": "#e11d48",
+          "position": [
+            -0.76,
+            -0.72,
+            0.25,
+            -0.35,
+            0.85,
+            -0.65
+          ],
+          "appeal": 0
+        },
+        {
+          "id": "ens",
+          "name": "Ensemble (Renaissance / MoDem / Horizons)",
+          "short_name": "ENS",
+          "color": "#f59e0b",
+          "position": [
+            0.28,
+            -0.25,
+            0.92,
+            0.6,
+            0.22,
+            0.08
+          ],
+          "appeal": 0
+        },
+        {
+          "id": "div",
+          "name": "Régionalistes \u0026 Divers",
+          "short_name": "DIV",
+          "color": "#64748b",
+          "position": [
+            -0.05,
+            -0.1,
+            0.35,
+            0.05,
+            0.3,
+            -0.1
+          ],
+          "appeal": 0
+        },
+        {
+          "id": "lr",
+          "name": "Les Républicains \u0026 Droite",
+          "short_name": "LR",
+          "color": "#0066cc",
+          "position": [
+            0.62,
+            0.48,
+            0.45,
+            0.68,
+            -0.22,
+            0.58
+          ],
+          "appeal": 0
+        },
+        {
+          "id": "rn",
+          "name": "Rassemblement National \u0026 UXD",
+          "short_name": "RN",
+          "color": "#0d378a",
+          "position": [
+            0.18,
+            0.82,
+            -0.82,
+            0.35,
+            -0.78,
+            0.96
+          ],
+          "appeal": 0
+        },
+        {
+          "id": "rec",
+          "name": "Reconquête \u0026 Extrême Droite",
+          "short_name": "REC",
+          "color": "#581c87",
+          "position": [
+            0.78,
+            0.94,
+            -0.88,
+            0.55,
+            -0.88,
+            0.98
+          ],
+          "appeal": 0
+        }
+      ],
+      "party_bonus": {
+        "div": -0.4853,
+        "ens": 0.2681,
+        "lr": 0.0762,
+        "nfp": 0.2631,
+        "rec": -0.4016,
+        "rn": 0.2795
+      },
+      "district_tilts": {
+        "FR7501": {
+          "vg_div": 0.002,
+          "vg_ens": 1.4364,
+          "vg_lr": 0.9851,
+          "vg_nfp": 0.5773,
+          "vg_rec": 2.2575,
+          "vg_rn": 0.743
+        },
+        "FR7502": {
+          "vg_div": 0.1514,
+          "vg_ens": 1.4768,
+          "vg_lr": 0.9052,
+          "vg_nfp": 0.637,
+          "vg_rec": 1.9477,
+          "vg_rn": 0.8819
+        },
+        "FR7503": {
+          "vg_div": 0.1693,
+          "vg_ens": 1.4049,
+          "vg_lr": 1.0006,
+          "vg_nfp": 1.0852,
+          "vg_rec": 1.4566,
+          "vg_rn": 0.8834
+        },
+        "FR7504": {
+          "vg_div": 0.002,
+          "vg_ens": 0.8262,
+          "vg_lr": 2.0103,
+          "vg_nfp": 0.2339,
+          "vg_rec": 2.0952,
+          "vg_rn": 0.834
+        },
+        "FR7505": {
+          "vg_div": 1.1612,
+          "vg_ens": 1.1629,
+          "vg_lr": 0.435,
+          "vg_nfp": 1.1618,
+          "vg_rec": 1.4438,
+          "vg_rn": 0.6353
+        },
+        "FR7506": {
+          "vg_div": 1.9011,
+          "vg_ens": 0.7454,
+          "vg_lr": 0.3399,
+          "vg_nfp": 1.0336,
+          "vg_rec": 1.4507,
+          "vg_rn": 0.5292
+        },
+        "FR7507": {
+          "vg_div": 0.2321,
+          "vg_ens": 1.37,
+          "vg_lr": 0.5752,
+          "vg_nfp": 1.1698,
+          "vg_rec": 1.8923,
+          "vg_rn": 0.7606
+        },
+        "FR7508": {
+          "vg_div": 0.002,
+          "vg_ens": 1.2342,
+          "vg_lr": 0.6365,
+          "vg_nfp": 1.1883,
+          "vg_rec": 1.7704,
+          "vg_rn": 1.1698
+        },
+        "FR7509": {
+          "vg_div": 0.5283,
+          "vg_ens": 0.8111,
+          "vg_lr": 0.8655,
+          "vg_nfp": 1.0147,
+          "vg_rec": 1.8467,
+          "vg_rn": 0.9337
+        },
+        "FR7510": {
+          "vg_div": 2.2865,
+          "vg_ens": 0.6127,
+          "vg_lr": 0.4361,
+          "vg_nfp": 0.7086,
+          "vg_rec": 1.2759,
+          "vg_rn": 0.6802
+        },
+        "FR7511": {
+          "vg_div": 0.6034,
+          "vg_ens": 1.1767,
+          "vg_lr": 0.6923,
+          "vg_nfp": 0.8149,
+          "vg_rec": 1.9165,
+          "vg_rn": 0.7961
+        },
+        "FR7512": {
+          "vg_div": 0.609,
+          "vg_ens": 1.0667,
+          "vg_lr": 1.1031,
+          "vg_nfp": 0.4406,
+          "vg_rec": 1.8497,
+          "vg_rn": 0.9309
+        },
+        "FR7513": {
+          "vg_div": 0.9325,
+          "vg_ens": 1.0904,
+          "vg_lr": 0.4978,
+          "vg_nfp": 0.5949,
+          "vg_rec": 1.9273,
+          "vg_rn": 0.957
+        },
+        "FR7514": {
+          "vg_div": 0.002,
+          "vg_ens": 1.1794,
+          "vg_lr": 1.4,
+          "vg_nfp": 0.1947,
+          "vg_rec": 2.1847,
+          "vg_rn": 1.0408
+        },
+        "FR7515": {
+          "vg_div": 0.002,
+          "vg_ens": 0.9405,
+          "vg_lr": 0.4773,
+          "vg_nfp": 1.6849,
+          "vg_rec": 1.8959,
+          "vg_rn": 1.0006
+        },
+        "FR7516": {
+          "vg_div": 1.3846,
+          "vg_ens": 0.6932,
+          "vg_lr": 0.4701,
+          "vg_nfp": 1.2693,
+          "vg_rec": 1.3748,
+          "vg_rn": 0.8079
+        },
+        "FR7517": {
+          "vg_div": 0.9477,
+          "vg_ens": 0.733,
+          "vg_lr": 0.4554,
+          "vg_nfp": 1.4206,
+          "vg_rec": 1.6022,
+          "vg_rn": 0.8411
+        },
+        "FR7518": {
+          "vg_div": 0.002,
+          "vg_ens": 1.4772,
+          "vg_lr": 0.5107,
+          "vg_nfp": 1.3252,
+          "vg_rec": 1.9632,
+          "vg_rn": 0.723
+        },
+        "FR7701": {
+          "vg_div": 0.002,
+          "vg_ens": 0.9805,
+          "vg_lr": 0.002,
+          "vg_nfp": 0.6778,
+          "vg_rec": 1.4967,
+          "vg_rn": 2.8443
+        },
+        "FR7702": {
+          "vg_div": 2.112,
+          "vg_ens": 0.7083,
+          "vg_lr": 0.002,
+          "vg_nfp": 0.3074,
+          "vg_rec": 0.9152,
+          "vg_rn": 1.957
+        },
+        "FR7703": {
+          "vg_div": 0.002,
+          "vg_ens": 0.002,
+          "vg_lr": 2.8699,
+          "vg_nfp": 0.4757,
+          "vg_rec": 0.002,
+          "vg_rn": 2.6529
+        },
+        "FR7704": {
+          "vg_div": 0.002,
+          "vg_ens": 0.002,
+          "vg_lr": 2.3862,
+          "vg_nfp": 0.3377,
+          "vg_rec": 0.048,
+          "vg_rn": 3.2276
+        },
+        "FR7705": {
+          "vg_div": 0.002,
+          "vg_ens": 1.2443,
+          "vg_lr": 0.002,
+          "vg_nfp": 0.5919,
+          "vg_rec": 0.002,
+          "vg_rn": 4.1616
+        },
+        "FR7706": {
+          "vg_div": 0.002,
+          "vg_ens": 0.002,
+          "vg_lr": 2.5089,
+          "vg_nfp": 0.532,
+          "vg_rec": 0.002,
+          "vg_rn": 2.9575
+        },
+        "FR7707": {
+          "vg_div": 0.002,
+          "vg_ens": 0.8004,
+          "vg_lr": 0.002,
+          "vg_nfp": 0.5563,
+          "vg_rec": 2.0192,
+          "vg_rn": 2.6235
+        },
+        "FR7708": {
+          "vg_div": 0.002,
+          "vg_ens": 1.268,
+          "vg_lr": 0.002,
+          "vg_nfp": 0.8294,
+          "vg_rec": 1.1126,
+          "vg_rn": 2.7892
+        },
+        "FR7709": {
+          "vg_div": 2.5932,
+          "vg_ens": 0.4555,
+          "vg_lr": 0.4726,
+          "vg_nfp": 0.3863,
+          "vg_rec": 0.0032,
+          "vg_rn": 2.0892
+        },
+        "FR7710": {
+          "vg_div": 0.002,
+          "vg_ens": 0.7051,
+          "vg_lr": 1.3359,
+          "vg_nfp": 0.9393,
+          "vg_rec": 0.903,
+          "vg_rn": 2.116
+        },
+        "FR7711": {
+          "vg_div": 0.002,
+          "vg_ens": 0.5153,
+          "vg_lr": 3.9572,
+          "vg_nfp": 1.2594,
+          "vg_rec": 0.2673,
+          "vg_rn": 0.002
+        },
+        "FR7801": {
+          "vg_div": 0.002,
+          "vg_ens": 1.0087,
+          "vg_lr": 1.6156,
+          "vg_nfp": 0.5024,
+          "vg_rec": 1.3983,
+          "vg_rn": 1.4744
+        },
+        "FR7802": {
+          "vg_div": 0.002,
+          "vg_ens": 1.0904,
+          "vg_lr": 1.4776,
+          "vg_nfp": 0.4803,
+          "vg_rec": 1.2224,
+          "vg_rn": 1.7287
+        },
+        "FR7803": {
+          "vg_div": 1.3511,
+          "vg_ens": 0.7422,
+          "vg_lr": 1.2228,
+          "vg_nfp": 0.2641,
+          "vg_rec": 1.1562,
+          "vg_rn": 1.2636
+        },
+        "FR7804": {
+          "vg_div": 0.002,
+          "vg_ens": 1.359,
+          "vg_lr": 0.9425,
+          "vg_nfp": 0.5232,
+          "vg_rec": 1.5123,
+          "vg_rn": 1.6624
+        },
+        "FR7805": {
+          "vg_div": 0.002,
+          "vg_ens": 1.0731,
+          "vg_lr": 1.793,
+          "vg_nfp": 0.3844,
+          "vg_rec": 2.749,
+          "vg_rn": 0.002
+        },
+        "FR7806": {
+          "vg_div": 1.4645,
+          "vg_ens": 0.7446,
+          "vg_lr": 0.4574,
+          "vg_nfp": 0.3061,
+          "vg_rec": 2.0451,
+          "vg_rn": 0.9823
+        },
+        "FR7807": {
+          "vg_div": 0.002,
+          "vg_ens": 1.1864,
+          "vg_lr": 0.9637,
+          "vg_nfp": 0.8365,
+          "vg_rec": 0.2988,
+          "vg_rn": 2.7139
+        },
+        "FR7808": {
+          "vg_div": 2.173,
+          "vg_ens": 0.5861,
+          "vg_lr": 0.002,
+          "vg_nfp": 0.8133,
+          "vg_rec": 0.002,
+          "vg_rn": 2.4265
+        },
+        "FR7809": {
+          "vg_div": 1.9965,
+          "vg_ens": 0.4891,
+          "vg_lr": 0.6799,
+          "vg_nfp": 0.4171,
+          "vg_rec": 0.2567,
+          "vg_rn": 2.1607
+        },
+        "FR7810": {
+          "vg_div": 0.9272,
+          "vg_ens": 0.9803,
+          "vg_lr": 0.788,
+          "vg_nfp": 0.4375,
+          "vg_rec": 0.7442,
+          "vg_rn": 2.1229
+        },
+        "FR7811": {
+          "vg_div": 1.0949,
+          "vg_ens": 0.7122,
+          "vg_lr": 0.002,
+          "vg_nfp": 0.6279,
+          "vg_rec": 2.225,
+          "vg_rn": 1.3399
+        },
+        "FR7812": {
+          "vg_div": 0.1002,
+          "vg_ens": 1.4954,
+          "vg_lr": 0.002,
+          "vg_nfp": 0.6692,
+          "vg_rec": 1.41,
+          "vg_rn": 2.3251
+        },
+        "FR9101": {
+          "vg_div": 4.9767,
+          "vg_ens": 0.002,
+          "vg_lr": 0.002,
+          "vg_nfp": 0.2286,
+          "vg_rec": 0.2925,
+          "vg_rn": 0.5022
+        },
+        "FR9102": {
+          "vg_div": 2.5938,
+          "vg_ens": 0.4029,
+          "vg_lr": 0.1645,
+          "vg_nfp": 0.2992,
+          "vg_rec": 0.5007,
+          "vg_rn": 2.0389
+        },
+        "FR9103": {
+          "vg_div": 2.1855,
+          "vg_ens": 0.731,
+          "vg_lr": 0.002,
+          "vg_nfp": 0.458,
+          "vg_rec": 0.4611,
+          "vg_rn": 2.1643
+        },
+        "FR9104": {
+          "vg_div": 0.6236,
+          "vg_ens": 1.0454,
+          "vg_lr": 0.002,
+          "vg_nfp": 0.5638,
+          "vg_rec": 1.3059,
+          "vg_rn": 2.4612
+        },
+        "FR9105": {
+          "vg_div": 0.9774,
+          "vg_ens": 0.9685,
+          "vg_lr": 0.9447,
+          "vg_nfp": 0.6701,
+          "vg_rec": 1.2933,
+          "vg_rn": 1.146
+        },
+        "FR9106": {
+          "vg_div": 1.069,
+          "vg_ens": 0.002,
+          "vg_lr": 1.1355,
+          "vg_nfp": 0.824,
+          "vg_rec": 1.7269,
+          "vg_rn": 1.2446
+        },
+        "FR9107": {
+          "vg_div": 0.7399,
+          "vg_ens": 1.0894,
+          "vg_lr": 0.0817,
+          "vg_nfp": 0.833,
+          "vg_rec": 0.9379,
+          "vg_rn": 2.318
+        },
+        "FR9108": {
+          "vg_div": 0.3512,
+          "vg_ens": 0.002,
+          "vg_lr": 0.4006,
+          "vg_nfp": 0.0906,
+          "vg_rec": 5.1576,
+          "vg_rn": 0.002
+        },
+        "FR9109": {
+          "vg_div": 2.3642,
+          "vg_ens": 0.7624,
+          "vg_lr": 0.002,
+          "vg_nfp": 0.6503,
+          "vg_rec": 0.002,
+          "vg_rn": 2.222
+        },
+        "FR9110": {
+          "vg_div": 2.6538,
+          "vg_ens": 0.4263,
+          "vg_lr": 0.4478,
+          "vg_nfp": 0.6048,
+          "vg_rec": 0.2293,
+          "vg_rn": 1.6379
+        },
+        "FR9201": {
+          "vg_div": 0.002,
+          "vg_ens": 0.7101,
+          "vg_lr": 0.6507,
+          "vg_nfp": 1.8107,
+          "vg_rec": 1.1768,
+          "vg_rn": 1.6507
+        },
+        "FR9202": {
+          "vg_div": 0.002,
+          "vg_ens": 0.0433,
+          "vg_lr": 3.5735,
+          "vg_nfp": 0.5709,
+          "vg_rec": 1.032,
+          "vg_rn": 0.7799
+        },
+        "FR9203": {
+          "vg_div": 0.002,
+          "vg_ens": 0.002,
+          "vg_lr": 3.5827,
+          "vg_nfp": 0.3805,
+          "vg_rec": 1.338,
+          "vg_rn": 0.6983
+        },
+        "FR9204": {
+          "vg_div": 1.209,
+          "vg_ens": 0.9343,
+          "vg_lr": 0.002,
+          "vg_nfp": 0.9447,
+          "vg_rec": 1.6914,
+          "vg_rn": 1.2205
+        },
+        "FR9205": {
+          "vg_div": 0.3402,
+          "vg_ens": 1.1547,
+          "vg_lr": 1.4143,
+          "vg_nfp": 0.7254,
+          "vg_rec": 1.1242,
+          "vg_rn": 1.2412
+        },
+        "FR9206": {
+          "vg_div": 0.002,
+          "vg_ens": 0.7816,
+          "vg_lr": 1.2879,
+          "vg_nfp": 0.2214,
+          "vg_rec": 2.9428,
+          "vg_rn": 0.7658
+        },
+        "FR9207": {
+          "vg_div": 1.2571,
+          "vg_ens": 1.4295,
+          "vg_lr": 0.002,
+          "vg_nfp": 0.3615,
+          "vg_rec": 1.679,
+          "vg_rn": 1.2729
+        },
+        "FR9208": {
+          "vg_div": 0.0916,
+          "vg_ens": 1.3984,
+          "vg_lr": 1.059,
+          "vg_nfp": 0.6426,
+          "vg_rec": 1.4428,
+          "vg_rn": 1.3656
+        },
+        "FR9209": {
+          "vg_div": 0.002,
+          "vg_ens": 1.2862,
+          "vg_lr": 1.3538,
+          "vg_nfp": 0.3391,
+          "vg_rec": 2.1011,
+          "vg_rn": 0.9194
+        },
+        "FR9210": {
+          "vg_div": 0.002,
+          "vg_ens": 1.6296,
+          "vg_lr": 0.5167,
+          "vg_nfp": 0.7606,
+          "vg_rec": 1.8861,
+          "vg_rn": 1.2064
+        },
+        "FR9211": {
+          "vg_div": 0.9975,
+          "vg_ens": 1.2565,
+          "vg_lr": 0.002,
+          "vg_nfp": 1.1617,
+          "vg_rec": 1.2402,
+          "vg_rn": 1.3439
+        },
+        "FR9212": {
+          "vg_div": 0.9854,
+          "vg_ens": 0.002,
+          "vg_lr": 2.9378,
+          "vg_nfp": 0.5095,
+          "vg_rec": 0.5985,
+          "vg_rn": 0.9688
+        },
+        "FR9213": {
+          "vg_div": 0.002,
+          "vg_ens": 1.5614,
+          "vg_lr": 0.6073,
+          "vg_nfp": 0.8397,
+          "vg_rec": 1.5682,
+          "vg_rn": 1.4226
+        },
+        "FR9301": {
+          "vg_div": 2.062,
+          "vg_ens": 0.5844,
+          "vg_lr": 0.5608,
+          "vg_nfp": 1.5894,
+          "vg_rec": 0.002,
+          "vg_rn": 1.202
+        },
+        "FR9302": {
+          "vg_div": 1.0462,
+          "vg_ens": 0.3879,
+          "vg_lr": 0.4498,
+          "vg_nfp": 2.4522,
+          "vg_rec": 0.002,
+          "vg_rn": 1.6621
+        },
+        "FR9303": {
+          "vg_div": 0.302,
+          "vg_ens": 0.8351,
+          "vg_lr": 1.8002,
+          "vg_nfp": 0.9571,
+          "vg_rec": 0.002,
+          "vg_rn": 2.1043
+        },
+        "FR9304": {
+          "vg_div": 1.0897,
+          "vg_ens": 0.2859,
+          "vg_lr": 0.8581,
+          "vg_nfp": 1.8415,
+          "vg_rec": 0.002,
+          "vg_rn": 1.9232
+        },
+        "FR9305": {
+          "vg_div": 0.002,
+          "vg_ens": 1.4349,
+          "vg_lr": 0.002,
+          "vg_nfp": 1.9597,
+          "vg_rec": 0.002,
+          "vg_rn": 2.6021
+        },
+        "FR9306": {
+          "vg_div": 0.002,
+          "vg_ens": 0.9553,
+          "vg_lr": 0.002,
+          "vg_nfp": 2.9823,
+          "vg_rec": 0.0024,
+          "vg_rn": 2.0585
+        },
+        "FR9307": {
+          "vg_div": 0.002,
+          "vg_ens": 0.7829,
+          "vg_lr": 0.2526,
+          "vg_nfp": 3.1962,
+          "vg_rec": 0.0025,
+          "vg_rn": 1.7646
+        },
+        "FR9308": {
+          "vg_div": 0.002,
+          "vg_ens": 0.002,
+          "vg_lr": 2.0433,
+          "vg_nfp": 0.7615,
+          "vg_rec": 1.6138,
+          "vg_rn": 1.5809
+        },
+        "FR9309": {
+          "vg_div": 0.002,
+          "vg_ens": 0.8538,
+          "vg_lr": 0.7901,
+          "vg_nfp": 2.1521,
+          "vg_rec": 0.002,
+          "vg_rn": 2.201
+        },
+        "FR9310": {
+          "vg_div": 0.5,
+          "vg_ens": 0.2395,
+          "vg_lr": 2.0193,
+          "vg_nfp": 1.0356,
+          "vg_rec": 0.6389,
+          "vg_rn": 1.5667
+        },
+        "FR9311": {
+          "vg_div": 0.002,
+          "vg_ens": 0.5144,
+          "vg_lr": 1.1712,
+          "vg_nfp": 1.8651,
+          "vg_rec": 0.002,
+          "vg_rn": 2.4467
+        },
+        "FR9312": {
+          "vg_div": 0.002,
+          "vg_ens": 0.3955,
+          "vg_lr": 1.4297,
+          "vg_nfp": 0.8896,
+          "vg_rec": 1.0741,
+          "vg_rn": 2.2105
+        },
+        "FR9401": {
+          "vg_div": 0.002,
+          "vg_ens": 0.5036,
+          "vg_lr": 2.7669,
+          "vg_nfp": 0.5621,
+          "vg_rec": 0.8253,
+          "vg_rn": 1.3415
+        },
+        "FR9402": {
+          "vg_div": 1.9623,
+          "vg_ens": 0.4102,
+          "vg_lr": 0.4318,
+          "vg_nfp": 0.8848,
+          "vg_rec": 1.1032,
+          "vg_rn": 1.2077
+        },
+        "FR9403": {
+          "vg_div": 0.002,
+          "vg_ens": 0.8369,
+          "vg_lr": 0.002,
+          "vg_nfp": 0.7787,
+          "vg_rec": 2.2196,
+          "vg_rn": 2.1642
+        },
+        "FR9404": {
+          "vg_div": 0.002,
+          "vg_ens": 0.878,
+          "vg_lr": 0.2627,
+          "vg_nfp": 0.5344,
+          "vg_rec": 2.4928,
+          "vg_rn": 1.8316
+        },
+        "FR9405": {
+          "vg_div": 0.002,
+          "vg_ens": 1.5238,
+          "vg_lr": 0.002,
+          "vg_nfp": 0.8347,
+          "vg_rec": 1.6499,
+          "vg_rn": 1.9908
+        },
+        "FR9406": {
+          "vg_div": 0.7608,
+          "vg_ens": 1.0654,
+          "vg_lr": 0.2861,
+          "vg_nfp": 0.6651,
+          "vg_rec": 2.2698,
+          "vg_rn": 0.9528
+        },
+        "FR9407": {
+          "vg_div": 0.002,
+          "vg_ens": 0.002,
+          "vg_lr": 3.0041,
+          "vg_nfp": 0.6768,
+          "vg_rec": 1.0773,
+          "vg_rn": 1.2413
+        },
+        "FR9408": {
+          "vg_div": 0.002,
+          "vg_ens": 0.002,
+          "vg_lr": 3.1664,
+          "vg_nfp": 0.4694,
+          "vg_rec": 1.5167,
+          "vg_rn": 0.8471
+        },
+        "FR9409": {
+          "vg_div": 1.4778,
+          "vg_ens": 0.4312,
+          "vg_lr": 0.3721,
+          "vg_nfp": 1.0411,
+          "vg_rec": 1.2746,
+          "vg_rn": 1.4032
+        },
+        "FR9410": {
+          "vg_div": 2.8268,
+          "vg_ens": 0.4328,
+          "vg_lr": 0.002,
+          "vg_nfp": 0.8849,
+          "vg_rec": 0.8944,
+          "vg_rn": 0.9612
+        },
+        "FR9411": {
+          "vg_div": 0.002,
+          "vg_ens": 0.9879,
+          "vg_lr": 0.4456,
+          "vg_nfp": 1.4527,
+          "vg_rec": 1.5332,
+          "vg_rn": 1.5799
+        },
+        "FR9501": {
+          "vg_div": 0.002,
+          "vg_ens": 0.681,
+          "vg_lr": 0.5042,
+          "vg_nfp": 0.4913,
+          "vg_rec": 2.0343,
+          "vg_rn": 2.2888
+        },
+        "FR9502": {
+          "vg_div": 1.8377,
+          "vg_ens": 0.7043,
+          "vg_lr": 0.536,
+          "vg_nfp": 0.5539,
+          "vg_rec": 0.1314,
+          "vg_rn": 2.2367
+        },
+        "FR9503": {
+          "vg_div": 2.1263,
+          "vg_ens": 0.5357,
+          "vg_lr": 0.5573,
+          "vg_nfp": 0.4905,
+          "vg_rec": 0.5953,
+          "vg_rn": 1.695
+        },
+        "FR9504": {
+          "vg_div": 2.6957,
+          "vg_ens": 0.6785,
+          "vg_lr": 0.4407,
+          "vg_nfp": 0.5083,
+          "vg_rec": 0.002,
+          "vg_rn": 1.6759
+        },
+        "FR9505": {
+          "vg_div": 1.5704,
+          "vg_ens": 0.494,
+          "vg_lr": 0.9287,
+          "vg_nfp": 1.2367,
+          "vg_rec": 0.002,
+          "vg_rn": 1.769
+        },
+        "FR9506": {
+          "vg_div": 1.2395,
+          "vg_ens": 0.795,
+          "vg_lr": 0.6605,
+          "vg_nfp": 0.6153,
+          "vg_rec": 1.1026,
+          "vg_rn": 1.587
+        },
+        "FR9507": {
+          "vg_div": 0.002,
+          "vg_ens": 0.7463,
+          "vg_lr": 0.9171,
+          "vg_nfp": 0.7277,
+          "vg_rec": 1.3361,
+          "vg_rn": 2.2723
+        },
+        "FR9508": {
+          "vg_div": 0.002,
+          "vg_ens": 0.4106,
+          "vg_lr": 0.7194,
+          "vg_nfp": 1.1444,
+          "vg_rec": 2.0703,
+          "vg_rn": 1.6547
+        },
+        "FR9509": {
+          "vg_div": 0.002,
+          "vg_ens": 0.5498,
+          "vg_lr": 1.4581,
+          "vg_nfp": 0.9303,
+          "vg_rec": 0.002,
+          "vg_rn": 3.0598
+        },
+        "FR9510": {
+          "vg_div": 0.002,
+          "vg_ens": 0.7948,
+          "vg_lr": 1.2085,
+          "vg_nfp": 0.9352,
+          "vg_rec": 0.8918,
+          "vg_rn": 2.169
+        }
+      },
+      "groups": [
+        {
+          "id": "vg_nfp",
+          "name": "NFP Voters",
+          "population": 3076971,
+          "turnout": 0.67,
+          "ideal": [
+            -0.76,
+            -0.72,
+            0.25,
+            -0.35,
+            0.85,
+            -0.65
+          ],
+          "weights": [
+            1.8,
+            1.8,
+            1.8,
+            1.8,
+            1.8,
+            1.8
+          ]
+        },
+        {
+          "id": "vg_ens",
+          "name": "ENS Voters",
+          "population": 1893052,
+          "turnout": 0.67,
+          "ideal": [
+            0.28,
+            -0.25,
+            0.92,
+            0.6,
+            0.22,
+            0.08
+          ],
+          "weights": [
+            1.8,
+            1.8,
+            1.8,
+            1.8,
+            1.8,
+            1.8
+          ]
+        },
+        {
+          "id": "vg_div",
+          "name": "DIV Voters",
+          "population": 112143,
+          "turnout": 0.67,
+          "ideal": [
+            -0.05,
+            -0.1,
+            0.35,
+            0.05,
+            0.3,
+            -0.1
+          ],
+          "weights": [
+            1.8,
+            1.8,
+            1.8,
+            1.8,
+            1.8,
+            1.8
+          ]
+        },
+        {
+          "id": "vg_lr",
+          "name": "LR Voters",
+          "population": 752571,
+          "turnout": 0.67,
+          "ideal": [
+            0.62,
+            0.48,
+            0.45,
+            0.68,
+            -0.22,
+            0.58
+          ],
+          "weights": [
+            1.8,
+            1.8,
+            1.8,
+            1.8,
+            1.8,
+            1.8
+          ]
+        },
+        {
+          "id": "vg_rn",
+          "name": "RN Voters",
+          "population": 1494665,
+          "turnout": 0.67,
+          "ideal": [
+            0.18,
+            0.82,
+            -0.82,
+            0.35,
+            -0.78,
+            0.96
+          ],
+          "weights": [
+            1.8,
+            1.8,
+            1.8,
+            1.8,
+            1.8,
+            1.8
+          ]
+        },
+        {
+          "id": "vg_rec",
+          "name": "REC Voters",
+          "population": 117049,
+          "turnout": 0.67,
+          "ideal": [
+            0.78,
+            0.94,
+            -0.88,
+            0.55,
+            -0.88,
+            0.98
+          ],
+          "weights": [
+            1.8,
+            1.8,
+            1.8,
+            1.8,
+            1.8,
+            1.8
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cvl",
+      "name": "Centre-Val de Loire",
+      "bloc": "center",
+      "seats": 23,
+      "precincts": 23,
+      "method": "runoff",
+      "threshold": 0,
+      "geo_pack": "fr_circonscriptions",
+      "district_seats": 1,
+      "poll_close_hour": 19.2,
+      "runoff": {
+        "majority_threshold": 0.5,
+        "min_registered_win_share": 0.25,
+        "qualify_share": 0.125,
+        "max_finalists": 4,
+        "abstention_scale": 0.35,
+        "desistement": true
+      },
+      "parties": [
+        {
+          "id": "nfp",
+          "name": "Nouveau Front Populaire",
+          "short_name": "NFP",
+          "color": "#e11d48",
+          "position": [
+            -0.76,
+            -0.72,
+            0.25,
+            -0.35,
+            0.85,
+            -0.65
+          ],
+          "appeal": 0
+        },
+        {
+          "id": "ens",
+          "name": "Ensemble (Renaissance / MoDem / Horizons)",
+          "short_name": "ENS",
+          "color": "#f59e0b",
+          "position": [
+            0.28,
+            -0.25,
+            0.92,
+            0.6,
+            0.22,
+            0.08
+          ],
+          "appeal": 0
+        },
+        {
+          "id": "div",
+          "name": "Régionalistes \u0026 Divers",
+          "short_name": "DIV",
+          "color": "#64748b",
+          "position": [
+            -0.05,
+            -0.1,
+            0.35,
+            0.05,
+            0.3,
+            -0.1
+          ],
+          "appeal": 0
+        },
+        {
+          "id": "lr",
+          "name": "Les Républicains \u0026 Droite",
+          "short_name": "LR",
+          "color": "#0066cc",
+          "position": [
+            0.62,
+            0.48,
+            0.45,
+            0.68,
+            -0.22,
+            0.58
+          ],
+          "appeal": 0
+        },
+        {
+          "id": "rn",
+          "name": "Rassemblement National \u0026 UXD",
+          "short_name": "RN",
+          "color": "#0d378a",
+          "position": [
+            0.18,
+            0.82,
+            -0.82,
+            0.35,
+            -0.78,
+            0.96
+          ],
+          "appeal": 0
+        },
+        {
+          "id": "rec",
+          "name": "Reconquête \u0026 Extrême Droite",
+          "short_name": "REC",
+          "color": "#581c87",
+          "position": [
+            0.78,
+            0.94,
+            -0.88,
+            0.55,
+            -0.88,
+            0.98
+          ],
+          "appeal": 0
+        }
+      ],
+      "party_bonus": {
+        "div": -0.5627,
+        "ens": 0.3487,
+        "lr": 0.0982,
+        "nfp": 0.3135,
+        "rec": -0.5685,
+        "rn": 0.3707
+      },
+      "district_tilts": {
+        "FR1801": {
+          "vg_div": 0.0022,
+          "vg_ens": 2.4961,
+          "vg_lr": 0.002,
+          "vg_nfp": 2.2999,
+          "vg_rec": 0.002,
+          "vg_rn": 1.2008
+        },
+        "FR1802": {
+          "vg_div": 0.002,
+          "vg_ens": 1.2684,
+          "vg_lr": 0.7996,
+          "vg_nfp": 2.1684,
+          "vg_rec": 0.7655,
+          "vg_rn": 0.9963
+        },
+        "FR1803": {
+          "vg_div": 0.002,
+          "vg_ens": 1.8175,
+          "vg_lr": 0.6594,
+          "vg_nfp": 1.1978,
+          "vg_rec": 1.3298,
+          "vg_rn": 0.9937
+        },
+        "FR2801": {
+          "vg_div": 0.002,
+          "vg_ens": 1.9061,
+          "vg_lr": 0.8369,
+          "vg_nfp": 1.6536,
+          "vg_rec": 0.8261,
+          "vg_rn": 0.7756
+        },
+        "FR2802": {
+          "vg_div": 0.002,
+          "vg_ens": 0.2904,
+          "vg_lr": 2.9349,
+          "vg_nfp": 1.5878,
+          "vg_rec": 0.4113,
+          "vg_rn": 0.7742
+        },
+        "FR2803": {
+          "vg_div": 0.002,
+          "vg_ens": 1.9541,
+          "vg_lr": 1.443,
+          "vg_nfp": 0.4157,
+          "vg_rec": 1.281,
+          "vg_rn": 0.9045
+        },
+        "FR2804": {
+          "vg_div": 0.002,
+          "vg_ens": 2.3117,
+          "vg_lr": 0.002,
+          "vg_nfp": 1.0356,
+          "vg_rec": 1.6513,
+          "vg_rn": 0.9996
+        },
+        "FR3601": {
+          "vg_div": 0.002,
+          "vg_ens": 2.1808,
+          "vg_lr": 0.002,
+          "vg_nfp": 1.6475,
+          "vg_rec": 1.1735,
+          "vg_rn": 0.9962
+        },
+        "FR3602": {
+          "vg_div": 1.5124,
+          "vg_ens": 0.002,
+          "vg_lr": 2.6985,
+          "vg_nfp": 1.1324,
+          "vg_rec": 0.002,
+          "vg_rn": 0.6561
+        },
+        "FR3701": {
+          "vg_div": 0.002,
+          "vg_ens": 0.7642,
+          "vg_lr": 0.666,
+          "vg_nfp": 1.514,
+          "vg_rec": 2.2523,
+          "vg_rn": 0.8024
+        },
+        "FR3702": {
+          "vg_div": 0.002,
+          "vg_ens": 1.9664,
+          "vg_lr": 0.7725,
+          "vg_nfp": 1.6967,
+          "vg_rec": 0.7184,
+          "vg_rn": 0.8444
+        },
+        "FR3703": {
+          "vg_div": 4.4993,
+          "vg_ens": 0.4692,
+          "vg_lr": 0.002,
+          "vg_nfp": 0.4699,
+          "vg_rec": 0.3641,
+          "vg_rn": 0.1975
+        },
+        "FR3704": {
+          "vg_div": 0.002,
+          "vg_ens": 1.7621,
+          "vg_lr": 1.1415,
+          "vg_nfp": 2.2541,
+          "vg_rec": 0.002,
+          "vg_rn": 0.8396
+        },
+        "FR3705": {
+          "vg_div": 0.002,
+          "vg_ens": 1.4134,
+          "vg_lr": 1.2915,
+          "vg_nfp": 1.5384,
+          "vg_rec": 1.0101,
+          "vg_rn": 0.745
+        },
+        "FR4101": {
+          "vg_div": 0.002,
+          "vg_ens": 2.7781,
+          "vg_lr": 0.7855,
+          "vg_nfp": 1.465,
+          "vg_rec": 0.002,
+          "vg_rn": 0.9686
+        },
+        "FR4102": {
+          "vg_div": 0.002,
+          "vg_ens": 0.163,
+          "vg_lr": 1.7111,
+          "vg_nfp": 0.9309,
+          "vg_rec": 2.4685,
+          "vg_rn": 0.7253
+        },
+        "FR4103": {
+          "vg_div": 0.002,
+          "vg_ens": 2.3411,
+          "vg_lr": 0.002,
+          "vg_nfp": 1.5724,
+          "vg_rec": 1.0221,
+          "vg_rn": 1.0624
+        },
+        "FR4501": {
+          "vg_div": 0.002,
+          "vg_ens": 1.8597,
+          "vg_lr": 0.002,
+          "vg_nfp": 1.6046,
+          "vg_rec": 1.6141,
+          "vg_rn": 0.9199
+        },
+        "FR4502": {
+          "vg_div": 3.1318,
+          "vg_ens": 0.5968,
+          "vg_lr": 0.4417,
+          "vg_nfp": 1.0014,
+          "vg_rec": 0.4721,
+          "vg_rn": 0.3561
+        },
+        "FR4503": {
+          "vg_div": 0.002,
+          "vg_ens": 0.002,
+          "vg_lr": 3.0971,
+          "vg_nfp": 1.0727,
+          "vg_rec": 1.0126,
+          "vg_rn": 0.8162
+        },
+        "FR4504": {
+          "vg_div": 0.002,
+          "vg_ens": 0.9434,
+          "vg_lr": 1.6659,
+          "vg_nfp": 1.6536,
+          "vg_rec": 0.4326,
+          "vg_rn": 1.3025
+        },
+        "FR4505": {
+          "vg_div": 3.3046,
+          "vg_ens": 0.5726,
+          "vg_lr": 0.5804,
+          "vg_nfp": 0.6422,
+          "vg_rec": 0.4204,
+          "vg_rn": 0.4798
+        },
+        "FR4506": {
+          "vg_div": 0.002,
+          "vg_ens": 1.3536,
+          "vg_lr": 0.3586,
+          "vg_nfp": 1.5399,
+          "vg_rec": 2.2173,
+          "vg_rn": 0.5292
+        }
+      },
+      "groups": [
+        {
+          "id": "vg_nfp",
+          "name": "NFP Voters",
+          "population": 464553,
+          "turnout": 0.657,
+          "ideal": [
+            -0.76,
+            -0.72,
+            0.25,
+            -0.35,
+            0.85,
+            -0.65
+          ],
+          "weights": [
+            1.8,
+            1.8,
+            1.8,
+            1.8,
+            1.8,
+            1.8
+          ]
+        },
+        {
+          "id": "vg_ens",
+          "name": "ENS Voters",
+          "population": 476946,
+          "turnout": 0.657,
+          "ideal": [
+            0.28,
+            -0.25,
+            0.92,
+            0.6,
+            0.22,
+            0.08
+          ],
+          "weights": [
+            1.8,
+            1.8,
+            1.8,
+            1.8,
+            1.8,
+            1.8
+          ]
+        },
+        {
+          "id": "vg_div",
+          "name": "DIV Voters",
+          "population": 14722,
+          "turnout": 0.657,
+          "ideal": [
+            -0.05,
+            -0.1,
+            0.35,
+            0.05,
+            0.3,
+            -0.1
+          ],
+          "weights": [
+            1.8,
+            1.8,
+            1.8,
+            1.8,
+            1.8,
+            1.8
+          ]
+        },
+        {
+          "id": "vg_lr",
+          "name": "LR Voters",
+          "population": 169504,
+          "turnout": 0.657,
+          "ideal": [
+            0.62,
+            0.48,
+            0.45,
+            0.68,
+            -0.22,
+            0.58
+          ],
+          "weights": [
+            1.8,
+            1.8,
+            1.8,
+            1.8,
+            1.8,
+            1.8
+          ]
+        },
+        {
+          "id": "vg_rn",
+          "name": "RN Voters",
+          "population": 694253,
+          "turnout": 0.657,
+          "ideal": [
+            0.18,
+            0.82,
+            -0.82,
+            0.35,
+            -0.78,
+            0.96
+          ],
+          "weights": [
+            1.8,
+            1.8,
+            1.8,
+            1.8,
+            1.8,
+            1.8
+          ]
+        },
+        {
+          "id": "vg_rec",
+          "name": "REC Voters",
+          "population": 22682,
+          "turnout": 0.657,
+          "ideal": [
+            0.78,
+            0.94,
+            -0.88,
+            0.55,
+            -0.88,
+            0.98
+          ],
+          "weights": [
+            1.8,
+            1.8,
+            1.8,
+            1.8,
+            1.8,
+            1.8
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bfc",
+      "name": "Bourgogne-Franche-Comté",
+      "bloc": "north_east",
+      "seats": 27,
+      "precincts": 27,
+      "method": "runoff",
+      "threshold": 0,
+      "geo_pack": "fr_circonscriptions",
+      "district_seats": 1,
+      "poll_close_hour": 19.3,
+      "runoff": {
+        "majority_threshold": 0.5,
+        "min_registered_win_share": 0.25,
+        "qualify_share": 0.125,
+        "max_finalists": 4,
+        "abstention_scale": 0.35,
+        "desistement": true
+      },
+      "parties": [
+        {
+          "id": "nfp",
+          "name": "Nouveau Front Populaire",
+          "short_name": "NFP",
+          "color": "#e11d48",
+          "position": [
+            -0.76,
+            -0.72,
+            0.25,
+            -0.35,
+            0.85,
+            -0.65
+          ],
+          "appeal": 0
+        },
+        {
+          "id": "ens",
+          "name": "Ensemble (Renaissance / MoDem / Horizons)",
+          "short_name": "ENS",
+          "color": "#f59e0b",
+          "position": [
+            0.28,
+            -0.25,
+            0.92,
+            0.6,
+            0.22,
+            0.08
+          ],
+          "appeal": 0
+        },
+        {
+          "id": "div",
+          "name": "Régionalistes \u0026 Divers",
+          "short_name": "DIV",
+          "color": "#64748b",
+          "position": [
+            -0.05,
+            -0.1,
+            0.35,
+            0.05,
+            0.3,
+            -0.1
+          ],
+          "appeal": 0
+        },
+        {
+          "id": "lr",
+          "name": "Les Républicains \u0026 Droite",
+          "short_name": "LR",
+          "color": "#0066cc",
+          "position": [
+            0.62,
+            0.48,
+            0.45,
+            0.68,
+            -0.22,
+            0.58
+          ],
+          "appeal": 0
+        },
+        {
+          "id": "rn",
+          "name": "Rassemblement National \u0026 UXD",
+          "short_name": "RN",
+          "color": "#0d378a",
+          "position": [
+            0.18,
+            0.82,
+            -0.82,
+            0.35,
+            -0.78,
+            0.96
+          ],
+          "appeal": 0
+        },
+        {
+          "id": "rec",
+          "name": "Reconquête \u0026 Extrême Droite",
+          "short_name": "REC",
+          "color": "#581c87",
+          "position": [
+            0.78,
+            0.94,
+            -0.88,
+            0.55,
+            -0.88,
+            0.98
+          ],
+          "appeal": 0
+        }
+      ],
+      "party_bonus": {
+        "div": -0.5289,
+        "ens": 0.3229,
+        "lr": 0.2003,
+        "nfp": 0.3329,
+        "rec": -0.7115,
+        "rn": 0.3843
+      },
+      "district_tilts": {
+        "FR2101": {
+          "vg_div": 0.002,
+          "vg_ens": 1.9108,
+          "vg_lr": 1.3195,
+          "vg_nfp": 1.8651,
+          "vg_rec": 0.002,
+          "vg_rn": 0.9011
+        },
+        "FR2102": {
+          "vg_div": 2.5639,
+          "vg_ens": 0.7587,
+          "vg_lr": 0.2793,
+          "vg_nfp": 0.7773,
+          "vg_rec": 1.3119,
+          "vg_rn": 0.3089
+        },
+        "FR2103": {
+          "vg_div": 0.002,
+          "vg_ens": 1.8239,
+          "vg_lr": 0.8353,
+          "vg_nfp": 1.9739,
+          "vg_rec": 0.002,
+          "vg_rn": 1.3631
+        },
+        "FR2104": {
+          "vg_div": 0.002,
+          "vg_ens": 0.002,
+          "vg_lr": 3.4195,
+          "vg_nfp": 1.5745,
+          "vg_rec": 0.002,
+          "vg_rn": 1.0028
+        },
+        "FR2105": {
+          "vg_div": 0.0021,
+          "vg_ens": 2.9409,
+          "vg_lr": 0.182,
+          "vg_nfp": 1.6432,
+          "vg_rec": 0.002,
+          "vg_rn": 1.2305
+        },
+        "FR2501": {
+          "vg_div": 2.3824,
+          "vg_ens": 1.6838,
+          "vg_lr": 0.002,
+          "vg_nfp": 1.468,
+          "vg_rec": 0.002,
+          "vg_rn": 0.465
+        },
+        "FR2502": {
+          "vg_div": 0.002,
+          "vg_ens": 2.1576,
+          "vg_lr": 0.6717,
+          "vg_nfp": 2.459,
+          "vg_rec": 0.002,
+          "vg_rn": 0.7087
+        },
+        "FR2503": {
+          "vg_div": 0.002,
+          "vg_ens": 1.5119,
+          "vg_lr": 0.002,
+          "vg_nfp": 1.0123,
+          "vg_rec": 2.848,
+          "vg_rn": 0.6266
+        },
+        "FR2504": {
+          "vg_div": 3.1547,
+          "vg_ens": 0.8403,
+          "vg_lr": 0.002,
+          "vg_nfp": 0.9809,
+          "vg_rec": 0.002,
+          "vg_rn": 1.023
+        },
+        "FR2505": {
+          "vg_div": 1.3086,
+          "vg_ens": 0.6424,
+          "vg_lr": 2.5695,
+          "vg_nfp": 0.9022,
+          "vg_rec": 0.002,
+          "vg_rn": 0.5765
+        },
+        "FR3901": {
+          "vg_div": 0.002,
+          "vg_ens": 3.1363,
+          "vg_lr": 0.002,
+          "vg_nfp": 1.8634,
+          "vg_rec": 0.002,
+          "vg_rn": 0.9969
+        },
+        "FR3902": {
+          "vg_div": 0.002,
+          "vg_ens": 0.002,
+          "vg_lr": 1.605,
+          "vg_nfp": 0.7734,
+          "vg_rec": 3.3277,
+          "vg_rn": 0.293
+        },
+        "FR3903": {
+          "vg_div": 0.002,
+          "vg_ens": 0.002,
+          "vg_lr": 3.2836,
+          "vg_nfp": 1.7876,
+          "vg_rec": 0.002,
+          "vg_rn": 0.9258
+        },
+        "FR5801": {
+          "vg_div": 0.002,
+          "vg_ens": 1.7852,
+          "vg_lr": 0.3287,
+          "vg_nfp": 1.1928,
+          "vg_rec": 1.9874,
+          "vg_rn": 0.7045
+        },
+        "FR5802": {
+          "vg_div": 0.002,
+          "vg_ens": 1.2215,
+          "vg_lr": 0.3315,
+          "vg_nfp": 1.4326,
+          "vg_rec": 2.2483,
+          "vg_rn": 0.7648
+        },
+        "FR7001": {
+          "vg_div": 2.0107,
+          "vg_ens": 1.4911,
+          "vg_lr": 0.002,
+          "vg_nfp": 0.7979,
+          "vg_rec": 0.9839,
+          "vg_rn": 0.7163
+        },
+        "FR7002": {
+          "vg_div": 0.002,
+          "vg_ens": 1.0863,
+          "vg_lr": 1.0343,
+          "vg_nfp": 1.6775,
+          "vg_rec": 1.0171,
+          "vg_rn": 1.183
+        },
+        "FR7101": {
+          "vg_div": 0.002,
+          "vg_ens": 1.5861,
+          "vg_lr": 0.234,
+          "vg_nfp": 1.2551,
+          "vg_rec": 2.4261,
+          "vg_rn": 0.4976
+        },
+        "FR7102": {
+          "vg_div": 0.002,
+          "vg_ens": 0.6543,
+          "vg_lr": 3.2292,
+          "vg_nfp": 1.2587,
+          "vg_rec": 0.002,
+          "vg_rn": 0.8549
+        },
+        "FR7103": {
+          "vg_div": 0.002,
+          "vg_ens": 1.4918,
+          "vg_lr": 0.667,
+          "vg_nfp": 1.0395,
+          "vg_rec": 2.0812,
+          "vg_rn": 0.7191
+        },
+        "FR7104": {
+          "vg_div": 0.002,
+          "vg_ens": 0.002,
+          "vg_lr": 1.6473,
+          "vg_nfp": 1.714,
+          "vg_rec": 1.8442,
+          "vg_rn": 0.793
+        },
+        "FR7105": {
+          "vg_div": 0.002,
+          "vg_ens": 1.6141,
+          "vg_lr": 1.8574,
+          "vg_nfp": 1.7075,
+          "vg_rec": 0.002,
+          "vg_rn": 0.8181
+        },
+        "FR8901": {
+          "vg_div": 0.002,
+          "vg_ens": 1.1335,
+          "vg_lr": 1.1389,
+          "vg_nfp": 1.5195,
+          "vg_rec": 1.4318,
+          "vg_rn": 0.7747
+        },
+        "FR8902": {
+          "vg_div": 1.7398,
+          "vg_ens": 0.7811,
+          "vg_lr": 0.002,
+          "vg_nfp": 0.4835,
+          "vg_rec": 2.6696,
+          "vg_rn": 0.326
+        },
+        "FR8903": {
+          "vg_div": 0.002,
+          "vg_ens": 1.4237,
+          "vg_lr": 0.3282,
+          "vg_nfp": 1.8886,
+          "vg_rec": 1.1574,
+          "vg_rn": 1.2002
+        },
+        "FR9001": {
+          "vg_div": 0.002,
+          "vg_ens": 0.4882,
+          "vg_lr": 1.8452,
+          "vg_nfp": 0.8726,
+          "vg_rec": 1.8668,
+          "vg_rn": 0.926
+        },
+        "FR9002": {
+          "vg_div": 0.002,
+          "vg_ens": 1.0453,
+          "vg_lr": 1.9751,
+          "vg_nfp": 1.6273,
+          "vg_rec": 0.002,
+          "vg_rn": 1.3488
+        }
+      },
+      "groups": [
+        {
+          "id": "vg_nfp",
+          "name": "NFP Voters",
+          "population": 514417,
+          "turnout": 0.674,
+          "ideal": [
+            -0.76,
+            -0.72,
+            0.25,
+            -0.35,
+            0.85,
+            -0.65
+          ],
+          "weights": [
+            1.8,
+            1.8,
+            1.8,
+            1.8,
+            1.8,
+            1.8
+          ]
+        },
+        {
+          "id": "vg_ens",
+          "name": "ENS Voters",
+          "population": 400893,
+          "turnout": 0.674,
+          "ideal": [
+            0.28,
+            -0.25,
+            0.92,
+            0.6,
+            0.22,
+            0.08
+          ],
+          "weights": [
+            1.8,
+            1.8,
+            1.8,
+            1.8,
+            1.8,
+            1.8
+          ]
+        },
+        {
+          "id": "vg_div",
+          "name": "DIV Voters",
+          "population": 15873,
+          "turnout": 0.674,
+          "ideal": [
+            -0.05,
+            -0.1,
+            0.35,
+            0.05,
+            0.3,
+            -0.1
+          ],
+          "weights": [
+            1.8,
+            1.8,
+            1.8,
+            1.8,
+            1.8,
+            1.8
+          ]
+        },
+        {
+          "id": "vg_lr",
+          "name": "LR Voters",
+          "population": 252038,
+          "turnout": 0.674,
+          "ideal": [
+            0.62,
+            0.48,
+            0.45,
+            0.68,
+            -0.22,
+            0.58
+          ],
+          "weights": [
+            1.8,
+            1.8,
+            1.8,
+            1.8,
+            1.8,
+            1.8
+          ]
+        },
+        {
+          "id": "vg_rn",
+          "name": "RN Voters",
+          "population": 792476,
+          "turnout": 0.674,
+          "ideal": [
+            0.18,
+            0.82,
+            -0.82,
+            0.35,
+            -0.78,
+            0.96
+          ],
+          "weights": [
+            1.8,
+            1.8,
+            1.8,
+            1.8,
+            1.8,
+            1.8
+          ]
+        },
+        {
+          "id": "vg_rec",
+          "name": "REC Voters",
+          "population": 15891,
+          "turnout": 0.674,
+          "ideal": [
+            0.78,
+            0.94,
+            -0.88,
+            0.55,
+            -0.88,
+            0.98
+          ],
+          "weights": [
+            1.8,
+            1.8,
+            1.8,
+            1.8,
+            1.8,
+            1.8
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nor",
+      "name": "Normandie",
+      "bloc": "west",
+      "seats": 28,
+      "precincts": 28,
+      "method": "runoff",
+      "threshold": 0,
+      "geo_pack": "fr_circonscriptions",
+      "district_seats": 1,
+      "poll_close_hour": 19.3,
+      "runoff": {
+        "majority_threshold": 0.5,
+        "min_registered_win_share": 0.25,
+        "qualify_share": 0.125,
+        "max_finalists": 4,
+        "abstention_scale": 0.35,
+        "desistement": true
+      },
+      "parties": [
+        {
+          "id": "nfp",
+          "name": "Nouveau Front Populaire",
+          "short_name": "NFP",
+          "color": "#e11d48",
+          "position": [
+            -0.76,
+            -0.72,
+            0.25,
+            -0.35,
+            0.85,
+            -0.65
+          ],
+          "appeal": 0
+        },
+        {
+          "id": "ens",
+          "name": "Ensemble (Renaissance / MoDem / Horizons)",
+          "short_name": "ENS",
+          "color": "#f59e0b",
+          "position": [
+            0.28,
+            -0.25,
+            0.92,
+            0.6,
+            0.22,
+            0.08
+          ],
+          "appeal": 0
+        },
+        {
+          "id": "div",
+          "name": "Régionalistes \u0026 Divers",
+          "short_name": "DIV",
+          "color": "#64748b",
+          "position": [
+            -0.05,
+            -0.1,
+            0.35,
+            0.05,
+            0.3,
+            -0.1
+          ],
+          "appeal": 0
+        },
+        {
+          "id": "lr",
+          "name": "Les Républicains \u0026 Droite",
+          "short_name": "LR",
+          "color": "#0066cc",
+          "position": [
+            0.62,
+            0.48,
+            0.45,
+            0.68,
+            -0.22,
+            0.58
+          ],
+          "appeal": 0
+        },
+        {
+          "id": "rn",
+          "name": "Rassemblement National \u0026 UXD",
+          "short_name": "RN",
+          "color": "#0d378a",
+          "position": [
+            0.18,
+            0.82,
+            -0.82,
+            0.35,
+            -0.78,
+            0.96
+          ],
+          "appeal": 0
+        },
+        {
+          "id": "rec",
+          "name": "Reconquête \u0026 Extrême Droite",
+          "short_name": "REC",
+          "color": "#581c87",
+          "position": [
+            0.78,
+            0.94,
+            -0.88,
+            0.55,
+            -0.88,
+            0.98
+          ],
+          "appeal": 0
+        }
+      ],
+      "party_bonus": {
+        "div": -0.5783,
+        "ens": 0.3136,
+        "lr": 0.1153,
+        "nfp": 0.2978,
+        "rec": -0.5013,
+        "rn": 0.3528
+      },
+      "district_tilts": {
+        "FR1401": {
+          "vg_div": 0.002,
+          "vg_ens": 0.002,
+          "vg_lr": 3.6789,
+          "vg_nfp": 1.1252,
+          "vg_rec": 0.7364,
+          "vg_rn": 0.4584
+        },
+        "FR1402": {
+          "vg_div": 0.002,
+          "vg_ens": 0.6548,
+          "vg_lr": 1.7768,
+          "vg_nfp": 1.8096,
+          "vg_rec": 0.9493,
+          "vg_rn": 0.8082
+        },
+        "FR1403": {
+          "vg_div": 0.002,
+          "vg_ens": 2.4191,
+          "vg_lr": 0.002,
+          "vg_nfp": 1.2719,
+          "vg_rec": 1.2905,
+          "vg_rn": 1.0166
+        },
+        "FR1404": {
+          "vg_div": 0.002,
+          "vg_ens": 1.8151,
+          "vg_lr": 1.0037,
+          "vg_nfp": 1.0586,
+          "vg_rec": 1.4421,
+          "vg_rn": 0.6791
+        },
+        "FR1405": {
+          "vg_div": 0.002,
+          "vg_ens": 1.2848,
+          "vg_lr": 1.4924,
+          "vg_nfp": 1.261,
+          "vg_rec": 1.3442,
+          "vg_rn": 0.6162
+        },
+        "FR1406": {
+          "vg_div": 0.002,
+          "vg_ens": 2.0997,
+          "vg_lr": 0.002,
+          "vg_nfp": 1.3248,
+          "vg_rec": 1.8154,
+          "vg_rn": 0.7584
+        },
+        "FR2701": {
+          "vg_div": 0.0021,
+          "vg_ens": 2.2086,
+          "vg_lr": 0.002,
+          "vg_nfp": 1.7126,
+          "vg_rec": 0.7081,
+          "vg_rn": 1.3684
+        },
+        "FR2702": {
+          "vg_div": 0.002,
+          "vg_ens": 1.2631,
+          "vg_lr": 1.8797,
+          "vg_nfp": 1.524,
+          "vg_rec": 0.1316,
+          "vg_rn": 1.1998
+        },
+        "FR2703": {
+          "vg_div": 0.0023,
+          "vg_ens": 2.7682,
+          "vg_lr": 0.002,
+          "vg_nfp": 1.4247,
+          "vg_rec": 0.2019,
+          "vg_rn": 1.6027
+        },
+        "FR2704": {
+          "vg_div": 0.0022,
+          "vg_ens": 1.8479,
+          "vg_lr": 0.002,
+          "vg_nfp": 2.8098,
+          "vg_rec": 0.002,
+          "vg_rn": 1.3391
+        },
+        "FR2705": {
+          "vg_div": 1.5405,
+          "vg_ens": 1.4723,
+          "vg_lr": 0.6887,
+          "vg_nfp": 1.2726,
+          "vg_rec": 0.002,
+          "vg_rn": 1.0253
+        },
+        "FR5001": {
+          "vg_div": 0.4161,
+          "vg_ens": 0.3198,
+          "vg_lr": 3.6563,
+          "vg_nfp": 0.9577,
+          "vg_rec": 0.002,
+          "vg_rn": 0.6497
+        },
+        "FR5002": {
+          "vg_div": 0.002,
+          "vg_ens": 2.6759,
+          "vg_lr": 0.9204,
+          "vg_nfp": 1.1563,
+          "vg_rec": 0.4457,
+          "vg_rn": 0.8
+        },
+        "FR5003": {
+          "vg_div": 4.9406,
+          "vg_ens": 0.3537,
+          "vg_lr": 0.002,
+          "vg_nfp": 0.2254,
+          "vg_rec": 0.3295,
+          "vg_rn": 0.1509
+        },
+        "FR5004": {
+          "vg_div": 0.002,
+          "vg_ens": 1.0126,
+          "vg_lr": 1.514,
+          "vg_nfp": 1.9686,
+          "vg_rec": 0.8543,
+          "vg_rn": 0.649
+        },
+        "FR6101": {
+          "vg_div": 0.002,
+          "vg_ens": 2.0465,
+          "vg_lr": 0.002,
+          "vg_nfp": 1.6143,
+          "vg_rec": 1.5567,
+          "vg_rn": 0.7808
+        },
+        "FR6102": {
+          "vg_div": 0.002,
+          "vg_ens": 0.2773,
+          "vg_lr": 3.0549,
+          "vg_nfp": 0.8682,
+          "vg_rec": 1.0387,
+          "vg_rn": 0.7596
+        },
+        "FR6103": {
+          "vg_div": 0.002,
+          "vg_ens": 0.002,
+          "vg_lr": 3.9768,
+          "vg_nfp": 1.1381,
+          "vg_rec": 0.2435,
+          "vg_rn": 0.6402
+        },
+        "FR7601": {
+          "vg_div": 0.002,
+          "vg_ens": 1.1652,
+          "vg_lr": 0.6639,
+          "vg_nfp": 1.5192,
+          "vg_rec": 1.6418,
+          "vg_rn": 1.0086
+        },
+        "FR7602": {
+          "vg_div": 0.002,
+          "vg_ens": 1.6144,
+          "vg_lr": 1.0671,
+          "vg_nfp": 1.4139,
+          "vg_rec": 1.175,
+          "vg_rn": 0.728
+        },
+        "FR7603": {
+          "vg_div": 0.002,
+          "vg_ens": 0.5313,
+          "vg_lr": 0.7304,
+          "vg_nfp": 1.5568,
+          "vg_rec": 1.7537,
+          "vg_rn": 1.4266
+        },
+        "FR7604": {
+          "vg_div": 0.002,
+          "vg_ens": 1.5512,
+          "vg_lr": 0.002,
+          "vg_nfp": 1.8599,
+          "vg_rec": 0.9898,
+          "vg_rn": 1.5971
+        },
+        "FR7605": {
+          "vg_div": 0.002,
+          "vg_ens": 1.6917,
+          "vg_lr": 0.002,
+          "vg_nfp": 2.5051,
+          "vg_rec": 0.6083,
+          "vg_rn": 1.1927
+        },
+        "FR7606": {
+          "vg_div": 0.002,
+          "vg_ens": 0.002,
+          "vg_lr": 2.0787,
+          "vg_nfp": 2.2784,
+          "vg_rec": 0.4889,
+          "vg_rn": 1.1522
+        },
+        "FR7607": {
+          "vg_div": 0.002,
+          "vg_ens": 1.7076,
+          "vg_lr": 0.1998,
+          "vg_nfp": 1.3055,
+          "vg_rec": 1.9158,
+          "vg_rn": 0.8699
+        },
+        "FR7608": {
+          "vg_div": 0.002,
+          "vg_ens": 1.2175,
+          "vg_lr": 0.4791,
+          "vg_nfp": 1.9867,
+          "vg_rec": 0.002,
+          "vg_rn": 2.3131
+        },
+        "FR7609": {
+          "vg_div": 0.002,
+          "vg_ens": 2.0973,
+          "vg_lr": 0.002,
+          "vg_nfp": 1.2254,
+          "vg_rec": 1.6138,
+          "vg_rn": 1.0617
+        },
+        "FR7610": {
+          "vg_div": 0.002,
+          "vg_ens": 1.5855,
+          "vg_lr": 0.8107,
+          "vg_nfp": 1.0945,
+          "vg_rec": 1.4646,
+          "vg_rn": 1.043
+        }
+      },
+      "groups": [
+        {
+          "id": "vg_nfp",
+          "name": "NFP Voters",
+          "population": 667305,
+          "turnout": 0.669,
+          "ideal": [
+            -0.76,
+            -0.72,
+            0.25,
+            -0.35,
+            0.85,
+            -0.65
+          ],
+          "weights": [
+            1.8,
+            1.8,
+            1.8,
+            1.8,
+            1.8,
+            1.8
+          ]
+        },
+        {
+          "id": "vg_ens",
+          "name": "ENS Voters",
+          "population": 566010,
+          "turnout": 0.669,
+          "ideal": [
+            0.28,
+            -0.25,
+            0.92,
+            0.6,
+            0.22,
+            0.08
+          ],
+          "weights": [
+            1.8,
+            1.8,
+            1.8,
+            1.8,
+            1.8,
+            1.8
+          ]
+        },
+        {
+          "id": "vg_div",
+          "name": "DIV Voters",
+          "population": 19289,
+          "turnout": 0.669,
+          "ideal": [
+            -0.05,
+            -0.1,
+            0.35,
+            0.05,
+            0.3,
+            -0.1
+          ],
+          "weights": [
+            1.8,
+            1.8,
+            1.8,
+            1.8,
+            1.8,
+            1.8
+          ]
+        },
+        {
+          "id": "vg_lr",
+          "name": "LR Voters",
+          "population": 249346,
+          "turnout": 0.669,
+          "ideal": [
+            0.62,
+            0.48,
+            0.45,
+            0.68,
+            -0.22,
+            0.58
+          ],
+          "weights": [
+            1.8,
+            1.8,
+            1.8,
+            1.8,
+            1.8,
+            1.8
+          ]
+        },
+        {
+          "id": "vg_rn",
+          "name": "RN Voters",
+          "population": 878440,
+          "turnout": 0.669,
+          "ideal": [
+            0.18,
+            0.82,
+            -0.82,
+            0.35,
+            -0.78,
+            0.96
+          ],
+          "weights": [
+            1.8,
+            1.8,
+            1.8,
+            1.8,
+            1.8,
+            1.8
+          ]
+        },
+        {
+          "id": "vg_rec",
+          "name": "REC Voters",
+          "population": 37875,
+          "turnout": 0.669,
+          "ideal": [
+            0.78,
+            0.94,
+            -0.88,
+            0.55,
+            -0.88,
+            0.98
+          ],
+          "weights": [
+            1.8,
+            1.8,
+            1.8,
+            1.8,
+            1.8,
+            1.8
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hdf",
+      "name": "Hauts-de-France",
+      "bloc": "north_east",
+      "seats": 50,
+      "precincts": 50,
+      "method": "runoff",
+      "threshold": 0,
+      "geo_pack": "fr_circonscriptions",
+      "district_seats": 1,
+      "poll_close_hour": 19.5,
+      "runoff": {
+        "majority_threshold": 0.5,
+        "min_registered_win_share": 0.25,
+        "qualify_share": 0.125,
+        "max_finalists": 4,
+        "abstention_scale": 0.35,
+        "desistement": true
+      },
+      "parties": [
+        {
+          "id": "nfp",
+          "name": "Nouveau Front Populaire",
+          "short_name": "NFP",
+          "color": "#e11d48",
+          "position": [
+            -0.76,
+            -0.72,
+            0.25,
+            -0.35,
+            0.85,
+            -0.65
+          ],
+          "appeal": 0
+        },
+        {
+          "id": "ens",
+          "name": "Ensemble (Renaissance / MoDem / Horizons)",
+          "short_name": "ENS",
+          "color": "#f59e0b",
+          "position": [
+            0.28,
+            -0.25,
+            0.92,
+            0.6,
+            0.22,
+            0.08
+          ],
+          "appeal": 0
+        },
+        {
+          "id": "div",
+          "name": "Régionalistes \u0026 Divers",
+          "short_name": "DIV",
+          "color": "#64748b",
+          "position": [
+            -0.05,
+            -0.1,
+            0.35,
+            0.05,
+            0.3,
+            -0.1
+          ],
+          "appeal": 0
+        },
+        {
+          "id": "lr",
+          "name": "Les Républicains \u0026 Droite",
+          "short_name": "LR",
+          "color": "#0066cc",
+          "position": [
+            0.62,
+            0.48,
+            0.45,
+            0.68,
+            -0.22,
+            0.58
+          ],
+          "appeal": 0
+        },
+        {
+          "id": "rn",
+          "name": "Rassemblement National \u0026 UXD",
+          "short_name": "RN",
+          "color": "#0d378a",
+          "position": [
+            0.18,
+            0.82,
+            -0.82,
+            0.35,
+            -0.78,
+            0.96
+          ],
+          "appeal": 0
+        },
+        {
+          "id": "rec",
+          "name": "Reconquête \u0026 Extrême Droite",
+          "short_name": "REC",
+          "color": "#581c87",
+          "position": [
+            0.78,
+            0.94,
+            -0.88,
+            0.55,
+            -0.88,
+            0.98
+          ],
+          "appeal": 0
+        }
+      ],
+      "party_bonus": {
+        "div": -0.5083,
+        "ens": 0.2658,
+        "lr": 0.1295,
+        "nfp": 0.3002,
+        "rec": -0.5446,
+        "rn": 0.3574
+      },
+      "district_tilts": {
+        "FR0201": {
+          "vg_div": 0.7607,
+          "vg_ens": 2.1854,
+          "vg_lr": 0.002,
+          "vg_nfp": 1.4435,
+          "vg_rec": 0.4135,
+          "vg_rn": 1.1967
+        },
+        "FR0202": {
+          "vg_div": 0.002,
+          "vg_ens": 0.002,
+          "vg_lr": 3.7574,
+          "vg_nfp": 1.0109,
+          "vg_rec": 0.3059,
+          "vg_rn": 0.9242
+        },
+        "FR0203": {
+          "vg_div": 0.002,
+          "vg_ens": 0.002,
+          "vg_lr": 0.002,
+          "vg_nfp": 0.4404,
+          "vg_rec": 5.5593,
+          "vg_rn": 0.002
+        },
+        "FR0204": {
+          "vg_div": 0.002,
+          "vg_ens": 2.5562,
+          "vg_lr": 0.002,
+          "vg_nfp": 1.8344,
+          "vg_rec": 0.1347,
+          "vg_rn": 1.4727
+        },
+        "FR0205": {
+          "vg_div": 0.002,
+          "vg_ens": 2.3199,
+          "vg_lr": 0.6195,
+          "vg_nfp": 1.716,
+          "vg_rec": 0.002,
+          "vg_rn": 1.3421
+        },
+        "FR5901": {
+          "vg_div": 1.1598,
+          "vg_ens": 1.0576,
+          "vg_lr": 0.7879,
+          "vg_nfp": 2.1323,
+          "vg_rec": 0.002,
+          "vg_rn": 0.861
+        },
+        "FR5902": {
+          "vg_div": 0.4814,
+          "vg_ens": 1.3687,
+          "vg_lr": 1.053,
+          "vg_nfp": 1.9731,
+          "vg_rec": 0.002,
+          "vg_rn": 1.1223
+        },
+        "FR5903": {
+          "vg_div": 0.002,
+          "vg_ens": 0.002,
+          "vg_lr": 0.002,
+          "vg_nfp": 3.8238,
+          "vg_rec": 0.9023,
+          "vg_rn": 1.2718
+        },
+        "FR5904": {
+          "vg_div": 0.002,
+          "vg_ens": 2.2113,
+          "vg_lr": 1.2582,
+          "vg_nfp": 1.4011,
+          "vg_rec": 0.4151,
+          "vg_rn": 0.7129
+        },
+        "FR5905": {
+          "vg_div": 0.002,
+          "vg_ens": 0.002,
+          "vg_lr": 3.8043,
+          "vg_nfp": 1.1417,
+          "vg_rec": 0.002,
+          "vg_rn": 1.0519
+        },
+        "FR5906": {
+          "vg_div": 0.002,
+          "vg_ens": 3.1018,
+          "vg_lr": 0.7145,
+          "vg_nfp": 1.0821,
+          "vg_rec": 0.002,
+          "vg_rn": 1.0992
+        },
+        "FR5907": {
+          "vg_div": 0.002,
+          "vg_ens": 1.6998,
+          "vg_lr": 0.002,
+          "vg_nfp": 0.9564,
+          "vg_rec": 2.3405,
+          "vg_rn": 1.0022
+        },
+        "FR5908": {
+          "vg_div": 0.002,
+          "vg_ens": 0.5504,
+          "vg_lr": 0.002,
+          "vg_nfp": 1.0745,
+          "vg_rec": 3.586,
+          "vg_rn": 0.7884
+        },
+        "FR5909": {
+          "vg_div": 0.002,
+          "vg_ens": 1.72,
+          "vg_lr": 1.2632,
+          "vg_nfp": 0.9827,
+          "vg_rec": 1.2324,
+          "vg_rn": 0.8008
+        },
+        "FR5910": {
+          "vg_div": 0.002,
+          "vg_ens": 2.5931,
+          "vg_lr": 0.3432,
+          "vg_nfp": 1.1246,
+          "vg_rec": 0.002,
+          "vg_rn": 1.9361
+        },
+        "FR5911": {
+          "vg_div": 0.002,
+          "vg_ens": 2.494,
+          "vg_lr": 0.002,
+          "vg_nfp": 2.4029,
+          "vg_rec": 0.002,
+          "vg_rn": 1.1004
+        },
+        "FR5912": {
+          "vg_div": 0.002,
+          "vg_ens": 0.002,
+          "vg_lr": 2.5163,
+          "vg_nfp": 1.5921,
+          "vg_rec": 0.6735,
+          "vg_rn": 1.2164
+        },
+        "FR5913": {
+          "vg_div": 5.728,
+          "vg_ens": 0.002,
+          "vg_lr": 0.002,
+          "vg_nfp": 0.1243,
+          "vg_rec": 0.002,
+          "vg_rn": 0.1476
+        },
+        "FR5914": {
+          "vg_div": 0.002,
+          "vg_ens": 0.002,
+          "vg_lr": 3.5988,
+          "vg_nfp": 0.8961,
+          "vg_rec": 0.6653,
+          "vg_rn": 0.8385
+        },
+        "FR5915": {
+          "vg_div": 0.002,
+          "vg_ens": 0.002,
+          "vg_lr": 3.7562,
+          "vg_nfp": 1.3096,
+          "vg_rec": 0.002,
+          "vg_rn": 0.932
+        },
+        "FR5916": {
+          "vg_div": 0.002,
+          "vg_ens": 1.6941,
+          "vg_lr": 0.002,
+          "vg_nfp": 2.1258,
+          "vg_rec": 0.002,
+          "vg_rn": 2.1769
+        },
+        "FR5917": {
+          "vg_div": 0.002,
+          "vg_ens": 1.1537,
+          "vg_lr": 1.1792,
+          "vg_nfp": 1.9277,
+          "vg_rec": 0.002,
+          "vg_rn": 1.7368
+        },
+        "FR5918": {
+          "vg_div": 0.002,
+          "vg_ens": 0.002,
+          "vg_lr": 3.8442,
+          "vg_nfp": 1.0199,
+          "vg_rec": 0.002,
+          "vg_rn": 1.1337
+        },
+        "FR5919": {
+          "vg_div": 3.195,
+          "vg_ens": 0.7603,
+          "vg_lr": 0.002,
+          "vg_nfp": 0.8392,
+          "vg_rec": 0.002,
+          "vg_rn": 1.2048
+        },
+        "FR5920": {
+          "vg_div": 0.002,
+          "vg_ens": 1.7493,
+          "vg_lr": 0.002,
+          "vg_nfp": 2.2233,
+          "vg_rec": 0.002,
+          "vg_rn": 2.0243
+        },
+        "FR5921": {
+          "vg_div": 0.002,
+          "vg_ens": 2.481,
+          "vg_lr": 0.0717,
+          "vg_nfp": 1.3486,
+          "vg_rec": 0.6581,
+          "vg_rn": 1.439
+        },
+        "FR6001": {
+          "vg_div": 1.9747,
+          "vg_ens": 0.492,
+          "vg_lr": 1.993,
+          "vg_nfp": 0.8592,
+          "vg_rec": 0.002,
+          "vg_rn": 0.6807
+        },
+        "FR6002": {
+          "vg_div": 3.037,
+          "vg_ens": 0.002,
+          "vg_lr": 1.1616,
+          "vg_nfp": 0.6419,
+          "vg_rec": 0.6181,
+          "vg_rn": 0.5414
+        },
+        "FR6003": {
+          "vg_div": 1.673,
+          "vg_ens": 1.6272,
+          "vg_lr": 0.002,
+          "vg_nfp": 1.5125,
+          "vg_rec": 0.002,
+          "vg_rn": 1.1865
+        },
+        "FR6004": {
+          "vg_div": 0.3494,
+          "vg_ens": 2.5798,
+          "vg_lr": 0.5152,
+          "vg_nfp": 0.9824,
+          "vg_rec": 0.8848,
+          "vg_rn": 0.6885
+        },
+        "FR6005": {
+          "vg_div": 0.002,
+          "vg_ens": 1.1497,
+          "vg_lr": 1.7304,
+          "vg_nfp": 1.3303,
+          "vg_rec": 1.0443,
+          "vg_rn": 0.7441
+        },
+        "FR6006": {
+          "vg_div": 0.002,
+          "vg_ens": 2.0728,
+          "vg_lr": 0.5583,
+          "vg_nfp": 1.4317,
+          "vg_rec": 0.9579,
+          "vg_rn": 0.9777
+        },
+        "FR6007": {
+          "vg_div": 0.002,
+          "vg_ens": 0.4769,
+          "vg_lr": 2.3646,
+          "vg_nfp": 1.2257,
+          "vg_rec": 0.9034,
+          "vg_rn": 1.0281
+        },
+        "FR6201": {
+          "vg_div": 0.002,
+          "vg_ens": 1.4142,
+          "vg_lr": 1.6715,
+          "vg_nfp": 1.5816,
+          "vg_rec": 0.002,
+          "vg_rn": 1.3302
+        },
+        "FR6202": {
+          "vg_div": 1.7103,
+          "vg_ens": 1.9622,
+          "vg_lr": 0.2366,
+          "vg_nfp": 0.7404,
+          "vg_rec": 0.553,
+          "vg_rn": 0.7975
+        },
+        "FR6203": {
+          "vg_div": 0.002,
+          "vg_ens": 0.9268,
+          "vg_lr": 0.002,
+          "vg_nfp": 1.5678,
+          "vg_rec": 0.3718,
+          "vg_rn": 3.1321
+        },
+        "FR6204": {
+          "vg_div": 0.002,
+          "vg_ens": 3.0366,
+          "vg_lr": 0.9908,
+          "vg_nfp": 1.0553,
+          "vg_rec": 0.002,
+          "vg_rn": 0.9152
+        },
+        "FR6205": {
+          "vg_div": 0.002,
+          "vg_ens": 1.933,
+          "vg_lr": 0.6202,
+          "vg_nfp": 1.895,
+          "vg_rec": 0.002,
+          "vg_rn": 1.549
+        },
+        "FR6206": {
+          "vg_div": 0.2821,
+          "vg_ens": 2.6859,
+          "vg_lr": 0.7804,
+          "vg_nfp": 1.1058,
+          "vg_rec": 0.002,
+          "vg_rn": 1.1452
+        },
+        "FR6207": {
+          "vg_div": 0.002,
+          "vg_ens": 0.002,
+          "vg_lr": 3.8631,
+          "vg_nfp": 0.8099,
+          "vg_rec": 0.002,
+          "vg_rn": 1.3248
+        },
+        "FR6208": {
+          "vg_div": 2.3029,
+          "vg_ens": 1.0029,
+          "vg_lr": 0.002,
+          "vg_nfp": 1.375,
+          "vg_rec": 0.1914,
+          "vg_rn": 1.1276
+        },
+        "FR6209": {
+          "vg_div": 0.002,
+          "vg_ens": 3.0956,
+          "vg_lr": 0.002,
+          "vg_nfp": 1.1149,
+          "vg_rec": 0.002,
+          "vg_rn": 1.7866
+        },
+        "FR6210": {
+          "vg_div": 0.002,
+          "vg_ens": 0.7844,
+          "vg_lr": 1.6441,
+          "vg_nfp": 1.2925,
+          "vg_rec": 0.002,
+          "vg_rn": 2.2762
+        },
+        "FR6211": {
+          "vg_div": 0.002,
+          "vg_ens": 0.7002,
+          "vg_lr": 0.686,
+          "vg_nfp": 1.7521,
+          "vg_rec": 0.6947,
+          "vg_rn": 2.1652
+        },
+        "FR6212": {
+          "vg_div": 0.002,
+          "vg_ens": 1.8937,
+          "vg_lr": 0.002,
+          "vg_nfp": 1.6267,
+          "vg_rec": 0.002,
+          "vg_rn": 2.4763
+        },
+        "FR8001": {
+          "vg_div": 0.002,
+          "vg_ens": 2.4366,
+          "vg_lr": 0.002,
+          "vg_nfp": 2.6229,
+          "vg_rec": 0.002,
+          "vg_rn": 0.9381
+        },
+        "FR8002": {
+          "vg_div": 0.002,
+          "vg_ens": 2.5052,
+          "vg_lr": 0.7067,
+          "vg_nfp": 1.4487,
+          "vg_rec": 0.5631,
+          "vg_rn": 0.7749
+        },
+        "FR8003": {
+          "vg_div": 0.002,
+          "vg_ens": 0.4731,
+          "vg_lr": 3.2843,
+          "vg_nfp": 1.1017,
+          "vg_rec": 0.09,
+          "vg_rn": 1.0494
+        },
+        "FR8004": {
+          "vg_div": 0.002,
+          "vg_ens": 1.8369,
+          "vg_lr": 1.6609,
+          "vg_nfp": 1.3628,
+          "vg_rec": 0.002,
+          "vg_rn": 1.1372
+        },
+        "FR8005": {
+          "vg_div": 0.002,
+          "vg_ens": 2.1037,
+          "vg_lr": 1.031,
+          "vg_nfp": 1.1891,
+          "vg_rec": 0.2795,
+          "vg_rn": 1.395
+        }
+      },
+      "groups": [
+        {
+          "id": "vg_nfp",
+          "name": "NFP Voters",
+          "population": 1106301,
+          "turnout": 0.632,
+          "ideal": [
+            -0.76,
+            -0.72,
+            0.25,
+            -0.35,
+            0.85,
+            -0.65
+          ],
+          "weights": [
+            1.8,
+            1.8,
+            1.8,
+            1.8,
+            1.8,
+            1.8
+          ]
+        },
+        {
+          "id": "vg_ens",
+          "name": "ENS Voters",
+          "population": 732677,
+          "turnout": 0.632,
+          "ideal": [
+            0.28,
+            -0.25,
+            0.92,
+            0.6,
+            0.22,
+            0.08
+          ],
+          "weights": [
+            1.8,
+            1.8,
+            1.8,
+            1.8,
+            1.8,
+            1.8
+          ]
+        },
+        {
+          "id": "vg_div",
+          "name": "DIV Voters",
+          "population": 39195,
+          "turnout": 0.632,
+          "ideal": [
+            -0.05,
+            -0.1,
+            0.35,
+            0.05,
+            0.3,
+            -0.1
+          ],
+          "weights": [
+            1.8,
+            1.8,
+            1.8,
+            1.8,
+            1.8,
+            1.8
+          ]
+        },
+        {
+          "id": "vg_lr",
+          "name": "LR Voters",
+          "population": 450767,
+          "turnout": 0.632,
+          "ideal": [
+            0.62,
+            0.48,
+            0.45,
+            0.68,
+            -0.22,
+            0.58
+          ],
+          "weights": [
+            1.8,
+            1.8,
+            1.8,
+            1.8,
+            1.8,
+            1.8
+          ]
+        },
+        {
+          "id": "vg_rn",
+          "name": "RN Voters",
+          "population": 1871589,
+          "turnout": 0.632,
+          "ideal": [
+            0.18,
+            0.82,
+            -0.82,
+            0.35,
+            -0.78,
+            0.96
+          ],
+          "weights": [
+            1.8,
+            1.8,
+            1.8,
+            1.8,
+            1.8,
+            1.8
+          ]
+        },
+        {
+          "id": "vg_rec",
+          "name": "REC Voters",
+          "population": 68748,
+          "turnout": 0.632,
+          "ideal": [
+            0.78,
+            0.94,
+            -0.88,
+            0.55,
+            -0.88,
+            0.98
+          ],
+          "weights": [
+            1.8,
+            1.8,
+            1.8,
+            1.8,
+            1.8,
+            1.8
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ges",
+      "name": "Grand Est",
+      "bloc": "north_east",
+      "seats": 49,
+      "precincts": 49,
+      "method": "runoff",
+      "threshold": 0,
+      "geo_pack": "fr_circonscriptions",
+      "district_seats": 1,
+      "poll_close_hour": 19.4,
+      "runoff": {
+        "majority_threshold": 0.5,
+        "min_registered_win_share": 0.25,
+        "qualify_share": 0.125,
+        "max_finalists": 4,
+        "abstention_scale": 0.35,
+        "desistement": true
+      },
+      "parties": [
+        {
+          "id": "nfp",
+          "name": "Nouveau Front Populaire",
+          "short_name": "NFP",
+          "color": "#e11d48",
+          "position": [
+            -0.76,
+            -0.72,
+            0.25,
+            -0.35,
+            0.85,
+            -0.65
+          ],
+          "appeal": 0
+        },
+        {
+          "id": "ens",
+          "name": "Ensemble (Renaissance / MoDem / Horizons)",
+          "short_name": "ENS",
+          "color": "#f59e0b",
+          "position": [
+            0.28,
+            -0.25,
+            0.92,
+            0.6,
+            0.22,
+            0.08
+          ],
+          "appeal": 0
+        },
+        {
+          "id": "div",
+          "name": "Régionalistes \u0026 Divers",
+          "short_name": "DIV",
+          "color": "#64748b",
+          "position": [
+            -0.05,
+            -0.1,
+            0.35,
+            0.05,
+            0.3,
+            -0.1
+          ],
+          "appeal": 0
+        },
+        {
+          "id": "lr",
+          "name": "Les Républicains \u0026 Droite",
+          "short_name": "LR",
+          "color": "#0066cc",
+          "position": [
+            0.62,
+            0.48,
+            0.45,
+            0.68,
+            -0.22,
+            0.58
+          ],
+          "appeal": 0
+        },
+        {
+          "id": "rn",
+          "name": "Rassemblement National \u0026 UXD",
+          "short_name": "RN",
+          "color": "#0d378a",
+          "position": [
+            0.18,
+            0.82,
+            -0.82,
+            0.35,
+            -0.78,
+            0.96
+          ],
+          "appeal": 0
+        },
+        {
+          "id": "rec",
+          "name": "Reconquête \u0026 Extrême Droite",
+          "short_name": "REC",
+          "color": "#581c87",
+          "position": [
+            0.78,
+            0.94,
+            -0.88,
+            0.55,
+            -0.88,
+            0.98
+          ],
+          "appeal": 0
+        }
+      ],
+      "party_bonus": {
+        "div": -0.3755,
+        "ens": 0.2283,
+        "lr": 0.1428,
+        "nfp": 0.2328,
+        "rec": -0.5219,
+        "rn": 0.2935
+      },
+      "district_tilts": {
+        "FR0801": {
+          "vg_div": 1.4309,
+          "vg_ens": 0.7717,
+          "vg_lr": 0.0794,
+          "vg_nfp": 0.5353,
+          "vg_rec": 2.8953,
+          "vg_rn": 0.2875
+        },
+        "FR0802": {
+          "vg_div": 0.002,
+          "vg_ens": 0.6887,
+          "vg_lr": 2.6496,
+          "vg_nfp": 1.6307,
+          "vg_rec": 0.002,
+          "vg_rn": 1.0297
+        },
+        "FR0803": {
+          "vg_div": 0.002,
+          "vg_ens": 0.002,
+          "vg_lr": 3.7865,
+          "vg_nfp": 1.1015,
+          "vg_rec": 0.002,
+          "vg_rn": 1.1106
+        },
+        "FR1001": {
+          "vg_div": 0.002,
+          "vg_ens": 1.7949,
+          "vg_lr": 1.1224,
+          "vg_nfp": 1.501,
+          "vg_rec": 0.002,
+          "vg_rn": 1.5802
+        },
+        "FR1002": {
+          "vg_div": 0.002,
+          "vg_ens": 0.7317,
+          "vg_lr": 2.5496,
+          "vg_nfp": 1.5385,
+          "vg_rec": 0.002,
+          "vg_rn": 1.1789
+        },
+        "FR1003": {
+          "vg_div": 1.5948,
+          "vg_ens": 1.0711,
+          "vg_lr": 0.8172,
+          "vg_nfp": 1.6499,
+          "vg_rec": 0.002,
+          "vg_rn": 0.8666
+        },
+        "FR5101": {
+          "vg_div": 0.002,
+          "vg_ens": 1.7972,
+          "vg_lr": 2.7969,
+          "vg_nfp": 1.4047,
+          "vg_rec": 0.002,
+          "vg_rn": 0.002
+        },
+        "FR5102": {
+          "vg_div": 1.611,
+          "vg_ens": 1.8811,
+          "vg_lr": 0.3912,
+          "vg_nfp": 1.3765,
+          "vg_rec": 0.0462,
+          "vg_rn": 0.694
+        },
+        "FR5103": {
+          "vg_div": 0.002,
+          "vg_ens": 1.9531,
+          "vg_lr": 0.002,
+          "vg_nfp": 1.2487,
+          "vg_rec": 2.0038,
+          "vg_rn": 0.7938
+        },
+        "FR5104": {
+          "vg_div": 0.002,
+          "vg_ens": 2.7094,
+          "vg_lr": 0.5084,
+          "vg_nfp": 1.6588,
+          "vg_rec": 0.002,
+          "vg_rn": 1.122
+        },
+        "FR5105": {
+          "vg_div": 0.002,
+          "vg_ens": 3.8027,
+          "vg_lr": 0.002,
+          "vg_nfp": 0.915,
+          "vg_rec": 0.002,
+          "vg_rn": 1.2808
+        },
+        "FR5201": {
+          "vg_div": 0.1493,
+          "vg_ens": 2.5269,
+          "vg_lr": 0.002,
+          "vg_nfp": 1.9964,
+          "vg_rec": 0.002,
+          "vg_rn": 1.3268
+        },
+        "FR5202": {
+          "vg_div": 0.002,
+          "vg_ens": 0.002,
+          "vg_lr": 2.823,
+          "vg_nfp": 1.4745,
+          "vg_rec": 0.002,
+          "vg_rn": 1.7009
+        },
+        "FR5401": {
+          "vg_div": 0.002,
+          "vg_ens": 1.6675,
+          "vg_lr": 0.4966,
+          "vg_nfp": 2.1968,
+          "vg_rec": 0.7522,
+          "vg_rn": 0.8862
+        },
+        "FR5402": {
+          "vg_div": 0.002,
+          "vg_ens": 1.6282,
+          "vg_lr": 0.407,
+          "vg_nfp": 1.7817,
+          "vg_rec": 0.9367,
+          "vg_rn": 1.2458
+        },
+        "FR5403": {
+          "vg_div": 0.002,
+          "vg_ens": 1.5491,
+          "vg_lr": 0.6573,
+          "vg_nfp": 2.6468,
+          "vg_rec": 0.002,
+          "vg_rn": 1.1455
+        },
+        "FR5404": {
+          "vg_div": 0.002,
+          "vg_ens": 0.002,
+          "vg_lr": 2.9032,
+          "vg_nfp": 1.866,
+          "vg_rec": 0.0753,
+          "vg_rn": 1.1546
+        },
+        "FR5405": {
+          "vg_div": 0.0109,
+          "vg_ens": 0.002,
+          "vg_lr": 0.2631,
+          "vg_nfp": 0.8751,
+          "vg_rec": 4.8508,
+          "vg_rn": 0.002
+        },
+        "FR5406": {
+          "vg_div": 1.4481,
+          "vg_ens": 1.0182,
+          "vg_lr": 0.5739,
+          "vg_nfp": 1.8854,
+          "vg_rec": 0.1421,
+          "vg_rn": 0.9323
+        },
+        "FR5501": {
+          "vg_div": 0.002,
+          "vg_ens": 0.002,
+          "vg_lr": 3.1294,
+          "vg_nfp": 1.3158,
+          "vg_rec": 0.2743,
+          "vg_rn": 1.2796
+        },
+        "FR5502": {
+          "vg_div": 1.2915,
+          "vg_ens": 0.002,
+          "vg_lr": 2.4244,
+          "vg_nfp": 1.1442,
+          "vg_rec": 0.002,
+          "vg_rn": 1.1394
+        },
+        "FR5701": {
+          "vg_div": 1.6112,
+          "vg_ens": 1.3239,
+          "vg_lr": 0.002,
+          "vg_nfp": 1.2067,
+          "vg_rec": 0.8442,
+          "vg_rn": 1.014
+        },
+        "FR5702": {
+          "vg_div": 2.6222,
+          "vg_ens": 1.3533,
+          "vg_lr": 0.002,
+          "vg_nfp": 1.1258,
+          "vg_rec": 0.002,
+          "vg_rn": 0.8982
+        },
+        "FR5703": {
+          "vg_div": 0.002,
+          "vg_ens": 2.5893,
+          "vg_lr": 0.002,
+          "vg_nfp": 2.022,
+          "vg_rec": 0.002,
+          "vg_rn": 1.387
+        },
+        "FR5704": {
+          "vg_div": 0.002,
+          "vg_ens": 0.571,
+          "vg_lr": 3.2325,
+          "vg_nfp": 1.0735,
+          "vg_rec": 0.002,
+          "vg_rn": 1.1218
+        },
+        "FR5705": {
+          "vg_div": 1.4225,
+          "vg_ens": 0.002,
+          "vg_lr": 2.113,
+          "vg_nfp": 0.7992,
+          "vg_rec": 0.7974,
+          "vg_rn": 0.8678
+        },
+        "FR5706": {
+          "vg_div": 0.002,
+          "vg_ens": 0.002,
+          "vg_lr": 2.4711,
+          "vg_nfp": 1.5832,
+          "vg_rec": 0.002,
+          "vg_rn": 1.9441
+        },
+        "FR5707": {
+          "vg_div": 0.002,
+          "vg_ens": 1.7348,
+          "vg_lr": 0.7636,
+          "vg_nfp": 1.9395,
+          "vg_rec": 0.002,
+          "vg_rn": 1.5607
+        },
+        "FR5708": {
+          "vg_div": 0.002,
+          "vg_ens": 1.2316,
+          "vg_lr": 0.6472,
+          "vg_nfp": 2.212,
+          "vg_rec": 0.002,
+          "vg_rn": 1.9076
+        },
+        "FR5709": {
+          "vg_div": 0.002,
+          "vg_ens": 2.5925,
+          "vg_lr": 0.002,
+          "vg_nfp": 1.7663,
+          "vg_rec": 0.7855,
+          "vg_rn": 0.8549
+        },
+        "FR6701": {
+          "vg_div": 1.8048,
+          "vg_ens": 0.8348,
+          "vg_lr": 0.3602,
+          "vg_nfp": 1.4679,
+          "vg_rec": 1.0297,
+          "vg_rn": 0.5025
+        },
+        "FR6702": {
+          "vg_div": 2.1824,
+          "vg_ens": 0.9052,
+          "vg_lr": 0.4438,
+          "vg_nfp": 1.5552,
+          "vg_rec": 0.002,
+          "vg_rn": 0.9124
+        },
+        "FR6703": {
+          "vg_div": 1.8282,
+          "vg_ens": 1.1205,
+          "vg_lr": 0.1998,
+          "vg_nfp": 1.2686,
+          "vg_rec": 0.6376,
+          "vg_rn": 0.9454
+        },
+        "FR6704": {
+          "vg_div": 1.643,
+          "vg_ens": 1.6869,
+          "vg_lr": 0.5997,
+          "vg_nfp": 0.9864,
+          "vg_rec": 0.1721,
+          "vg_rn": 0.912
+        },
+        "FR6705": {
+          "vg_div": 2.7227,
+          "vg_ens": 1.5653,
+          "vg_lr": 0.1916,
+          "vg_nfp": 0.8356,
+          "vg_rec": 0.0915,
+          "vg_rn": 0.5932
+        },
+        "FR6706": {
+          "vg_div": 1.6239,
+          "vg_ens": 1.5567,
+          "vg_lr": 0.741,
+          "vg_nfp": 0.8831,
+          "vg_rec": 0.5334,
+          "vg_rn": 0.6619
+        },
+        "FR6707": {
+          "vg_div": 2.1441,
+          "vg_ens": 0.369,
+          "vg_lr": 1.8939,
+          "vg_nfp": 0.7171,
+          "vg_rec": 0.1687,
+          "vg_rn": 0.7071
+        },
+        "FR6708": {
+          "vg_div": 0.6106,
+          "vg_ens": 1.6107,
+          "vg_lr": 1.3668,
+          "vg_nfp": 0.6555,
+          "vg_rec": 0.8311,
+          "vg_rn": 0.9253
+        },
+        "FR6709": {
+          "vg_div": 2.4529,
+          "vg_ens": 1.5285,
+          "vg_lr": 0.435,
+          "vg_nfp": 0.8367,
+          "vg_rec": 0.0841,
+          "vg_rn": 0.6628
+        },
+        "FR6801": {
+          "vg_div": 1.0031,
+          "vg_ens": 1.5647,
+          "vg_lr": 0.8944,
+          "vg_nfp": 0.8395,
+          "vg_rec": 0.7826,
+          "vg_rn": 0.9157
+        },
+        "FR6802": {
+          "vg_div": 2.6646,
+          "vg_ens": 1.3672,
+          "vg_lr": 0.3167,
+          "vg_nfp": 0.6584,
+          "vg_rec": 0.5247,
+          "vg_rn": 0.4684
+        },
+        "FR6803": {
+          "vg_div": 3.2935,
+          "vg_ens": 0.836,
+          "vg_lr": 0.4685,
+          "vg_nfp": 0.4468,
+          "vg_rec": 0.5361,
+          "vg_rn": 0.4191
+        },
+        "FR6804": {
+          "vg_div": 2.9426,
+          "vg_ens": 0.002,
+          "vg_lr": 1.5272,
+          "vg_nfp": 0.7558,
+          "vg_rec": 0.1135,
+          "vg_rn": 0.661
+        },
+        "FR6805": {
+          "vg_div": 2.0574,
+          "vg_ens": 1.6845,
+          "vg_lr": 0.002,
+          "vg_nfp": 1.144,
+          "vg_rec": 0.401,
+          "vg_rn": 0.713
+        },
+        "FR6806": {
+          "vg_div": 2.1671,
+          "vg_ens": 1.1451,
+          "vg_lr": 0.002,
+          "vg_nfp": 0.7883,
+          "vg_rec": 1.1021,
+          "vg_rn": 0.7973
+        },
+        "FR8801": {
+          "vg_div": 0.002,
+          "vg_ens": 0.002,
+          "vg_lr": 3.5459,
+          "vg_nfp": 1.5242,
+          "vg_rec": 0.002,
+          "vg_rn": 0.9285
+        },
+        "FR8802": {
+          "vg_div": 0.002,
+          "vg_ens": 3.0363,
+          "vg_lr": 0.1328,
+          "vg_nfp": 1.4895,
+          "vg_rec": 0.002,
+          "vg_rn": 1.34
+        },
+        "FR8803": {
+          "vg_div": 0.002,
+          "vg_ens": 0.002,
+          "vg_lr": 3.826,
+          "vg_nfp": 1.3989,
+          "vg_rec": 0.002,
+          "vg_rn": 0.7739
+        },
+        "FR8804": {
+          "vg_div": 0.002,
+          "vg_ens": 0.002,
+          "vg_lr": 3.01,
+          "vg_nfp": 1.5646,
+          "vg_rec": 0.1005,
+          "vg_rn": 1.3239
+        }
+      },
+      "groups": [
+        {
+          "id": "vg_nfp",
+          "name": "NFP Voters",
+          "population": 870489,
+          "turnout": 0.64,
+          "ideal": [
+            -0.76,
+            -0.72,
+            0.25,
+            -0.35,
+            0.85,
+            -0.65
+          ],
+          "weights": [
+            1.8,
+            1.8,
+            1.8,
+            1.8,
+            1.8,
+            1.8
+          ]
+        },
+        {
+          "id": "vg_ens",
+          "name": "ENS Voters",
+          "population": 785592,
+          "turnout": 0.64,
+          "ideal": [
+            0.28,
+            -0.25,
+            0.92,
+            0.6,
+            0.22,
+            0.08
+          ],
+          "weights": [
+            1.8,
+            1.8,
+            1.8,
+            1.8,
+            1.8,
+            1.8
+          ]
+        },
+        {
+          "id": "vg_div",
+          "name": "DIV Voters",
+          "population": 74455,
+          "turnout": 0.64,
+          "ideal": [
+            -0.05,
+            -0.1,
+            0.35,
+            0.05,
+            0.3,
+            -0.1
+          ],
+          "weights": [
+            1.8,
+            1.8,
+            1.8,
+            1.8,
+            1.8,
+            1.8
+          ]
+        },
+        {
+          "id": "vg_lr",
+          "name": "LR Voters",
+          "population": 574426,
+          "turnout": 0.64,
+          "ideal": [
+            0.62,
+            0.48,
+            0.45,
+            0.68,
+            -0.22,
+            0.58
+          ],
+          "weights": [
+            1.8,
+            1.8,
+            1.8,
+            1.8,
+            1.8,
+            1.8
+          ]
+        },
+        {
+          "id": "vg_rn",
+          "name": "RN Voters",
+          "population": 1493382,
+          "turnout": 0.64,
+          "ideal": [
+            0.18,
+            0.82,
+            -0.82,
+            0.35,
+            -0.78,
+            0.96
+          ],
+          "weights": [
+            1.8,
+            1.8,
+            1.8,
+            1.8,
+            1.8,
+            1.8
+          ]
+        },
+        {
+          "id": "vg_rec",
+          "name": "REC Voters",
+          "population": 73228,
+          "turnout": 0.64,
+          "ideal": [
+            0.78,
+            0.94,
+            -0.88,
+            0.55,
+            -0.88,
+            0.98
+          ],
+          "weights": [
+            1.8,
+            1.8,
+            1.8,
+            1.8,
+            1.8,
+            1.8
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pdl",
+      "name": "Pays de la Loire",
+      "bloc": "west",
+      "seats": 30,
+      "precincts": 30,
+      "method": "runoff",
+      "threshold": 0,
+      "geo_pack": "fr_circonscriptions",
+      "district_seats": 1,
+      "poll_close_hour": 19.4,
+      "runoff": {
+        "majority_threshold": 0.5,
+        "min_registered_win_share": 0.25,
+        "qualify_share": 0.125,
+        "max_finalists": 4,
+        "abstention_scale": 0.35,
+        "desistement": true
+      },
+      "parties": [
+        {
+          "id": "nfp",
+          "name": "Nouveau Front Populaire",
+          "short_name": "NFP",
+          "color": "#e11d48",
+          "position": [
+            -0.76,
+            -0.72,
+            0.25,
+            -0.35,
+            0.85,
+            -0.65
+          ],
+          "appeal": 0
+        },
+        {
+          "id": "ens",
+          "name": "Ensemble (Renaissance / MoDem / Horizons)",
+          "short_name": "ENS",
+          "color": "#f59e0b",
+          "position": [
+            0.28,
+            -0.25,
+            0.92,
+            0.6,
+            0.22,
+            0.08
+          ],
+          "appeal": 0
+        },
+        {
+          "id": "div",
+          "name": "Régionalistes \u0026 Divers",
+          "short_name": "DIV",
+          "color": "#64748b",
+          "position": [
+            -0.05,
+            -0.1,
+            0.35,
+            0.05,
+            0.3,
+            -0.1
+          ],
+          "appeal": 0
+        },
+        {
+          "id": "lr",
+          "name": "Les Républicains \u0026 Droite",
+          "short_name": "LR",
+          "color": "#0066cc",
+          "position": [
+            0.62,
+            0.48,
+            0.45,
+            0.68,
+            -0.22,
+            0.58
+          ],
+          "appeal": 0
+        },
+        {
+          "id": "rn",
+          "name": "Rassemblement National \u0026 UXD",
+          "short_name": "RN",
+          "color": "#0d378a",
+          "position": [
+            0.18,
+            0.82,
+            -0.82,
+            0.35,
+            -0.78,
+            0.96
+          ],
+          "appeal": 0
+        },
+        {
+          "id": "rec",
+          "name": "Reconquête \u0026 Extrême Droite",
+          "short_name": "REC",
+          "color": "#581c87",
+          "position": [
+            0.78,
+            0.94,
+            -0.88,
+            0.55,
+            -0.88,
+            0.98
+          ],
+          "appeal": 0
+        }
+      ],
+      "party_bonus": {
+        "div": -0.5928,
+        "ens": 0.3508,
+        "lr": 0.1007,
+        "nfp": 0.3134,
+        "rec": -0.5291,
+        "rn": 0.3569
+      },
+      "district_tilts": {
+        "FR4401": {
+          "vg_div": 0.0021,
+          "vg_ens": 2.0237,
+          "vg_lr": 0.002,
+          "vg_nfp": 2.0767,
+          "vg_rec": 0.0028,
+          "vg_rn": 1.8944
+        },
+        "FR4402": {
+          "vg_div": 0.002,
+          "vg_ens": 1.3185,
+          "vg_lr": 1.0895,
+          "vg_nfp": 2.2806,
+          "vg_rec": 0.0026,
+          "vg_rn": 1.3069
+        },
+        "FR4403": {
+          "vg_div": 3.6854,
+          "vg_ens": 0.5236,
+          "vg_lr": 0.404,
+          "vg_nfp": 0.9466,
+          "vg_rec": 0.002,
+          "vg_rn": 0.4399
+        },
+        "FR4404": {
+          "vg_div": 1.4611,
+          "vg_ens": 0.9138,
+          "vg_lr": 1.0234,
+          "vg_nfp": 1.8162,
+          "vg_rec": 0.002,
+          "vg_rn": 0.7846
+        },
+        "FR4405": {
+          "vg_div": 0.0021,
+          "vg_ens": 2.4024,
+          "vg_lr": 0.002,
+          "vg_nfp": 2.6754,
+          "vg_rec": 0.002,
+          "vg_rn": 0.919
+        },
+        "FR4406": {
+          "vg_div": 0.002,
+          "vg_ens": 0.002,
+          "vg_lr": 2.4451,
+          "vg_nfp": 1.3585,
+          "vg_rec": 1.5414,
+          "vg_rn": 0.6537
+        },
+        "FR4407": {
+          "vg_div": 0.002,
+          "vg_ens": 0.8836,
+          "vg_lr": 1.0105,
+          "vg_nfp": 0.8245,
+          "vg_rec": 2.8366,
+          "vg_rn": 0.4438
+        },
+        "FR4408": {
+          "vg_div": 0.0021,
+          "vg_ens": 1.1803,
+          "vg_lr": 0.6992,
+          "vg_nfp": 2.5033,
+          "vg_rec": 0.002,
+          "vg_rn": 1.6137
+        },
+        "FR4409": {
+          "vg_div": 2.604,
+          "vg_ens": 0.002,
+          "vg_lr": 1.3264,
+          "vg_nfp": 0.5027,
+          "vg_rec": 1.2641,
+          "vg_rn": 0.3028
+        },
+        "FR4410": {
+          "vg_div": 0.002,
+          "vg_ens": 1.4805,
+          "vg_lr": 1.0717,
+          "vg_nfp": 1.5976,
+          "vg_rec": 1.1504,
+          "vg_rn": 0.6983
+        },
+        "FR4901": {
+          "vg_div": 0.002,
+          "vg_ens": 1.7568,
+          "vg_lr": 0.8688,
+          "vg_nfp": 1.6235,
+          "vg_rec": 0.6303,
+          "vg_rn": 1.1188
+        },
+        "FR4902": {
+          "vg_div": 0.002,
+          "vg_ens": 2.2236,
+          "vg_lr": 1.1632,
+          "vg_nfp": 1.8059,
+          "vg_rec": 0.002,
+          "vg_rn": 0.8045
+        },
+        "FR4903": {
+          "vg_div": 0.002,
+          "vg_ens": 0.8186,
+          "vg_lr": 2.9373,
+          "vg_nfp": 1.1472,
+          "vg_rec": 0.002,
+          "vg_rn": 1.0945
+        },
+        "FR4904": {
+          "vg_div": 0.002,
+          "vg_ens": 1.8425,
+          "vg_lr": 0.741,
+          "vg_nfp": 1.1854,
+          "vg_rec": 1.2098,
+          "vg_rn": 1.0196
+        },
+        "FR4905": {
+          "vg_div": 0.002,
+          "vg_ens": 1.2966,
+          "vg_lr": 0.8693,
+          "vg_nfp": 0.9022,
+          "vg_rec": 2.3095,
+          "vg_rn": 0.6213
+        },
+        "FR4906": {
+          "vg_div": 0.002,
+          "vg_ens": 1.6167,
+          "vg_lr": 0.7481,
+          "vg_nfp": 1.2352,
+          "vg_rec": 1.6844,
+          "vg_rn": 0.7141
+        },
+        "FR4907": {
+          "vg_div": 0.002,
+          "vg_ens": 1.3645,
+          "vg_lr": 0.4762,
+          "vg_nfp": 1.2513,
+          "vg_rec": 2.3296,
+          "vg_rn": 0.5772
+        },
+        "FR5301": {
+          "vg_div": 0.002,
+          "vg_ens": 1.2727,
+          "vg_lr": 0.6829,
+          "vg_nfp": 3.0259,
+          "vg_rec": 0.002,
+          "vg_rn": 1.0156
+        },
+        "FR5302": {
+          "vg_div": 0.0022,
+          "vg_ens": 2.1847,
+          "vg_lr": 1.2384,
+          "vg_nfp": 1.4834,
+          "vg_rec": 0.002,
+          "vg_rn": 1.0905
+        },
+        "FR5303": {
+          "vg_div": 0.0022,
+          "vg_ens": 3.3668,
+          "vg_lr": 0.002,
+          "vg_nfp": 1.4292,
+          "vg_rec": 0.002,
+          "vg_rn": 1.2007
+        },
+        "FR7201": {
+          "vg_div": 0.002,
+          "vg_ens": 1.9083,
+          "vg_lr": 1.2475,
+          "vg_nfp": 1.6801,
+          "vg_rec": 0.002,
+          "vg_rn": 1.1612
+        },
+        "FR7202": {
+          "vg_div": 0.0023,
+          "vg_ens": 1.6176,
+          "vg_lr": 0.002,
+          "vg_nfp": 2.9963,
+          "vg_rec": 0.002,
+          "vg_rn": 1.3827
+        },
+        "FR7203": {
+          "vg_div": 0.002,
+          "vg_ens": 1.1957,
+          "vg_lr": 0.4179,
+          "vg_nfp": 0.8408,
+          "vg_rec": 2.6093,
+          "vg_rn": 0.9351
+        },
+        "FR7204": {
+          "vg_div": 0.3223,
+          "vg_ens": 1.6061,
+          "vg_lr": 0.9969,
+          "vg_nfp": 1.7189,
+          "vg_rec": 0.002,
+          "vg_rn": 1.355
+        },
+        "FR7205": {
+          "vg_div": 0.002,
+          "vg_ens": 1.5211,
+          "vg_lr": 0.002,
+          "vg_nfp": 1.4135,
+          "vg_rec": 2.0441,
+          "vg_rn": 1.0196
+        },
+        "FR8501": {
+          "vg_div": 0.002,
+          "vg_ens": 2.1456,
+          "vg_lr": 0.002,
+          "vg_nfp": 1.296,
+          "vg_rec": 1.644,
+          "vg_rn": 0.9126
+        },
+        "FR8502": {
+          "vg_div": 0.0023,
+          "vg_ens": 2.748,
+          "vg_lr": 0.002,
+          "vg_nfp": 1.8002,
+          "vg_rec": 0.002,
+          "vg_rn": 1.4483
+        },
+        "FR8503": {
+          "vg_div": 0.002,
+          "vg_ens": 1.2187,
+          "vg_lr": 0.6568,
+          "vg_nfp": 0.6148,
+          "vg_rec": 2.8612,
+          "vg_rn": 0.6473
+        },
+        "FR8504": {
+          "vg_div": 0.002,
+          "vg_ens": 0.6933,
+          "vg_lr": 3.9445,
+          "vg_nfp": 0.8355,
+          "vg_rec": 0.002,
+          "vg_rn": 0.5248
+        },
+        "FR8505": {
+          "vg_div": 0.002,
+          "vg_ens": 2.0315,
+          "vg_lr": 0.5328,
+          "vg_nfp": 1.2586,
+          "vg_rec": 0.9469,
+          "vg_rn": 1.2283
+        }
+      },
+      "groups": [
+        {
+          "id": "vg_nfp",
+          "name": "NFP Voters",
+          "population": 881560,
+          "turnout": 0.679,
+          "ideal": [
+            -0.76,
+            -0.72,
+            0.25,
+            -0.35,
+            0.85,
+            -0.65
+          ],
+          "weights": [
+            1.8,
+            1.8,
+            1.8,
+            1.8,
+            1.8,
+            1.8
+          ]
+        },
+        {
+          "id": "vg_ens",
+          "name": "ENS Voters",
+          "population": 813612,
+          "turnout": 0.679,
+          "ideal": [
+            0.28,
+            -0.25,
+            0.92,
+            0.6,
+            0.22,
+            0.08
+          ],
+          "weights": [
+            1.8,
+            1.8,
+            1.8,
+            1.8,
+            1.8,
+            1.8
+          ]
+        },
+        {
+          "id": "vg_div",
+          "name": "DIV Voters",
+          "population": 22865,
+          "turnout": 0.679,
+          "ideal": [
+            -0.05,
+            -0.1,
+            0.35,
+            0.05,
+            0.3,
+            -0.1
+          ],
+          "weights": [
+            1.8,
+            1.8,
+            1.8,
+            1.8,
+            1.8,
+            1.8
+          ]
+        },
+        {
+          "id": "vg_lr",
+          "name": "LR Voters",
+          "population": 271847,
+          "turnout": 0.679,
+          "ideal": [
+            0.62,
+            0.48,
+            0.45,
+            0.68,
+            -0.22,
+            0.58
+          ],
+          "weights": [
+            1.8,
+            1.8,
+            1.8,
+            1.8,
+            1.8,
+            1.8
+          ]
+        },
+        {
+          "id": "vg_rn",
+          "name": "RN Voters",
+          "population": 848104,
+          "turnout": 0.679,
+          "ideal": [
+            0.18,
+            0.82,
+            -0.82,
+            0.35,
+            -0.78,
+            0.96
+          ],
+          "weights": [
+            1.8,
+            1.8,
+            1.8,
+            1.8,
+            1.8,
+            1.8
+          ]
+        },
+        {
+          "id": "vg_rec",
+          "name": "REC Voters",
+          "population": 33058,
+          "turnout": 0.679,
+          "ideal": [
+            0.78,
+            0.94,
+            -0.88,
+            0.55,
+            -0.88,
+            0.98
+          ],
+          "weights": [
+            1.8,
+            1.8,
+            1.8,
+            1.8,
+            1.8,
+            1.8
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bre",
+      "name": "Bretagne",
+      "bloc": "west",
+      "seats": 27,
+      "precincts": 27,
+      "method": "runoff",
+      "threshold": 0,
+      "geo_pack": "fr_circonscriptions",
+      "district_seats": 1,
+      "poll_close_hour": 19.3,
+      "runoff": {
+        "majority_threshold": 0.5,
+        "min_registered_win_share": 0.25,
+        "qualify_share": 0.125,
+        "max_finalists": 4,
+        "abstention_scale": 0.35,
+        "desistement": true
+      },
+      "parties": [
+        {
+          "id": "nfp",
+          "name": "Nouveau Front Populaire",
+          "short_name": "NFP",
+          "color": "#e11d48",
+          "position": [
+            -0.76,
+            -0.72,
+            0.25,
+            -0.35,
+            0.85,
+            -0.65
+          ],
+          "appeal": 0
+        },
+        {
+          "id": "ens",
+          "name": "Ensemble (Renaissance / MoDem / Horizons)",
+          "short_name": "ENS",
+          "color": "#f59e0b",
+          "position": [
+            0.28,
+            -0.25,
+            0.92,
+            0.6,
+            0.22,
+            0.08
+          ],
+          "appeal": 0
+        },
+        {
+          "id": "div",
+          "name": "Régionalistes \u0026 Divers",
+          "short_name": "DIV",
+          "color": "#64748b",
+          "position": [
+            -0.05,
+            -0.1,
+            0.35,
+            0.05,
+            0.3,
+            -0.1
+          ],
+          "appeal": 0
+        },
+        {
+          "id": "lr",
+          "name": "Les Républicains \u0026 Droite",
+          "short_name": "LR",
+          "color": "#0066cc",
+          "position": [
+            0.62,
+            0.48,
+            0.45,
+            0.68,
+            -0.22,
+            0.58
+          ],
+          "appeal": 0
+        },
+        {
+          "id": "rn",
+          "name": "Rassemblement National \u0026 UXD",
+          "short_name": "RN",
+          "color": "#0d378a",
+          "position": [
+            0.18,
+            0.82,
+            -0.82,
+            0.35,
+            -0.78,
+            0.96
+          ],
+          "appeal": 0
+        },
+        {
+          "id": "rec",
+          "name": "Reconquête \u0026 Extrême Droite",
+          "short_name": "REC",
+          "color": "#581c87",
+          "position": [
+            0.78,
+            0.94,
+            -0.88,
+            0.55,
+            -0.88,
+            0.98
+          ],
+          "appeal": 0
+        }
+      ],
+      "party_bonus": {
+        "div": -0.3024,
+        "ens": 0.3371,
+        "lr": -0.004,
+        "nfp": 0.2976,
+        "rec": -0.6535,
+        "rn": 0.3252
+      },
+      "district_tilts": {
+        "FR2201": {
+          "vg_div": 1.3321,
+          "vg_ens": 1.3539,
+          "vg_lr": 0.9444,
+          "vg_nfp": 1.2314,
+          "vg_rec": 0.002,
+          "vg_rn": 1.1366
+        },
+        "FR2202": {
+          "vg_div": 0.2812,
+          "vg_ens": 1.7947,
+          "vg_lr": 1.3713,
+          "vg_nfp": 1.5001,
+          "vg_rec": 0.002,
+          "vg_rn": 1.0515
+        },
+        "FR2203": {
+          "vg_div": 0.51,
+          "vg_ens": 0.3857,
+          "vg_lr": 3.7105,
+          "vg_nfp": 0.8122,
+          "vg_rec": 0.002,
+          "vg_rn": 0.5809
+        },
+        "FR2204": {
+          "vg_div": 0.002,
+          "vg_ens": 1.3704,
+          "vg_lr": 0.002,
+          "vg_nfp": 1.6158,
+          "vg_rec": 2.0381,
+          "vg_rn": 0.975
+        },
+        "FR2205": {
+          "vg_div": 0.002,
+          "vg_ens": 2.4669,
+          "vg_lr": 0.002,
+          "vg_nfp": 2.3083,
+          "vg_rec": 0.002,
+          "vg_rn": 1.2225
+        },
+        "FR2901": {
+          "vg_div": 0.002,
+          "vg_ens": 1.1299,
+          "vg_lr": 1.2793,
+          "vg_nfp": 1.1224,
+          "vg_rec": 1.5831,
+          "vg_rn": 0.8848
+        },
+        "FR2902": {
+          "vg_div": 0.6014,
+          "vg_ens": 0.9137,
+          "vg_lr": 0.323,
+          "vg_nfp": 0.8236,
+          "vg_rec": 2.0764,
+          "vg_rn": 1.2618
+        },
+        "FR2903": {
+          "vg_div": 1.0024,
+          "vg_ens": 1.1337,
+          "vg_lr": 0.002,
+          "vg_nfp": 0.8705,
+          "vg_rec": 2.5057,
+          "vg_rn": 0.4876
+        },
+        "FR2904": {
+          "vg_div": 0.002,
+          "vg_ens": 1.5194,
+          "vg_lr": 1.9063,
+          "vg_nfp": 1.7404,
+          "vg_rec": 0.002,
+          "vg_rn": 0.8323
+        },
+        "FR2905": {
+          "vg_div": 0.9875,
+          "vg_ens": 1.101,
+          "vg_lr": 1.3895,
+          "vg_nfp": 1.0785,
+          "vg_rec": 0.8333,
+          "vg_rn": 0.6102
+        },
+        "FR2906": {
+          "vg_div": 0.002,
+          "vg_ens": 1.4612,
+          "vg_lr": 0.002,
+          "vg_nfp": 2.2871,
+          "vg_rec": 1.2356,
+          "vg_rn": 1.0154
+        },
+        "FR2907": {
+          "vg_div": 0.7977,
+          "vg_ens": 1.5454,
+          "vg_lr": 1.1737,
+          "vg_nfp": 1.6768,
+          "vg_rec": 0.002,
+          "vg_rn": 0.8053
+        },
+        "FR2908": {
+          "vg_div": 0.002,
+          "vg_ens": 1.8074,
+          "vg_lr": 0.002,
+          "vg_nfp": 2.8944,
+          "vg_rec": 0.002,
+          "vg_rn": 1.2959
+        },
+        "FR3501": {
+          "vg_div": 0.4081,
+          "vg_ens": 1.5596,
+          "vg_lr": 1.0394,
+          "vg_nfp": 2.0514,
+          "vg_rec": 0.002,
+          "vg_rn": 0.9396
+        },
+        "FR3502": {
+          "vg_div": 0.002,
+          "vg_ens": 1.6624,
+          "vg_lr": 1.4834,
+          "vg_nfp": 1.9213,
+          "vg_rec": 0.002,
+          "vg_rn": 0.9305
+        },
+        "FR3503": {
+          "vg_div": 0.7945,
+          "vg_ens": 1.634,
+          "vg_lr": 0.3794,
+          "vg_nfp": 2.2067,
+          "vg_rec": 0.002,
+          "vg_rn": 0.9842
+        },
+        "FR3504": {
+          "vg_div": 0.002,
+          "vg_ens": 0.9167,
+          "vg_lr": 1.1681,
+          "vg_nfp": 1.3768,
+          "vg_rec": 1.7516,
+          "vg_rn": 0.7864
+        },
+        "FR3505": {
+          "vg_div": 0.002,
+          "vg_ens": 2.789,
+          "vg_lr": 0.002,
+          "vg_nfp": 1.9465,
+          "vg_rec": 0.002,
+          "vg_rn": 1.2622
+        },
+        "FR3506": {
+          "vg_div": 0.002,
+          "vg_ens": 2.8044,
+          "vg_lr": 0.002,
+          "vg_nfp": 1.8765,
+          "vg_rec": 0.002,
+          "vg_rn": 1.3167
+        },
+        "FR3507": {
+          "vg_div": 0.002,
+          "vg_ens": 0.0405,
+          "vg_lr": 4.7496,
+          "vg_nfp": 0.5161,
+          "vg_rec": 0.002,
+          "vg_rn": 0.6927
+        },
+        "FR3508": {
+          "vg_div": 0.305,
+          "vg_ens": 1.2768,
+          "vg_lr": 1.0783,
+          "vg_nfp": 2.5562,
+          "vg_rec": 0.002,
+          "vg_rn": 0.7818
+        },
+        "FR5601": {
+          "vg_div": 0.5273,
+          "vg_ens": 2.5312,
+          "vg_lr": 0.002,
+          "vg_nfp": 1.9707,
+          "vg_rec": 0.002,
+          "vg_rn": 0.9694
+        },
+        "FR5602": {
+          "vg_div": 0.848,
+          "vg_ens": 1.4958,
+          "vg_lr": 1.4205,
+          "vg_nfp": 1.3364,
+          "vg_rec": 0.002,
+          "vg_rn": 0.8982
+        },
+        "FR5603": {
+          "vg_div": 1.2269,
+          "vg_ens": 0.9026,
+          "vg_lr": 1.4734,
+          "vg_nfp": 0.7948,
+          "vg_rec": 0.7987,
+          "vg_rn": 0.8037
+        },
+        "FR5604": {
+          "vg_div": 5.3262,
+          "vg_ens": 0.0501,
+          "vg_lr": 0.002,
+          "vg_nfp": 0.1309,
+          "vg_rec": 0.2968,
+          "vg_rn": 0.196
+        },
+        "FR5605": {
+          "vg_div": 0.002,
+          "vg_ens": 2.0446,
+          "vg_lr": 0.002,
+          "vg_nfp": 2.1281,
+          "vg_rec": 0.0023,
+          "vg_rn": 1.824
+        },
+        "FR5606": {
+          "vg_div": 0.002,
+          "vg_ens": 1.4696,
+          "vg_lr": 0.7546,
+          "vg_nfp": 1.2087,
+          "vg_rec": 1.587,
+          "vg_rn": 0.9796
+        }
+      },
+      "groups": [
+        {
+          "id": "vg_nfp",
+          "name": "NFP Voters",
+          "population": 823047,
+          "turnout": 0.716,
+          "ideal": [
+            -0.76,
+            -0.72,
+            0.25,
+            -0.35,
+            0.85,
+            -0.65
+          ],
+          "weights": [
+            1.8,
+            1.8,
+            1.8,
+            1.8,
+            1.8,
+            1.8
+          ]
+        },
+        {
+          "id": "vg_ens",
+          "name": "ENS Voters",
+          "population": 789045,
+          "turnout": 0.716,
+          "ideal": [
+            0.28,
+            -0.25,
+            0.92,
+            0.6,
+            0.22,
+            0.08
+          ],
+          "weights": [
+            1.8,
+            1.8,
+            1.8,
+            1.8,
+            1.8,
+            1.8
+          ]
+        },
+        {
+          "id": "vg_div",
+          "name": "DIV Voters",
+          "population": 65619,
+          "turnout": 0.716,
+          "ideal": [
+            -0.05,
+            -0.1,
+            0.35,
+            0.05,
+            0.3,
+            -0.1
+          ],
+          "weights": [
+            1.8,
+            1.8,
+            1.8,
+            1.8,
+            1.8,
+            1.8
+          ]
+        },
+        {
+          "id": "vg_lr",
+          "name": "LR Voters",
+          "population": 178000,
+          "turnout": 0.716,
+          "ideal": [
+            0.62,
+            0.48,
+            0.45,
+            0.68,
+            -0.22,
+            0.58
+          ],
+          "weights": [
+            1.8,
+            1.8,
+            1.8,
+            1.8,
+            1.8,
+            1.8
+          ]
+        },
+        {
+          "id": "vg_rn",
+          "name": "RN Voters",
+          "population": 713848,
+          "turnout": 0.716,
+          "ideal": [
+            0.18,
+            0.82,
+            -0.82,
+            0.35,
+            -0.78,
+            0.96
+          ],
+          "weights": [
+            1.8,
+            1.8,
+            1.8,
+            1.8,
+            1.8,
+            1.8
+          ]
+        },
+        {
+          "id": "vg_rec",
+          "name": "REC Voters",
+          "population": 20647,
+          "turnout": 0.716,
+          "ideal": [
+            0.78,
+            0.94,
+            -0.88,
+            0.55,
+            -0.88,
+            0.98
+          ],
+          "weights": [
+            1.8,
+            1.8,
+            1.8,
+            1.8,
+            1.8,
+            1.8
+          ]
+        }
+      ]
+    },
+    {
+      "id": "naq",
+      "name": "Nouvelle-Aquitaine",
+      "bloc": "south_west",
+      "seats": 49,
+      "precincts": 49,
+      "method": "runoff",
+      "threshold": 0,
+      "geo_pack": "fr_circonscriptions",
+      "district_seats": 1,
+      "poll_close_hour": 19.6,
+      "runoff": {
+        "majority_threshold": 0.5,
+        "min_registered_win_share": 0.25,
+        "qualify_share": 0.125,
+        "max_finalists": 4,
+        "abstention_scale": 0.35,
+        "desistement": true
+      },
+      "parties": [
+        {
+          "id": "nfp",
+          "name": "Nouveau Front Populaire",
+          "short_name": "NFP",
+          "color": "#e11d48",
+          "position": [
+            -0.76,
+            -0.72,
+            0.25,
+            -0.35,
+            0.85,
+            -0.65
+          ],
+          "appeal": 0
+        },
+        {
+          "id": "ens",
+          "name": "Ensemble (Renaissance / MoDem / Horizons)",
+          "short_name": "ENS",
+          "color": "#f59e0b",
+          "position": [
+            0.28,
+            -0.25,
+            0.92,
+            0.6,
+            0.22,
+            0.08
+          ],
+          "appeal": 0
+        },
+        {
+          "id": "div",
+          "name": "Régionalistes \u0026 Divers",
+          "short_name": "DIV",
+          "color": "#64748b",
+          "position": [
+            -0.05,
+            -0.1,
+            0.35,
+            0.05,
+            0.3,
+            -0.1
+          ],
+          "appeal": 0
+        },
+        {
+          "id": "lr",
+          "name": "Les Républicains \u0026 Droite",
+          "short_name": "LR",
+          "color": "#0066cc",
+          "position": [
+            0.62,
+            0.48,
+            0.45,
+            0.68,
+            -0.22,
+            0.58
+          ],
+          "appeal": 0
+        },
+        {
+          "id": "rn",
+          "name": "Rassemblement National \u0026 UXD",
+          "short_name": "RN",
+          "color": "#0d378a",
+          "position": [
+            0.18,
+            0.82,
+            -0.82,
+            0.35,
+            -0.78,
+            0.96
+          ],
+          "appeal": 0
+        },
+        {
+          "id": "rec",
+          "name": "Reconquête \u0026 Extrême Droite",
+          "short_name": "REC",
+          "color": "#581c87",
+          "position": [
+            0.78,
+            0.94,
+            -0.88,
+            0.55,
+            -0.88,
+            0.98
+          ],
+          "appeal": 0
+        }
+      ],
+      "party_bonus": {
+        "div": -0.3828,
+        "ens": 0.3391,
+        "lr": 0.0267,
+        "nfp": 0.3322,
+        "rec": -0.681,
+        "rn": 0.3657
+      },
+      "district_tilts": {
+        "FR1601": {
+          "vg_div": 0.002,
+          "vg_ens": 1.2559,
+          "vg_lr": 0.5616,
+          "vg_nfp": 1.0449,
+          "vg_rec": 2.2765,
+          "vg_rn": 0.8604
+        },
+        "FR1602": {
+          "vg_div": 0.2255,
+          "vg_ens": 0.9895,
+          "vg_lr": 0.8887,
+          "vg_nfp": 0.649,
+          "vg_rec": 2.7025,
+          "vg_rn": 0.5448
+        },
+        "FR1603": {
+          "vg_div": 0.002,
+          "vg_ens": 1.6216,
+          "vg_lr": 0.002,
+          "vg_nfp": 1.2906,
+          "vg_rec": 2.0893,
+          "vg_rn": 0.9975
+        },
+        "FR1701": {
+          "vg_div": 0.002,
+          "vg_ens": 0.002,
+          "vg_lr": 0.002,
+          "vg_nfp": 2.3665,
+          "vg_rec": 2.9934,
+          "vg_rn": 0.6393
+        },
+        "FR1702": {
+          "vg_div": 0.002,
+          "vg_ens": 1.5256,
+          "vg_lr": 2.1977,
+          "vg_nfp": 1.4103,
+          "vg_rec": 0.002,
+          "vg_rn": 0.8646
+        },
+        "FR1703": {
+          "vg_div": 0.002,
+          "vg_ens": 2.3699,
+          "vg_lr": 0.002,
+          "vg_nfp": 2.1972,
+          "vg_rec": 0.002,
+          "vg_rn": 1.4299
+        },
+        "FR1704": {
+          "vg_div": 0.002,
+          "vg_ens": 1.9652,
+          "vg_lr": 1.6457,
+          "vg_nfp": 1.0752,
+          "vg_rec": 0.002,
+          "vg_rn": 1.3116
+        },
+        "FR1705": {
+          "vg_div": 0.002,
+          "vg_ens": 2.803,
+          "vg_lr": 0.002,
+          "vg_nfp": 1.6517,
+          "vg_rec": 0.002,
+          "vg_rn": 1.5424
+        },
+        "FR1901": {
+          "vg_div": 0.002,
+          "vg_ens": 0.002,
+          "vg_lr": 3.3957,
+          "vg_nfp": 1.3652,
+          "vg_rec": 0.7172,
+          "vg_rn": 0.5213
+        },
+        "FR1902": {
+          "vg_div": 0.002,
+          "vg_ens": 0.002,
+          "vg_lr": 4.3281,
+          "vg_nfp": 1.0294,
+          "vg_rec": 0.002,
+          "vg_rn": 0.6411
+        },
+        "FR2301": {
+          "vg_div": 0.6677,
+          "vg_ens": 0.6609,
+          "vg_lr": 2.7088,
+          "vg_nfp": 0.8459,
+          "vg_rec": 0.5611,
+          "vg_rn": 0.5556
+        },
+        "FR2401": {
+          "vg_div": 0.002,
+          "vg_ens": 1.4125,
+          "vg_lr": 0.828,
+          "vg_nfp": 1.473,
+          "vg_rec": 1.3834,
+          "vg_rn": 0.9023
+        },
+        "FR2402": {
+          "vg_div": 0.002,
+          "vg_ens": 1.375,
+          "vg_lr": 1.6255,
+          "vg_nfp": 1.7461,
+          "vg_rec": 0.002,
+          "vg_rn": 1.2511
+        },
+        "FR2403": {
+          "vg_div": 0.002,
+          "vg_ens": 1.686,
+          "vg_lr": 1.3164,
+          "vg_nfp": 1.7973,
+          "vg_rec": 0.002,
+          "vg_rn": 1.1981
+        },
+        "FR2404": {
+          "vg_div": 0.002,
+          "vg_ens": 1.0256,
+          "vg_lr": 1.1508,
+          "vg_nfp": 1.5522,
+          "vg_rec": 1.4978,
+          "vg_rn": 0.7728
+        },
+        "FR3301": {
+          "vg_div": 0.002,
+          "vg_ens": 0.8667,
+          "vg_lr": 0.002,
+          "vg_nfp": 0.491,
+          "vg_rec": 4.0803,
+          "vg_rn": 0.5615
+        },
+        "FR3302": {
+          "vg_div": 0.002,
+          "vg_ens": 1.4905,
+          "vg_lr": 1.7132,
+          "vg_nfp": 1.7768,
+          "vg_rec": 0.0033,
+          "vg_rn": 1.0153
+        },
+        "FR3303": {
+          "vg_div": 0.002,
+          "vg_ens": 0.7521,
+          "vg_lr": 0.002,
+          "vg_nfp": 0.9705,
+          "vg_rec": 3.5585,
+          "vg_rn": 0.7183
+        },
+        "FR3304": {
+          "vg_div": 0.002,
+          "vg_ens": 1.0385,
+          "vg_lr": 1.5899,
+          "vg_nfp": 1.9731,
+          "vg_rec": 0.002,
+          "vg_rn": 1.3958
+        },
+        "FR3305": {
+          "vg_div": 0.002,
+          "vg_ens": 1.8291,
+          "vg_lr": 0.5234,
+          "vg_nfp": 2.217,
+          "vg_rec": 0.002,
+          "vg_rn": 1.428
+        },
+        "FR3306": {
+          "vg_div": 0.9322,
+          "vg_ens": 1.2363,
+          "vg_lr": 0.002,
+          "vg_nfp": 0.9761,
+          "vg_rec": 2.1799,
+          "vg_rn": 0.6754
+        },
+        "FR3307": {
+          "vg_div": 1.6173,
+          "vg_ens": 1.1358,
+          "vg_lr": 0.002,
+          "vg_nfp": 0.9664,
+          "vg_rec": 1.7721,
+          "vg_rn": 0.5083
+        },
+        "FR3308": {
+          "vg_div": 0.002,
+          "vg_ens": 1.5173,
+          "vg_lr": 1.3906,
+          "vg_nfp": 0.7794,
+          "vg_rec": 1.5998,
+          "vg_rn": 0.7122
+        },
+        "FR3309": {
+          "vg_div": 0.002,
+          "vg_ens": 1.5451,
+          "vg_lr": 0.002,
+          "vg_nfp": 1.2657,
+          "vg_rec": 2.3944,
+          "vg_rn": 0.794
+        },
+        "FR3310": {
+          "vg_div": 0.002,
+          "vg_ens": 2.58,
+          "vg_lr": 0.002,
+          "vg_nfp": 1.8652,
+          "vg_rec": 0.002,
+          "vg_rn": 1.5519
+        },
+        "FR3311": {
+          "vg_div": 0.002,
+          "vg_ens": 2.0968,
+          "vg_lr": 0.002,
+          "vg_nfp": 1.8557,
+          "vg_rec": 0.002,
+          "vg_rn": 2.0443
+        },
+        "FR3312": {
+          "vg_div": 0.002,
+          "vg_ens": 2.1516,
+          "vg_lr": 0.6755,
+          "vg_nfp": 1.946,
+          "vg_rec": 0.002,
+          "vg_rn": 1.2245
+        },
+        "FR4001": {
+          "vg_div": 0.002,
+          "vg_ens": 1.8144,
+          "vg_lr": 0.7093,
+          "vg_nfp": 1.4365,
+          "vg_rec": 1.0945,
+          "vg_rn": 0.9444
+        },
+        "FR4002": {
+          "vg_div": 0.9736,
+          "vg_ens": 1.4036,
+          "vg_lr": 0.6602,
+          "vg_nfp": 1.1261,
+          "vg_rec": 1.2226,
+          "vg_rn": 0.614
+        },
+        "FR4003": {
+          "vg_div": 0.1983,
+          "vg_ens": 0.9047,
+          "vg_lr": 1.0609,
+          "vg_nfp": 1.6216,
+          "vg_rec": 1.4683,
+          "vg_rn": 0.7462
+        },
+        "FR4701": {
+          "vg_div": 1.5522,
+          "vg_ens": 1.8498,
+          "vg_lr": 0.002,
+          "vg_nfp": 1.4409,
+          "vg_rec": 0.002,
+          "vg_rn": 1.1557
+        },
+        "FR4702": {
+          "vg_div": 0.002,
+          "vg_ens": 1.9949,
+          "vg_lr": 0.002,
+          "vg_nfp": 2.1567,
+          "vg_rec": 0.002,
+          "vg_rn": 1.8453
+        },
+        "FR4703": {
+          "vg_div": 0.002,
+          "vg_ens": 0.002,
+          "vg_lr": 3.6724,
+          "vg_nfp": 1.454,
+          "vg_rec": 0.002,
+          "vg_rn": 0.8719
+        },
+        "FR6401": {
+          "vg_div": 1.8263,
+          "vg_ens": 1.0488,
+          "vg_lr": 1.3434,
+          "vg_nfp": 0.9958,
+          "vg_rec": 0.002,
+          "vg_rn": 0.7844
+        },
+        "FR6402": {
+          "vg_div": 2.8754,
+          "vg_ens": 1.0548,
+          "vg_lr": 0.7767,
+          "vg_nfp": 0.8219,
+          "vg_rec": 0.002,
+          "vg_rn": 0.4705
+        },
+        "FR6403": {
+          "vg_div": 1.7833,
+          "vg_ens": 0.002,
+          "vg_lr": 1.3736,
+          "vg_nfp": 2.2174,
+          "vg_rec": 0.002,
+          "vg_rn": 0.6249
+        },
+        "FR6404": {
+          "vg_div": 0.8491,
+          "vg_ens": 0.002,
+          "vg_lr": 3.5715,
+          "vg_nfp": 1.1946,
+          "vg_rec": 0.002,
+          "vg_rn": 0.3841
+        },
+        "FR6405": {
+          "vg_div": 2.9213,
+          "vg_ens": 0.5798,
+          "vg_lr": 0.4919,
+          "vg_nfp": 0.5575,
+          "vg_rec": 1.009,
+          "vg_rn": 0.4406
+        },
+        "FR6406": {
+          "vg_div": 3.0056,
+          "vg_ens": 0.697,
+          "vg_lr": 1.205,
+          "vg_nfp": 0.6089,
+          "vg_rec": 0.002,
+          "vg_rn": 0.4826
+        },
+        "FR7901": {
+          "vg_div": 0.002,
+          "vg_ens": 2.0923,
+          "vg_lr": 0.002,
+          "vg_nfp": 1.4539,
+          "vg_rec": 1.9468,
+          "vg_rn": 0.506
+        },
+        "FR7902": {
+          "vg_div": 5.4973,
+          "vg_ens": 0.0229,
+          "vg_lr": 0.1693,
+          "vg_nfp": 0.002,
+          "vg_rec": 0.2111,
+          "vg_rn": 0.0994
+        },
+        "FR7903": {
+          "vg_div": 0.002,
+          "vg_ens": 1.8323,
+          "vg_lr": 2.319,
+          "vg_nfp": 0.9872,
+          "vg_rec": 0.002,
+          "vg_rn": 0.8596
+        },
+        "FR8601": {
+          "vg_div": 0.002,
+          "vg_ens": 2.2844,
+          "vg_lr": 0.002,
+          "vg_nfp": 2.7687,
+          "vg_rec": 0.002,
+          "vg_rn": 0.9442
+        },
+        "FR8602": {
+          "vg_div": 0.002,
+          "vg_ens": 2.4213,
+          "vg_lr": 0.4993,
+          "vg_nfp": 2.3508,
+          "vg_rec": 0.002,
+          "vg_rn": 0.7263
+        },
+        "FR8603": {
+          "vg_div": 0.4658,
+          "vg_ens": 2.39,
+          "vg_lr": 0.002,
+          "vg_nfp": 1.8262,
+          "vg_rec": 0.002,
+          "vg_rn": 1.3165
+        },
+        "FR8604": {
+          "vg_div": 0.002,
+          "vg_ens": 1.8465,
+          "vg_lr": 0.002,
+          "vg_nfp": 0.9857,
+          "vg_rec": 2.2915,
+          "vg_rn": 0.8754
+        },
+        "FR8701": {
+          "vg_div": 0.002,
+          "vg_ens": 1.2397,
+          "vg_lr": 0.002,
+          "vg_nfp": 1.4582,
+          "vg_rec": 2.7092,
+          "vg_rn": 0.592
+        },
+        "FR8702": {
+          "vg_div": 0.002,
+          "vg_ens": 2.0437,
+          "vg_lr": 0.002,
+          "vg_nfp": 2.6819,
+          "vg_rec": 0.002,
+          "vg_rn": 1.2715
+        },
+        "FR8703": {
+          "vg_div": 0.002,
+          "vg_ens": 1.2312,
+          "vg_lr": 0.002,
+          "vg_nfp": 1.4009,
+          "vg_rec": 2.7328,
+          "vg_rn": 0.6344
+        }
+      },
+      "groups": [
+        {
+          "id": "vg_nfp",
+          "name": "NFP Voters",
+          "population": 1471994,
+          "turnout": 0.686,
+          "ideal": [
+            -0.76,
+            -0.72,
+            0.25,
+            -0.35,
+            0.85,
+            -0.65
+          ],
+          "weights": [
+            1.8,
+            1.8,
+            1.8,
+            1.8,
+            1.8,
+            1.8
+          ]
+        },
+        {
+          "id": "vg_ens",
+          "name": "ENS Voters",
+          "population": 1090786,
+          "turnout": 0.686,
+          "ideal": [
+            0.28,
+            -0.25,
+            0.92,
+            0.6,
+            0.22,
+            0.08
+          ],
+          "weights": [
+            1.8,
+            1.8,
+            1.8,
+            1.8,
+            1.8,
+            1.8
+          ]
+        },
+        {
+          "id": "vg_div",
+          "name": "DIV Voters",
+          "population": 69678,
+          "turnout": 0.686,
+          "ideal": [
+            -0.05,
+            -0.1,
+            0.35,
+            0.05,
+            0.3,
+            -0.1
+          ],
+          "weights": [
+            1.8,
+            1.8,
+            1.8,
+            1.8,
+            1.8,
+            1.8
+          ]
+        },
+        {
+          "id": "vg_lr",
+          "name": "LR Voters",
+          "population": 293151,
+          "turnout": 0.686,
+          "ideal": [
+            0.62,
+            0.48,
+            0.45,
+            0.68,
+            -0.22,
+            0.58
+          ],
+          "weights": [
+            1.8,
+            1.8,
+            1.8,
+            1.8,
+            1.8,
+            1.8
+          ]
+        },
+        {
+          "id": "vg_rn",
+          "name": "RN Voters",
+          "population": 1545577,
+          "turnout": 0.686,
+          "ideal": [
+            0.18,
+            0.82,
+            -0.82,
+            0.35,
+            -0.78,
+            0.96
+          ],
+          "weights": [
+            1.8,
+            1.8,
+            1.8,
+            1.8,
+            1.8,
+            1.8
+          ]
+        },
+        {
+          "id": "vg_rec",
+          "name": "REC Voters",
+          "population": 35993,
+          "turnout": 0.686,
+          "ideal": [
+            0.78,
+            0.94,
+            -0.88,
+            0.55,
+            -0.88,
+            0.98
+          ],
+          "weights": [
+            1.8,
+            1.8,
+            1.8,
+            1.8,
+            1.8,
+            1.8
+          ]
+        }
+      ]
+    },
+    {
+      "id": "occ",
+      "name": "Occitanie",
+      "bloc": "south_west",
+      "seats": 49,
+      "precincts": 49,
+      "method": "runoff",
+      "threshold": 0,
+      "geo_pack": "fr_circonscriptions",
+      "district_seats": 1,
+      "poll_close_hour": 19.7,
+      "runoff": {
+        "majority_threshold": 0.5,
+        "min_registered_win_share": 0.25,
+        "qualify_share": 0.125,
+        "max_finalists": 4,
+        "abstention_scale": 0.35,
+        "desistement": true
+      },
+      "parties": [
+        {
+          "id": "nfp",
+          "name": "Nouveau Front Populaire",
+          "short_name": "NFP",
+          "color": "#e11d48",
+          "position": [
+            -0.76,
+            -0.72,
+            0.25,
+            -0.35,
+            0.85,
+            -0.65
+          ],
+          "appeal": 0
+        },
+        {
+          "id": "ens",
+          "name": "Ensemble (Renaissance / MoDem / Horizons)",
+          "short_name": "ENS",
+          "color": "#f59e0b",
+          "position": [
+            0.28,
+            -0.25,
+            0.92,
+            0.6,
+            0.22,
+            0.08
+          ],
+          "appeal": 0
+        },
+        {
+          "id": "div",
+          "name": "Régionalistes \u0026 Divers",
+          "short_name": "DIV",
+          "color": "#64748b",
+          "position": [
+            -0.05,
+            -0.1,
+            0.35,
+            0.05,
+            0.3,
+            -0.1
+          ],
+          "appeal": 0
+        },
+        {
+          "id": "lr",
+          "name": "Les Républicains \u0026 Droite",
+          "short_name": "LR",
+          "color": "#0066cc",
+          "position": [
+            0.62,
+            0.48,
+            0.45,
+            0.68,
+            -0.22,
+            0.58
+          ],
+          "appeal": 0
+        },
+        {
+          "id": "rn",
+          "name": "Rassemblement National \u0026 UXD",
+          "short_name": "RN",
+          "color": "#0d378a",
+          "position": [
+            0.18,
+            0.82,
+            -0.82,
+            0.35,
+            -0.78,
+            0.96
+          ],
+          "appeal": 0
+        },
+        {
+          "id": "rec",
+          "name": "Reconquête \u0026 Extrême Droite",
+          "short_name": "REC",
+          "color": "#581c87",
+          "position": [
+            0.78,
+            0.94,
+            -0.88,
+            0.55,
+            -0.88,
+            0.98
+          ],
+          "appeal": 0
+        }
+      ],
+      "party_bonus": {
+        "div": -0.3285,
+        "ens": 0.3237,
+        "lr": -0.0783,
+        "nfp": 0.3433,
+        "rec": -0.6341,
+        "rn": 0.374
+      },
+      "district_tilts": {
+        "FR0901": {
+          "vg_div": 0.002,
+          "vg_ens": 0.002,
+          "vg_lr": 0.002,
+          "vg_nfp": 2.4281,
+          "vg_rec": 2.851,
+          "vg_rn": 0.7199
+        },
+        "FR0902": {
+          "vg_div": 0.002,
+          "vg_ens": 0.002,
+          "vg_lr": 1.0589,
+          "vg_nfp": 2.0894,
+          "vg_rec": 2.1474,
+          "vg_rn": 0.7037
+        },
+        "FR1101": {
+          "vg_div": 0.002,
+          "vg_ens": 1.5262,
+          "vg_lr": 0.002,
+          "vg_nfp": 1.9515,
+          "vg_rec": 1.1507,
+          "vg_rn": 1.3702
+        },
+        "FR1102": {
+          "vg_div": 2.0514,
+          "vg_ens": 0.935,
+          "vg_lr": 0.1221,
+          "vg_nfp": 0.9194,
+          "vg_rec": 1.2237,
+          "vg_rn": 0.7484
+        },
+        "FR1103": {
+          "vg_div": 0.7723,
+          "vg_ens": 1.0646,
+          "vg_lr": 0.8545,
+          "vg_nfp": 1.5791,
+          "vg_rec": 0.7778,
+          "vg_rn": 0.9517
+        },
+        "FR1201": {
+          "vg_div": 0.002,
+          "vg_ens": 3.5857,
+          "vg_lr": 0.2673,
+          "vg_nfp": 1.3318,
+          "vg_rec": 0.002,
+          "vg_rn": 0.8133
+        },
+        "FR1202": {
+          "vg_div": 0.002,
+          "vg_ens": 1.5755,
+          "vg_lr": 0.002,
+          "vg_nfp": 1.2286,
+          "vg_rec": 2.6856,
+          "vg_rn": 0.5094
+        },
+        "FR1203": {
+          "vg_div": 1.467,
+          "vg_ens": 2.2759,
+          "vg_lr": 0.002,
+          "vg_nfp": 1.4693,
+          "vg_rec": 0.002,
+          "vg_rn": 0.7868
+        },
+        "FR3001": {
+          "vg_div": 0.002,
+          "vg_ens": 1.303,
+          "vg_lr": 1.8683,
+          "vg_nfp": 1.2601,
+          "vg_rec": 0.002,
+          "vg_rn": 1.5666
+        },
+        "FR3002": {
+          "vg_div": 0.002,
+          "vg_ens": 1.3145,
+          "vg_lr": 2.0033,
+          "vg_nfp": 1.3659,
+          "vg_rec": 0.002,
+          "vg_rn": 1.3146
+        },
+        "FR3003": {
+          "vg_div": 0.002,
+          "vg_ens": 1.2895,
+          "vg_lr": 2.5311,
+          "vg_nfp": 1.1499,
+          "vg_rec": 0.002,
+          "vg_rn": 1.0279
+        },
+        "FR3004": {
+          "vg_div": 0.002,
+          "vg_ens": 1.2619,
+          "vg_lr": 1.927,
+          "vg_nfp": 1.5925,
+          "vg_rec": 0.002,
+          "vg_rn": 1.2168
+        },
+        "FR3005": {
+          "vg_div": 0.6093,
+          "vg_ens": 0.9443,
+          "vg_lr": 2.0902,
+          "vg_nfp": 1.5332,
+          "vg_rec": 0.002,
+          "vg_rn": 0.8222
+        },
+        "FR3006": {
+          "vg_div": 1.2699,
+          "vg_ens": 1.0453,
+          "vg_lr": 1.5603,
+          "vg_nfp": 0.9494,
+          "vg_rec": 0.002,
+          "vg_rn": 1.174
+        },
+        "FR3101": {
+          "vg_div": 0.1687,
+          "vg_ens": 1.2648,
+          "vg_lr": 0.002,
+          "vg_nfp": 1.2245,
+          "vg_rec": 2.8912,
+          "vg_rn": 0.4506
+        },
+        "FR3102": {
+          "vg_div": 1.1117,
+          "vg_ens": 0.9926,
+          "vg_lr": 0.002,
+          "vg_nfp": 0.9308,
+          "vg_rec": 2.4799,
+          "vg_rn": 0.4849
+        },
+        "FR3103": {
+          "vg_div": 0.1928,
+          "vg_ens": 1.468,
+          "vg_lr": 1.2419,
+          "vg_nfp": 0.9653,
+          "vg_rec": 1.6617,
+          "vg_rn": 0.4703
+        },
+        "FR3104": {
+          "vg_div": 0.002,
+          "vg_ens": 0.8233,
+          "vg_lr": 0.002,
+          "vg_nfp": 0.9055,
+          "vg_rec": 3.8281,
+          "vg_rn": 0.4426
+        },
+        "FR3105": {
+          "vg_div": 0.002,
+          "vg_ens": 1.8024,
+          "vg_lr": 0.002,
+          "vg_nfp": 1.2404,
+          "vg_rec": 2.213,
+          "vg_rn": 0.7433
+        },
+        "FR3106": {
+          "vg_div": 1.7037,
+          "vg_ens": 1.1679,
+          "vg_lr": 0.002,
+          "vg_nfp": 0.8745,
+          "vg_rec": 1.5963,
+          "vg_rn": 0.6574
+        },
+        "FR3107": {
+          "vg_div": 0.002,
+          "vg_ens": 2.3956,
+          "vg_lr": 0.002,
+          "vg_nfp": 2.3618,
+          "vg_rec": 0.002,
+          "vg_rn": 1.2401
+        },
+        "FR3108": {
+          "vg_div": 0.002,
+          "vg_ens": 0.7987,
+          "vg_lr": 0.5715,
+          "vg_nfp": 1.3263,
+          "vg_rec": 2.6907,
+          "vg_rn": 0.6124
+        },
+        "FR3109": {
+          "vg_div": 0.002,
+          "vg_ens": 1.2104,
+          "vg_lr": 0.002,
+          "vg_nfp": 1.5335,
+          "vg_rec": 2.6126,
+          "vg_rn": 0.6426
+        },
+        "FR3110": {
+          "vg_div": 0.6242,
+          "vg_ens": 1.76,
+          "vg_lr": 0.002,
+          "vg_nfp": 1.5141,
+          "vg_rec": 1.5542,
+          "vg_rn": 0.5472
+        },
+        "FR3201": {
+          "vg_div": 2.5764,
+          "vg_ens": 1.3469,
+          "vg_lr": 0.002,
+          "vg_nfp": 0.8578,
+          "vg_rec": 0.7175,
+          "vg_rn": 0.5013
+        },
+        "FR3202": {
+          "vg_div": 0.9918,
+          "vg_ens": 0.002,
+          "vg_lr": 2.3157,
+          "vg_nfp": 1.3684,
+          "vg_rec": 0.8633,
+          "vg_rn": 0.4608
+        },
+        "FR3401": {
+          "vg_div": 0.002,
+          "vg_ens": 0.8263,
+          "vg_lr": 1.3242,
+          "vg_nfp": 0.8139,
+          "vg_rec": 2.3722,
+          "vg_rn": 0.6629
+        },
+        "FR3402": {
+          "vg_div": 0.002,
+          "vg_ens": 1.1491,
+          "vg_lr": 1.7262,
+          "vg_nfp": 2.0336,
+          "vg_rec": 0.0026,
+          "vg_rn": 1.0877
+        },
+        "FR3403": {
+          "vg_div": 1.6792,
+          "vg_ens": 1.2368,
+          "vg_lr": 0.002,
+          "vg_nfp": 0.9274,
+          "vg_rec": 1.4125,
+          "vg_rn": 0.7439
+        },
+        "FR3404": {
+          "vg_div": 0.002,
+          "vg_ens": 1.3381,
+          "vg_lr": 0.002,
+          "vg_nfp": 1.4196,
+          "vg_rec": 2.4891,
+          "vg_rn": 0.7524
+        },
+        "FR3405": {
+          "vg_div": 1.0652,
+          "vg_ens": 0.7737,
+          "vg_lr": 0.002,
+          "vg_nfp": 1.3265,
+          "vg_rec": 1.9761,
+          "vg_rn": 0.8582
+        },
+        "FR3406": {
+          "vg_div": 0.002,
+          "vg_ens": 0.2356,
+          "vg_lr": 4.6736,
+          "vg_nfp": 0.4183,
+          "vg_rec": 0.002,
+          "vg_rn": 0.6715
+        },
+        "FR3407": {
+          "vg_div": 0.002,
+          "vg_ens": 1.9374,
+          "vg_lr": 0.002,
+          "vg_nfp": 1.5214,
+          "vg_rec": 0.002,
+          "vg_rn": 2.5378
+        },
+        "FR3408": {
+          "vg_div": 1.9515,
+          "vg_ens": 0.6966,
+          "vg_lr": 1.4804,
+          "vg_nfp": 0.9183,
+          "vg_rec": 0.002,
+          "vg_rn": 0.9522
+        },
+        "FR3409": {
+          "vg_div": 0.002,
+          "vg_ens": 0.7827,
+          "vg_lr": 0.9976,
+          "vg_nfp": 0.5953,
+          "vg_rec": 3.0357,
+          "vg_rn": 0.5883
+        },
+        "FR4601": {
+          "vg_div": 0.002,
+          "vg_ens": 0.1515,
+          "vg_lr": 4.9233,
+          "vg_nfp": 0.4789,
+          "vg_rec": 0.2555,
+          "vg_rn": 0.1905
+        },
+        "FR4602": {
+          "vg_div": 1.8801,
+          "vg_ens": 1.7086,
+          "vg_lr": 0.002,
+          "vg_nfp": 1.7944,
+          "vg_rec": 0.002,
+          "vg_rn": 0.6158
+        },
+        "FR4801": {
+          "vg_div": 1.9982,
+          "vg_ens": 0.002,
+          "vg_lr": 2.9101,
+          "vg_nfp": 0.7667,
+          "vg_rec": 0.002,
+          "vg_rn": 0.3245
+        },
+        "FR6501": {
+          "vg_div": 5.0498,
+          "vg_ens": 0.002,
+          "vg_lr": 0.2552,
+          "vg_nfp": 0.2944,
+          "vg_rec": 0.2429,
+          "vg_rn": 0.1577
+        },
+        "FR6502": {
+          "vg_div": 1.3751,
+          "vg_ens": 1.1932,
+          "vg_lr": 0.9895,
+          "vg_nfp": 0.9905,
+          "vg_rec": 0.889,
+          "vg_rn": 0.5628
+        },
+        "FR6601": {
+          "vg_div": 0.8128,
+          "vg_ens": 0.882,
+          "vg_lr": 0.9444,
+          "vg_nfp": 0.6969,
+          "vg_rec": 1.633,
+          "vg_rn": 1.031
+        },
+        "FR6602": {
+          "vg_div": 1.3016,
+          "vg_ens": 1.2091,
+          "vg_lr": 0.002,
+          "vg_nfp": 0.8673,
+          "vg_rec": 1.5914,
+          "vg_rn": 1.0304
+        },
+        "FR6603": {
+          "vg_div": 1.9869,
+          "vg_ens": 0.9756,
+          "vg_lr": 0.002,
+          "vg_nfp": 0.9982,
+          "vg_rec": 1.3392,
+          "vg_rn": 0.6998
+        },
+        "FR6604": {
+          "vg_div": 1.7671,
+          "vg_ens": 0.7791,
+          "vg_lr": 0.8777,
+          "vg_nfp": 0.9168,
+          "vg_rec": 0.9163,
+          "vg_rn": 0.7429
+        },
+        "FR8101": {
+          "vg_div": 0.002,
+          "vg_ens": 2.1534,
+          "vg_lr": 0.002,
+          "vg_nfp": 1.515,
+          "vg_rec": 1.4226,
+          "vg_rn": 0.908
+        },
+        "FR8102": {
+          "vg_div": 0.691,
+          "vg_ens": 1.1715,
+          "vg_lr": 1.1508,
+          "vg_nfp": 1.23,
+          "vg_rec": 1.1113,
+          "vg_rn": 0.6454
+        },
+        "FR8103": {
+          "vg_div": 0.884,
+          "vg_ens": 2.4086,
+          "vg_lr": 0.002,
+          "vg_nfp": 1.5494,
+          "vg_rec": 0.002,
+          "vg_rn": 1.1567
+        },
+        "FR8201": {
+          "vg_div": 0.9796,
+          "vg_ens": 1.4121,
+          "vg_lr": 0.002,
+          "vg_nfp": 2.3849,
+          "vg_rec": 0.002,
+          "vg_rn": 1.222
+        },
+        "FR8202": {
+          "vg_div": 0.0396,
+          "vg_ens": 1.68,
+          "vg_lr": 0.002,
+          "vg_nfp": 2.6135,
+          "vg_rec": 0.002,
+          "vg_rn": 1.6654
+        }
+      },
+      "groups": [
+        {
+          "id": "vg_nfp",
+          "name": "NFP Voters",
+          "population": 1464705,
+          "turnout": 0.686,
+          "ideal": [
+            -0.76,
+            -0.72,
+            0.25,
+            -0.35,
+            0.85,
+            -0.65
+          ],
+          "weights": [
+            1.8,
+            1.8,
+            1.8,
+            1.8,
+            1.8,
+            1.8
+          ]
+        },
+        {
+          "id": "vg_ens",
+          "name": "ENS Voters",
+          "population": 921651,
+          "turnout": 0.686,
+          "ideal": [
+            0.28,
+            -0.25,
+            0.92,
+            0.6,
+            0.22,
+            0.08
+          ],
+          "weights": [
+            1.8,
+            1.8,
+            1.8,
+            1.8,
+            1.8,
+            1.8
+          ]
+        },
+        {
+          "id": "vg_div",
+          "name": "DIV Voters",
+          "population": 78018,
+          "turnout": 0.686,
+          "ideal": [
+            -0.05,
+            -0.1,
+            0.35,
+            0.05,
+            0.3,
+            -0.1
+          ],
+          "weights": [
+            1.8,
+            1.8,
+            1.8,
+            1.8,
+            1.8,
+            1.8
+          ]
+        },
+        {
+          "id": "vg_lr",
+          "name": "LR Voters",
+          "population": 179122,
+          "turnout": 0.686,
+          "ideal": [
+            0.62,
+            0.48,
+            0.45,
+            0.68,
+            -0.22,
+            0.58
+          ],
+          "weights": [
+            1.8,
+            1.8,
+            1.8,
+            1.8,
+            1.8,
+            1.8
+          ]
+        },
+        {
+          "id": "vg_rn",
+          "name": "RN Voters",
+          "population": 1691614,
+          "turnout": 0.686,
+          "ideal": [
+            0.18,
+            0.82,
+            -0.82,
+            0.35,
+            -0.78,
+            0.96
+          ],
+          "weights": [
+            1.8,
+            1.8,
+            1.8,
+            1.8,
+            1.8,
+            1.8
+          ]
+        },
+        {
+          "id": "vg_rec",
+          "name": "REC Voters",
+          "population": 44294,
+          "turnout": 0.686,
+          "ideal": [
+            0.78,
+            0.94,
+            -0.88,
+            0.55,
+            -0.88,
+            0.98
+          ],
+          "weights": [
+            1.8,
+            1.8,
+            1.8,
+            1.8,
+            1.8,
+            1.8
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ara",
+      "name": "Auvergne-Rhône-Alpes",
+      "bloc": "center",
+      "seats": 64,
+      "precincts": 64,
+      "method": "runoff",
+      "threshold": 0,
+      "geo_pack": "fr_circonscriptions",
+      "district_seats": 1,
+      "poll_close_hour": 19.8,
+      "runoff": {
+        "majority_threshold": 0.5,
+        "min_registered_win_share": 0.25,
+        "qualify_share": 0.125,
+        "max_finalists": 4,
+        "abstention_scale": 0.35,
+        "desistement": true
+      },
+      "parties": [
+        {
+          "id": "nfp",
+          "name": "Nouveau Front Populaire",
+          "short_name": "NFP",
+          "color": "#e11d48",
+          "position": [
+            -0.76,
+            -0.72,
+            0.25,
+            -0.35,
+            0.85,
+            -0.65
+          ],
+          "appeal": 0
+        },
+        {
+          "id": "ens",
+          "name": "Ensemble (Renaissance / MoDem / Horizons)",
+          "short_name": "ENS",
+          "color": "#f59e0b",
+          "position": [
+            0.28,
+            -0.25,
+            0.92,
+            0.6,
+            0.22,
+            0.08
+          ],
+          "appeal": 0
+        },
+        {
+          "id": "div",
+          "name": "Régionalistes \u0026 Divers",
+          "short_name": "DIV",
+          "color": "#64748b",
+          "position": [
+            -0.05,
+            -0.1,
+            0.35,
+            0.05,
+            0.3,
+            -0.1
+          ],
+          "appeal": 0
+        },
+        {
+          "id": "lr",
+          "name": "Les Républicains \u0026 Droite",
+          "short_name": "LR",
+          "color": "#0066cc",
+          "position": [
+            0.62,
+            0.48,
+            0.45,
+            0.68,
+            -0.22,
+            0.58
+          ],
+          "appeal": 0
+        },
+        {
+          "id": "rn",
+          "name": "Rassemblement National \u0026 UXD",
+          "short_name": "RN",
+          "color": "#0d378a",
+          "position": [
+            0.18,
+            0.82,
+            -0.82,
+            0.35,
+            -0.78,
+            0.96
+          ],
+          "appeal": 0
+        },
+        {
+          "id": "rec",
+          "name": "Reconquête \u0026 Extrême Droite",
+          "short_name": "REC",
+          "color": "#581c87",
+          "position": [
+            0.78,
+            0.94,
+            -0.88,
+            0.55,
+            -0.88,
+            0.98
+          ],
+          "appeal": 0
+        }
+      ],
+      "party_bonus": {
+        "div": -0.5541,
+        "ens": 0.2924,
+        "lr": 0.2435,
+        "nfp": 0.3242,
+        "rec": -0.6705,
+        "rn": 0.3645
+      },
+      "district_tilts": {
+        "FR0101": {
+          "vg_div": 0.002,
+          "vg_ens": 0.9118,
+          "vg_lr": 1.8451,
+          "vg_nfp": 1.3947,
+          "vg_rec": 0.7462,
+          "vg_rn": 1.1004
+        },
+        "FR0102": {
+          "vg_div": 0.002,
+          "vg_ens": 1.1167,
+          "vg_lr": 0.3613,
+          "vg_nfp": 0.7834,
+          "vg_rec": 3.1707,
+          "vg_rn": 0.5669
+        },
+        "FR0103": {
+          "vg_div": 1.3674,
+          "vg_ens": 1.5267,
+          "vg_lr": 0.2452,
+          "vg_nfp": 0.8355,
+          "vg_rec": 1.5384,
+          "vg_rn": 0.4869
+        },
+        "FR0104": {
+          "vg_div": 0.0021,
+          "vg_ens": 2.1437,
+          "vg_lr": 0.9241,
+          "vg_nfp": 1.4223,
+          "vg_rec": 0.002,
+          "vg_rn": 1.5065
+        },
+        "FR0105": {
+          "vg_div": 1.5775,
+          "vg_ens": 0.6805,
+          "vg_lr": 1.2639,
+          "vg_nfp": 1.1078,
+          "vg_rec": 0.547,
+          "vg_rn": 0.8234
+        },
+        "FR0301": {
+          "vg_div": 0.002,
+          "vg_ens": 1.298,
+          "vg_lr": 0.9165,
+          "vg_nfp": 1.5945,
+          "vg_rec": 1.1979,
+          "vg_rn": 0.9914
+        },
+        "FR0302": {
+          "vg_div": 0.002,
+          "vg_ens": 0.8652,
+          "vg_lr": 1.8064,
+          "vg_nfp": 1.3055,
+          "vg_rec": 1.1849,
+          "vg_rn": 0.8364
+        },
+        "FR0303": {
+          "vg_div": 0.002,
+          "vg_ens": 0.002,
+          "vg_lr": 3.3944,
+          "vg_nfp": 1.4291,
+          "vg_rec": 0.002,
+          "vg_rn": 1.1732
+        },
+        "FR0701": {
+          "vg_div": 0.002,
+          "vg_ens": 0.6595,
+          "vg_lr": 0.2536,
+          "vg_nfp": 1.5111,
+          "vg_rec": 2.8766,
+          "vg_rn": 0.6979
+        },
+        "FR0702": {
+          "vg_div": 3.1208,
+          "vg_ens": 0.4138,
+          "vg_lr": 0.3559,
+          "vg_nfp": 0.4617,
+          "vg_rec": 1.35,
+          "vg_rn": 0.2979
+        },
+        "FR0703": {
+          "vg_div": 0.7984,
+          "vg_ens": 0.638,
+          "vg_lr": 1.6527,
+          "vg_nfp": 1.3838,
+          "vg_rec": 0.8152,
+          "vg_rn": 0.7119
+        },
+        "FR1501": {
+          "vg_div": 0.002,
+          "vg_ens": 0.4534,
+          "vg_lr": 2.5304,
+          "vg_nfp": 1.1661,
+          "vg_rec": 1.1354,
+          "vg_rn": 0.7132
+        },
+        "FR1502": {
+          "vg_div": 0.002,
+          "vg_ens": 0.5695,
+          "vg_lr": 3.3964,
+          "vg_nfp": 0.831,
+          "vg_rec": 0.2845,
+          "vg_rn": 0.9169
+        },
+        "FR2601": {
+          "vg_div": 0.002,
+          "vg_ens": 0.8664,
+          "vg_lr": 1.1578,
+          "vg_nfp": 1.1098,
+          "vg_rec": 1.9259,
+          "vg_rn": 0.9388
+        },
+        "FR2602": {
+          "vg_div": 0.002,
+          "vg_ens": 1.446,
+          "vg_lr": 0.9019,
+          "vg_nfp": 1.2755,
+          "vg_rec": 1.2712,
+          "vg_rn": 1.1038
+        },
+        "FR2603": {
+          "vg_div": 0.002,
+          "vg_ens": 1.3562,
+          "vg_lr": 0.5192,
+          "vg_nfp": 1.9296,
+          "vg_rec": 1.4332,
+          "vg_rn": 0.7603
+        },
+        "FR2604": {
+          "vg_div": 0.002,
+          "vg_ens": 0.3902,
+          "vg_lr": 1.1567,
+          "vg_nfp": 0.9827,
+          "vg_rec": 2.833,
+          "vg_rn": 0.6363
+        },
+        "FR3801": {
+          "vg_div": 0.002,
+          "vg_ens": 2.6306,
+          "vg_lr": 0.5737,
+          "vg_nfp": 1.9763,
+          "vg_rec": 0.002,
+          "vg_rn": 0.8158
+        },
+        "FR3802": {
+          "vg_div": 0.002,
+          "vg_ens": 1.1009,
+          "vg_lr": 0.3616,
+          "vg_nfp": 1.5436,
+          "vg_rec": 2.0042,
+          "vg_rn": 0.9884
+        },
+        "FR3803": {
+          "vg_div": 0.1469,
+          "vg_ens": 1.0343,
+          "vg_lr": 0.159,
+          "vg_nfp": 1.4821,
+          "vg_rec": 1.9062,
+          "vg_rn": 1.2716
+        },
+        "FR3804": {
+          "vg_div": 0.002,
+          "vg_ens": 0.7726,
+          "vg_lr": 0.6621,
+          "vg_nfp": 2.0003,
+          "vg_rec": 1.867,
+          "vg_rn": 0.6966
+        },
+        "FR3805": {
+          "vg_div": 0.002,
+          "vg_ens": 1.6236,
+          "vg_lr": 0.002,
+          "vg_nfp": 1.4076,
+          "vg_rec": 2.4323,
+          "vg_rn": 0.5353
+        },
+        "FR3806": {
+          "vg_div": 0.0021,
+          "vg_ens": 1.7296,
+          "vg_lr": 1.13,
+          "vg_nfp": 1.5411,
+          "vg_rec": 0.002,
+          "vg_rn": 1.5959
+        },
+        "FR3807": {
+          "vg_div": 0.002,
+          "vg_ens": 0.8318,
+          "vg_lr": 2.4469,
+          "vg_nfp": 1.3745,
+          "vg_rec": 0.002,
+          "vg_rn": 1.3435
+        },
+        "FR3808": {
+          "vg_div": 0.002,
+          "vg_ens": 1.6188,
+          "vg_lr": 1.2974,
+          "vg_nfp": 1.2618,
+          "vg_rec": 0.002,
+          "vg_rn": 1.8183
+        },
+        "FR3809": {
+          "vg_div": 2.0551,
+          "vg_ens": 1.5944,
+          "vg_lr": 0.3668,
+          "vg_nfp": 1.1729,
+          "vg_rec": 0.1367,
+          "vg_rn": 0.6741
+        },
+        "FR3810": {
+          "vg_div": 0.002,
+          "vg_ens": 1.8394,
+          "vg_lr": 0.7384,
+          "vg_nfp": 1.3823,
+          "vg_rec": 0.002,
+          "vg_rn": 2.036
+        },
+        "FR4201": {
+          "vg_div": 0.002,
+          "vg_ens": 2.0362,
+          "vg_lr": 0.205,
+          "vg_nfp": 2.1904,
+          "vg_rec": 0.002,
+          "vg_rn": 1.5643
+        },
+        "FR4202": {
+          "vg_div": 2.6554,
+          "vg_ens": 1.0347,
+          "vg_lr": 0.002,
+          "vg_nfp": 1.0428,
+          "vg_rec": 0.002,
+          "vg_rn": 1.265
+        },
+        "FR4203": {
+          "vg_div": 0.002,
+          "vg_ens": 2.4356,
+          "vg_lr": 0.002,
+          "vg_nfp": 1.577,
+          "vg_rec": 0.002,
+          "vg_rn": 1.9833
+        },
+        "FR4204": {
+          "vg_div": 0.0021,
+          "vg_ens": 0.002,
+          "vg_lr": 2.7284,
+          "vg_nfp": 1.9335,
+          "vg_rec": 0.002,
+          "vg_rn": 1.3346
+        },
+        "FR4205": {
+          "vg_div": 1.4641,
+          "vg_ens": 0.002,
+          "vg_lr": 2.025,
+          "vg_nfp": 0.7091,
+          "vg_rec": 1.175,
+          "vg_rn": 0.6268
+        },
+        "FR4206": {
+          "vg_div": 1.016,
+          "vg_ens": 0.8966,
+          "vg_lr": 2.0018,
+          "vg_nfp": 1.0103,
+          "vg_rec": 0.0341,
+          "vg_rn": 1.0412
+        },
+        "FR4301": {
+          "vg_div": 0.002,
+          "vg_ens": 0.7283,
+          "vg_lr": 3.0562,
+          "vg_nfp": 1.2042,
+          "vg_rec": 0.002,
+          "vg_rn": 1.0082
+        },
+        "FR4302": {
+          "vg_div": 0.002,
+          "vg_ens": 0.6071,
+          "vg_lr": 3.1809,
+          "vg_nfp": 1.2757,
+          "vg_rec": 0.002,
+          "vg_rn": 0.9333
+        },
+        "FR6301": {
+          "vg_div": 0.002,
+          "vg_ens": 1.9384,
+          "vg_lr": 0.8158,
+          "vg_nfp": 1.9725,
+          "vg_rec": 0.002,
+          "vg_rn": 1.2695
+        },
+        "FR6302": {
+          "vg_div": 0.002,
+          "vg_ens": 0.9314,
+          "vg_lr": 0.9591,
+          "vg_nfp": 1.9607,
+          "vg_rec": 1.2922,
+          "vg_rn": 0.855
+        },
+        "FR6303": {
+          "vg_div": 0.002,
+          "vg_ens": 1.7872,
+          "vg_lr": 0.8625,
+          "vg_nfp": 1.5735,
+          "vg_rec": 1.1875,
+          "vg_rn": 0.5879
+        },
+        "FR6304": {
+          "vg_div": 0.002,
+          "vg_ens": 2.0646,
+          "vg_lr": 0.7793,
+          "vg_nfp": 1.4711,
+          "vg_rec": 0.8881,
+          "vg_rn": 0.7954
+        },
+        "FR6305": {
+          "vg_div": 0.0021,
+          "vg_ens": 1.4857,
+          "vg_lr": 0.7176,
+          "vg_nfp": 2.5969,
+          "vg_rec": 0.002,
+          "vg_rn": 1.1965
+        },
+        "FR6901": {
+          "vg_div": 2.2227,
+          "vg_ens": 0.7341,
+          "vg_lr": 0.1915,
+          "vg_nfp": 0.6293,
+          "vg_rec": 1.7126,
+          "vg_rn": 0.5099
+        },
+        "FR6902": {
+          "vg_div": 1.5265,
+          "vg_ens": 0.7189,
+          "vg_lr": 0.3218,
+          "vg_nfp": 0.8435,
+          "vg_rec": 2.136,
+          "vg_rn": 0.4532
+        },
+        "FR6903": {
+          "vg_div": 1.2418,
+          "vg_ens": 0.6281,
+          "vg_lr": 0.3456,
+          "vg_nfp": 0.8597,
+          "vg_rec": 2.4702,
+          "vg_rn": 0.4547
+        },
+        "FR6904": {
+          "vg_div": 0.7208,
+          "vg_ens": 0.8559,
+          "vg_lr": 0.4171,
+          "vg_nfp": 0.6127,
+          "vg_rec": 2.8587,
+          "vg_rn": 0.5348
+        },
+        "FR6905": {
+          "vg_div": 0.002,
+          "vg_ens": 1.3189,
+          "vg_lr": 0.6624,
+          "vg_nfp": 0.6907,
+          "vg_rec": 2.7602,
+          "vg_rn": 0.5668
+        },
+        "FR6906": {
+          "vg_div": 1.7562,
+          "vg_ens": 0.002,
+          "vg_lr": 1.0181,
+          "vg_nfp": 2.0662,
+          "vg_rec": 0.0027,
+          "vg_rn": 1.1567
+        },
+        "FR6907": {
+          "vg_div": 0.002,
+          "vg_ens": 1.0022,
+          "vg_lr": 0.1533,
+          "vg_nfp": 1.0035,
+          "vg_rec": 2.9645,
+          "vg_rn": 0.8755
+        },
+        "FR6908": {
+          "vg_div": 0.002,
+          "vg_ens": 1.4051,
+          "vg_lr": 1.2694,
+          "vg_nfp": 1.1027,
+          "vg_rec": 1.4767,
+          "vg_rn": 0.7446
+        },
+        "FR6909": {
+          "vg_div": 1.5157,
+          "vg_ens": 0.9274,
+          "vg_lr": 1.6097,
+          "vg_nfp": 1.1361,
+          "vg_rec": 0.002,
+          "vg_rn": 0.8101
+        },
+        "FR6910": {
+          "vg_div": 0.002,
+          "vg_ens": 2.1817,
+          "vg_lr": 0.6098,
+          "vg_nfp": 1.1227,
+          "vg_rec": 1.3998,
+          "vg_rn": 0.6845
+        },
+        "FR6911": {
+          "vg_div": 3.494,
+          "vg_ens": 0.904,
+          "vg_lr": 0.3703,
+          "vg_nfp": 0.5006,
+          "vg_rec": 0.002,
+          "vg_rn": 0.7304
+        },
+        "FR6912": {
+          "vg_div": 0.002,
+          "vg_ens": 0.8494,
+          "vg_lr": 0.62,
+          "vg_nfp": 0.5284,
+          "vg_rec": 3.1857,
+          "vg_rn": 0.8157
+        },
+        "FR6913": {
+          "vg_div": 0.002,
+          "vg_ens": 1.4295,
+          "vg_lr": 0.6757,
+          "vg_nfp": 1.0387,
+          "vg_rec": 1.6288,
+          "vg_rn": 1.2258
+        },
+        "FR6914": {
+          "vg_div": 0.002,
+          "vg_ens": 0.6002,
+          "vg_lr": 0.2468,
+          "vg_nfp": 1.1299,
+          "vg_rec": 2.7858,
+          "vg_rn": 1.2364
+        },
+        "FR7301": {
+          "vg_div": 3.1173,
+          "vg_ens": 1.0393,
+          "vg_lr": 0.002,
+          "vg_nfp": 0.4921,
+          "vg_rec": 0.9908,
+          "vg_rn": 0.3606
+        },
+        "FR7302": {
+          "vg_div": 2.081,
+          "vg_ens": 0.002,
+          "vg_lr": 1.2408,
+          "vg_nfp": 0.605,
+          "vg_rec": 1.6565,
+          "vg_rn": 0.4167
+        },
+        "FR7303": {
+          "vg_div": 0.002,
+          "vg_ens": 0.002,
+          "vg_lr": 3.4194,
+          "vg_nfp": 1.4768,
+          "vg_rec": 0.002,
+          "vg_rn": 1.1004
+        },
+        "FR7304": {
+          "vg_div": 2.1078,
+          "vg_ens": 0.9658,
+          "vg_lr": 0.002,
+          "vg_nfp": 0.9301,
+          "vg_rec": 1.6539,
+          "vg_rn": 0.3424
+        },
+        "FR7401": {
+          "vg_div": 0.002,
+          "vg_ens": 2.292,
+          "vg_lr": 0.4214,
+          "vg_nfp": 1.0386,
+          "vg_rec": 1.5987,
+          "vg_rn": 0.6479
+        },
+        "FR7402": {
+          "vg_div": 1.7363,
+          "vg_ens": 1.4984,
+          "vg_lr": 0.266,
+          "vg_nfp": 0.8535,
+          "vg_rec": 1.2255,
+          "vg_rn": 0.4204
+        },
+        "FR7403": {
+          "vg_div": 3.1543,
+          "vg_ens": 0.002,
+          "vg_lr": 1.3942,
+          "vg_nfp": 0.8213,
+          "vg_rec": 0.002,
+          "vg_rn": 0.6296
+        },
+        "FR7404": {
+          "vg_div": 2.6722,
+          "vg_ens": 0.0775,
+          "vg_lr": 1.883,
+          "vg_nfp": 0.7029,
+          "vg_rec": 0.002,
+          "vg_rn": 0.6634
+        },
+        "FR7405": {
+          "vg_div": 3.5418,
+          "vg_ens": 0.7791,
+          "vg_lr": 0.1379,
+          "vg_nfp": 0.4264,
+          "vg_rec": 0.8437,
+          "vg_rn": 0.2712
+        },
+        "FR7406": {
+          "vg_div": 0.002,
+          "vg_ens": 3.1122,
+          "vg_lr": 0.38,
+          "vg_nfp": 1.4277,
+          "vg_rec": 0.002,
+          "vg_rn": 1.077
+        }
+      },
+      "groups": [
+        {
+          "id": "vg_nfp",
+          "name": "NFP Voters",
+          "population": 1712146,
+          "turnout": 0.69,
+          "ideal": [
+            -0.76,
+            -0.72,
+            0.25,
+            -0.35,
+            0.85,
+            -0.65
+          ],
+          "weights": [
+            1.8,
+            1.8,
+            1.8,
+            1.8,
+            1.8,
+            1.8
+          ]
+        },
+        {
+          "id": "vg_ens",
+          "name": "ENS Voters",
+          "population": 1076740,
+          "turnout": 0.69,
+          "ideal": [
+            0.28,
+            -0.25,
+            0.92,
+            0.6,
+            0.22,
+            0.08
+          ],
+          "weights": [
+            1.8,
+            1.8,
+            1.8,
+            1.8,
+            1.8,
+            1.8
+          ]
+        },
+        {
+          "id": "vg_div",
+          "name": "DIV Voters",
+          "population": 44910,
+          "turnout": 0.69,
+          "ideal": [
+            -0.05,
+            -0.1,
+            0.35,
+            0.05,
+            0.3,
+            -0.1
+          ],
+          "weights": [
+            1.8,
+            1.8,
+            1.8,
+            1.8,
+            1.8,
+            1.8
+          ]
+        },
+        {
+          "id": "vg_lr",
+          "name": "LR Voters",
+          "population": 885759,
+          "turnout": 0.69,
+          "ideal": [
+            0.62,
+            0.48,
+            0.45,
+            0.68,
+            -0.22,
+            0.58
+          ],
+          "weights": [
+            1.8,
+            1.8,
+            1.8,
+            1.8,
+            1.8,
+            1.8
+          ]
+        },
+        {
+          "id": "vg_rn",
+          "name": "RN Voters",
+          "population": 1856630,
+          "turnout": 0.69,
+          "ideal": [
+            0.18,
+            0.82,
+            -0.82,
+            0.35,
+            -0.78,
+            0.96
+          ],
+          "weights": [
+            1.8,
+            1.8,
+            1.8,
+            1.8,
+            1.8,
+            1.8
+          ]
+        },
+        {
+          "id": "vg_rec",
+          "name": "REC Voters",
+          "population": 45042,
+          "turnout": 0.69,
+          "ideal": [
+            0.78,
+            0.94,
+            -0.88,
+            0.55,
+            -0.88,
+            0.98
+          ],
+          "weights": [
+            1.8,
+            1.8,
+            1.8,
+            1.8,
+            1.8,
+            1.8
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pac",
+      "name": "Provence-Alpes-Côte d'Azur",
+      "bloc": "mediterranean",
+      "seats": 42,
+      "precincts": 42,
+      "method": "runoff",
+      "threshold": 0,
+      "geo_pack": "fr_circonscriptions",
+      "district_seats": 1,
+      "poll_close_hour": 20,
+      "runoff": {
+        "majority_threshold": 0.5,
+        "min_registered_win_share": 0.25,
+        "qualify_share": 0.125,
+        "max_finalists": 4,
+        "abstention_scale": 0.35,
+        "desistement": true
+      },
+      "parties": [
+        {
+          "id": "nfp",
+          "name": "Nouveau Front Populaire",
+          "short_name": "NFP",
+          "color": "#e11d48",
+          "position": [
+            -0.76,
+            -0.72,
+            0.25,
+            -0.35,
+            0.85,
+            -0.65
+          ],
+          "appeal": 0
+        },
+        {
+          "id": "ens",
+          "name": "Ensemble (Renaissance / MoDem / Horizons)",
+          "short_name": "ENS",
+          "color": "#f59e0b",
+          "position": [
+            0.28,
+            -0.25,
+            0.92,
+            0.6,
+            0.22,
+            0.08
+          ],
+          "appeal": 0
+        },
+        {
+          "id": "div",
+          "name": "Régionalistes \u0026 Divers",
+          "short_name": "DIV",
+          "color": "#64748b",
+          "position": [
+            -0.05,
+            -0.1,
+            0.35,
+            0.05,
+            0.3,
+            -0.1
+          ],
+          "appeal": 0
+        },
+        {
+          "id": "lr",
+          "name": "Les Républicains \u0026 Droite",
+          "short_name": "LR",
+          "color": "#0066cc",
+          "position": [
+            0.62,
+            0.48,
+            0.45,
+            0.68,
+            -0.22,
+            0.58
+          ],
+          "appeal": 0
+        },
+        {
+          "id": "rn",
+          "name": "Rassemblement National \u0026 UXD",
+          "short_name": "RN",
+          "color": "#0d378a",
+          "position": [
+            0.18,
+            0.82,
+            -0.82,
+            0.35,
+            -0.78,
+            0.96
+          ],
+          "appeal": 0
+        },
+        {
+          "id": "rec",
+          "name": "Reconquête \u0026 Extrême Droite",
+          "short_name": "REC",
+          "color": "#581c87",
+          "position": [
+            0.78,
+            0.94,
+            -0.88,
+            0.55,
+            -0.88,
+            0.98
+          ],
+          "appeal": 0
+        }
+      ],
+      "party_bonus": {
+        "div": -0.2982,
+        "ens": 0.2723,
+        "lr": 0.0128,
+        "nfp": 0.2888,
+        "rec": -0.611,
+        "rn": 0.3354
+      },
+      "district_tilts": {
+        "FR0401": {
+          "vg_div": 0.002,
+          "vg_ens": 1.5625,
+          "vg_lr": 1.156,
+          "vg_nfp": 1.9042,
+          "vg_rec": 0.4674,
+          "vg_rn": 0.9092
+        },
+        "FR0402": {
+          "vg_div": 0.002,
+          "vg_ens": 1.8906,
+          "vg_lr": 0.096,
+          "vg_nfp": 2.3231,
+          "vg_rec": 0.8447,
+          "vg_rn": 0.845
+        },
+        "FR0501": {
+          "vg_div": 0.002,
+          "vg_ens": 1.8465,
+          "vg_lr": 1.1829,
+          "vg_nfp": 2.1835,
+          "vg_rec": 0.002,
+          "vg_rn": 0.7858
+        },
+        "FR0502": {
+          "vg_div": 2.78,
+          "vg_ens": 1.3401,
+          "vg_lr": 0.002,
+          "vg_nfp": 1.4413,
+          "vg_rec": 0.002,
+          "vg_rn": 0.4382
+        },
+        "FR0601": {
+          "vg_div": 1.5323,
+          "vg_ens": 1.0467,
+          "vg_lr": 0.9043,
+          "vg_nfp": 0.8743,
+          "vg_rec": 0.002,
+          "vg_rn": 1.6411
+        },
+        "FR0602": {
+          "vg_div": 1.9393,
+          "vg_ens": 0.8186,
+          "vg_lr": 1.1238,
+          "vg_nfp": 0.8476,
+          "vg_rec": 0.641,
+          "vg_rn": 0.6296
+        },
+        "FR0603": {
+          "vg_div": 1.3688,
+          "vg_ens": 0.8955,
+          "vg_lr": 0.002,
+          "vg_nfp": 0.6938,
+          "vg_rec": 1.7692,
+          "vg_rn": 1.2726
+        },
+        "FR0604": {
+          "vg_div": 2.5922,
+          "vg_ens": 1.4846,
+          "vg_lr": 0.002,
+          "vg_nfp": 0.9656,
+          "vg_rec": 0.002,
+          "vg_rn": 0.957
+        },
+        "FR0605": {
+          "vg_div": 4.694,
+          "vg_ens": 0.3565,
+          "vg_lr": 0.002,
+          "vg_nfp": 0.5458,
+          "vg_rec": 0.002,
+          "vg_rn": 0.4034
+        },
+        "FR0606": {
+          "vg_div": 1.0234,
+          "vg_ens": 0.002,
+          "vg_lr": 3.2894,
+          "vg_nfp": 0.3382,
+          "vg_rec": 0.002,
+          "vg_rn": 1.348
+        },
+        "FR0607": {
+          "vg_div": 0.9931,
+          "vg_ens": 0.582,
+          "vg_lr": 2.5944,
+          "vg_nfp": 0.4584,
+          "vg_rec": 0.8159,
+          "vg_rn": 0.5562
+        },
+        "FR0608": {
+          "vg_div": 0.5932,
+          "vg_ens": 0.3444,
+          "vg_lr": 3.5163,
+          "vg_nfp": 0.3401,
+          "vg_rec": 0.002,
+          "vg_rn": 1.2051
+        },
+        "FR0609": {
+          "vg_div": 0.905,
+          "vg_ens": 0.002,
+          "vg_lr": 3.135,
+          "vg_nfp": 0.4733,
+          "vg_rec": 0.8876,
+          "vg_rn": 0.599
+        },
+        "FR1301": {
+          "vg_div": 0.002,
+          "vg_ens": 0.6127,
+          "vg_lr": 0.002,
+          "vg_nfp": 0.5003,
+          "vg_rec": 3.9094,
+          "vg_rn": 0.9773
+        },
+        "FR1302": {
+          "vg_div": 0.002,
+          "vg_ens": 0.8411,
+          "vg_lr": 0.9502,
+          "vg_nfp": 0.6576,
+          "vg_rec": 2.7173,
+          "vg_rn": 0.8335
+        },
+        "FR1303": {
+          "vg_div": 0.1435,
+          "vg_ens": 0.3855,
+          "vg_lr": 0.6743,
+          "vg_nfp": 0.8692,
+          "vg_rec": 2.7126,
+          "vg_rn": 1.2149
+        },
+        "FR1304": {
+          "vg_div": 1.0167,
+          "vg_ens": 0.4685,
+          "vg_lr": 0.2952,
+          "vg_nfp": 2.106,
+          "vg_rec": 1.5567,
+          "vg_rn": 0.5569
+        },
+        "FR1305": {
+          "vg_div": 0.5525,
+          "vg_ens": 0.7024,
+          "vg_lr": 0.6973,
+          "vg_nfp": 1.3266,
+          "vg_rec": 1.8618,
+          "vg_rn": 0.8595
+        },
+        "FR1306": {
+          "vg_div": 0.1348,
+          "vg_ens": 0.9202,
+          "vg_lr": 0.6154,
+          "vg_nfp": 0.7189,
+          "vg_rec": 2.4435,
+          "vg_rn": 1.1673
+        },
+        "FR1307": {
+          "vg_div": 0.002,
+          "vg_ens": 0.4049,
+          "vg_lr": 0.002,
+          "vg_nfp": 2.005,
+          "vg_rec": 2.5295,
+          "vg_rn": 1.0599
+        },
+        "FR1308": {
+          "vg_div": 1.4829,
+          "vg_ens": 1.6044,
+          "vg_lr": 0.6521,
+          "vg_nfp": 0.9088,
+          "vg_rec": 0.1924,
+          "vg_rn": 1.1594
+        },
+        "FR1309": {
+          "vg_div": 1.3037,
+          "vg_ens": 0.8885,
+          "vg_lr": 1.0073,
+          "vg_nfp": 0.8755,
+          "vg_rec": 0.9829,
+          "vg_rn": 0.9422
+        },
+        "FR1310": {
+          "vg_div": 1.913,
+          "vg_ens": 1.0793,
+          "vg_lr": 0.4039,
+          "vg_nfp": 0.7944,
+          "vg_rec": 0.7403,
+          "vg_rn": 1.069
+        },
+        "FR1311": {
+          "vg_div": 0.002,
+          "vg_ens": 1.1964,
+          "vg_lr": 0.4428,
+          "vg_nfp": 0.9471,
+          "vg_rec": 2.6913,
+          "vg_rn": 0.722
+        },
+        "FR1312": {
+          "vg_div": 0.002,
+          "vg_ens": 0.9878,
+          "vg_lr": 1.0784,
+          "vg_nfp": 1.3397,
+          "vg_rec": 0.9102,
+          "vg_rn": 1.6833
+        },
+        "FR1313": {
+          "vg_div": 0.002,
+          "vg_ens": 0.5834,
+          "vg_lr": 0.002,
+          "vg_nfp": 1.3234,
+          "vg_rec": 3.1541,
+          "vg_rn": 0.9386
+        },
+        "FR1314": {
+          "vg_div": 0.4234,
+          "vg_ens": 1.6391,
+          "vg_lr": 0.6085,
+          "vg_nfp": 1.3985,
+          "vg_rec": 1.5083,
+          "vg_rn": 0.4222
+        },
+        "FR1315": {
+          "vg_div": 0.0584,
+          "vg_ens": 1.1065,
+          "vg_lr": 1.5875,
+          "vg_nfp": 1.2146,
+          "vg_rec": 1.182,
+          "vg_rn": 0.8511
+        },
+        "FR1316": {
+          "vg_div": 0.133,
+          "vg_ens": 1.2626,
+          "vg_lr": 0.9086,
+          "vg_nfp": 2.1642,
+          "vg_rec": 0.5293,
+          "vg_rn": 1.0024
+        },
+        "FR8301": {
+          "vg_div": 0.002,
+          "vg_ens": 0.9363,
+          "vg_lr": 0.002,
+          "vg_nfp": 0.4919,
+          "vg_rec": 3.5194,
+          "vg_rn": 1.052
+        },
+        "FR8302": {
+          "vg_div": 1.9695,
+          "vg_ens": 0.8113,
+          "vg_lr": 0.002,
+          "vg_nfp": 0.5725,
+          "vg_rec": 1.8217,
+          "vg_rn": 0.8249
+        },
+        "FR8303": {
+          "vg_div": 1.5265,
+          "vg_ens": 0.7854,
+          "vg_lr": 0.9533,
+          "vg_nfp": 0.5568,
+          "vg_rec": 1.389,
+          "vg_rn": 0.789
+        },
+        "FR8304": {
+          "vg_div": 2.3725,
+          "vg_ens": 1.8312,
+          "vg_lr": 0.002,
+          "vg_nfp": 0.8046,
+          "vg_rec": 0.002,
+          "vg_rn": 0.991
+        },
+        "FR8305": {
+          "vg_div": 1.291,
+          "vg_ens": 0.9253,
+          "vg_lr": 0.8899,
+          "vg_nfp": 0.4069,
+          "vg_rec": 1.5649,
+          "vg_rn": 0.922
+        },
+        "FR8306": {
+          "vg_div": 1.2783,
+          "vg_ens": 1.1516,
+          "vg_lr": 0.8296,
+          "vg_nfp": 0.961,
+          "vg_rec": 0.9139,
+          "vg_rn": 0.8656
+        },
+        "FR8307": {
+          "vg_div": 1.421,
+          "vg_ens": 1.0372,
+          "vg_lr": 0.9982,
+          "vg_nfp": 0.6764,
+          "vg_rec": 0.8398,
+          "vg_rn": 1.0273
+        },
+        "FR8308": {
+          "vg_div": 0.002,
+          "vg_ens": 1.4151,
+          "vg_lr": 1.7442,
+          "vg_nfp": 1.617,
+          "vg_rec": 0.002,
+          "vg_rn": 1.2223
+        },
+        "FR8401": {
+          "vg_div": 0.2035,
+          "vg_ens": 1.0115,
+          "vg_lr": 0.5018,
+          "vg_nfp": 2.0342,
+          "vg_rec": 1.3344,
+          "vg_rn": 0.9146
+        },
+        "FR8402": {
+          "vg_div": 0.002,
+          "vg_ens": 1.4181,
+          "vg_lr": 1.018,
+          "vg_nfp": 1.5741,
+          "vg_rec": 1.1523,
+          "vg_rn": 0.8368
+        },
+        "FR8403": {
+          "vg_div": 0.002,
+          "vg_ens": 1.2243,
+          "vg_lr": 1.2032,
+          "vg_nfp": 1.187,
+          "vg_rec": 0.7008,
+          "vg_rn": 1.6841
+        },
+        "FR8404": {
+          "vg_div": 0.3859,
+          "vg_ens": 1.122,
+          "vg_lr": 0.4496,
+          "vg_nfp": 0.9276,
+          "vg_rec": 2.4681,
+          "vg_rn": 0.6467
+        },
+        "FR8405": {
+          "vg_div": 0.002,
+          "vg_ens": 1.6128,
+          "vg_lr": 0.987,
+          "vg_nfp": 1.7975,
+          "vg_rec": 0.6995,
+          "vg_rn": 0.9024
+        }
+      },
+      "groups": [
+        {
+          "id": "vg_nfp",
+          "name": "NFP Voters",
+          "population": 951302,
+          "turnout": 0.654,
+          "ideal": [
+            -0.76,
+            -0.72,
+            0.25,
+            -0.35,
+            0.85,
+            -0.65
+          ],
+          "weights": [
+            1.8,
+            1.8,
+            1.8,
+            1.8,
+            1.8,
+            1.8
+          ]
+        },
+        {
+          "id": "vg_ens",
+          "name": "ENS Voters",
+          "population": 710219,
+          "turnout": 0.654,
+          "ideal": [
+            0.28,
+            -0.25,
+            0.92,
+            0.6,
+            0.22,
+            0.08
+          ],
+          "weights": [
+            1.8,
+            1.8,
+            1.8,
+            1.8,
+            1.8,
+            1.8
+          ]
+        },
+        {
+          "id": "vg_div",
+          "name": "DIV Voters",
+          "population": 79080,
+          "turnout": 0.654,
+          "ideal": [
+            -0.05,
+            -0.1,
+            0.35,
+            0.05,
+            0.3,
+            -0.1
+          ],
+          "weights": [
+            1.8,
+            1.8,
+            1.8,
+            1.8,
+            1.8,
+            1.8
+          ]
+        },
+        {
+          "id": "vg_lr",
+          "name": "LR Voters",
+          "population": 262195,
+          "turnout": 0.654,
+          "ideal": [
+            0.62,
+            0.48,
+            0.45,
+            0.68,
+            -0.22,
+            0.58
+          ],
+          "weights": [
+            1.8,
+            1.8,
+            1.8,
+            1.8,
+            1.8,
+            1.8
+          ]
+        },
+        {
+          "id": "vg_rn",
+          "name": "RN Voters",
+          "population": 1651892,
+          "turnout": 0.654,
+          "ideal": [
+            0.18,
+            0.82,
+            -0.82,
+            0.35,
+            -0.78,
+            0.96
+          ],
+          "weights": [
+            1.8,
+            1.8,
+            1.8,
+            1.8,
+            1.8,
+            1.8
+          ]
+        },
+        {
+          "id": "vg_rec",
+          "name": "REC Voters",
+          "population": 52548,
+          "turnout": 0.654,
+          "ideal": [
+            0.78,
+            0.94,
+            -0.88,
+            0.55,
+            -0.88,
+            0.98
+          ],
+          "weights": [
+            1.8,
+            1.8,
+            1.8,
+            1.8,
+            1.8,
+            1.8
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cor",
+      "name": "Corse",
+      "bloc": "mediterranean",
+      "seats": 4,
+      "precincts": 4,
+      "method": "runoff",
+      "threshold": 0,
+      "geo_pack": "fr_circonscriptions",
+      "district_seats": 1,
+      "poll_close_hour": 19,
+      "runoff": {
+        "majority_threshold": 0.5,
+        "min_registered_win_share": 0.25,
+        "qualify_share": 0.125,
+        "max_finalists": 4,
+        "abstention_scale": 0.35,
+        "desistement": true
+      },
+      "parties": [
+        {
+          "id": "nfp",
+          "name": "Nouveau Front Populaire",
+          "short_name": "NFP",
+          "color": "#e11d48",
+          "position": [
+            -0.76,
+            -0.72,
+            0.25,
+            -0.35,
+            0.85,
+            -0.65
+          ],
+          "appeal": 0
+        },
+        {
+          "id": "ens",
+          "name": "Ensemble (Renaissance / MoDem / Horizons)",
+          "short_name": "ENS",
+          "color": "#f59e0b",
+          "position": [
+            0.28,
+            -0.25,
+            0.92,
+            0.6,
+            0.22,
+            0.08
+          ],
+          "appeal": 0
+        },
+        {
+          "id": "div",
+          "name": "Régionalistes \u0026 Divers",
+          "short_name": "DIV",
+          "color": "#64748b",
+          "position": [
+            -0.05,
+            -0.1,
+            0.35,
+            0.05,
+            0.3,
+            -0.1
+          ],
+          "appeal": 0
+        },
+        {
+          "id": "lr",
+          "name": "Les Républicains \u0026 Droite",
+          "short_name": "LR",
+          "color": "#0066cc",
+          "position": [
+            0.62,
+            0.48,
+            0.45,
+            0.68,
+            -0.22,
+            0.58
+          ],
+          "appeal": 0
+        },
+        {
+          "id": "rn",
+          "name": "Rassemblement National \u0026 UXD",
+          "short_name": "RN",
+          "color": "#0d378a",
+          "position": [
+            0.18,
+            0.82,
+            -0.82,
+            0.35,
+            -0.78,
+            0.96
+          ],
+          "appeal": 0
+        },
+        {
+          "id": "rec",
+          "name": "Reconquête \u0026 Extrême Droite",
+          "short_name": "REC",
+          "color": "#581c87",
+          "position": [
+            0.78,
+            0.94,
+            -0.88,
+            0.55,
+            -0.88,
+            0.98
+          ],
+          "appeal": 0
+        }
+      ],
+      "party_bonus": {
+        "div": 0.3092,
+        "ens": 0.0385,
+        "lr": 0.103,
+        "nfp": 0.04,
+        "rec": -0.7477,
+        "rn": 0.2569
+      },
+      "district_tilts": {
+        "FR2A01": {
+          "vg_div": 0.7464,
+          "vg_ens": 3.2723,
+          "vg_lr": 0.002,
+          "vg_nfp": 1.2991,
+          "vg_rec": 0.002,
+          "vg_rn": 0.6814
+        },
+        "FR2A02": {
+          "vg_div": 1.4007,
+          "vg_ens": 0.002,
+          "vg_lr": 1.3624,
+          "vg_nfp": 2.2051,
+          "vg_rec": 0.002,
+          "vg_rn": 1.0306
+        },
+        "FR2B01": {
+          "vg_div": 0.8706,
+          "vg_ens": 1.5327,
+          "vg_lr": 0.002,
+          "vg_nfp": 0.9357,
+          "vg_rec": 2.211,
+          "vg_rn": 0.4499
+        },
+        "FR2B02": {
+          "vg_div": 1.312,
+          "vg_ens": 0.002,
+          "vg_lr": 2.7978,
+          "vg_nfp": 1.1541,
+          "vg_rec": 0.002,
+          "vg_rn": 0.7349
+        }
+      },
+      "groups": [
+        {
+          "id": "vg_nfp",
+          "name": "NFP Voters",
+          "population": 23051,
+          "turnout": 0.629,
+          "ideal": [
+            -0.76,
+            -0.72,
+            0.25,
+            -0.35,
+            0.85,
+            -0.65
+          ],
+          "weights": [
+            1.8,
+            1.8,
+            1.8,
+            1.8,
+            1.8,
+            1.8
+          ]
+        },
+        {
+          "id": "vg_ens",
+          "name": "ENS Voters",
+          "population": 28043,
+          "turnout": 0.629,
+          "ideal": [
+            0.28,
+            -0.25,
+            0.92,
+            0.6,
+            0.22,
+            0.08
+          ],
+          "weights": [
+            1.8,
+            1.8,
+            1.8,
+            1.8,
+            1.8,
+            1.8
+          ]
+        },
+        {
+          "id": "vg_div",
+          "name": "DIV Voters",
+          "population": 84558,
+          "turnout": 0.629,
+          "ideal": [
+            -0.05,
+            -0.1,
+            0.35,
+            0.05,
+            0.3,
+            -0.1
+          ],
+          "weights": [
+            1.8,
+            1.8,
+            1.8,
+            1.8,
+            1.8,
+            1.8
+          ]
+        },
+        {
+          "id": "vg_lr",
+          "name": "LR Voters",
+          "population": 34300,
+          "turnout": 0.629,
+          "ideal": [
+            0.62,
+            0.48,
+            0.45,
+            0.68,
+            -0.22,
+            0.58
+          ],
+          "weights": [
+            1.8,
+            1.8,
+            1.8,
+            1.8,
+            1.8,
+            1.8
+          ]
+        },
+        {
+          "id": "vg_rn",
+          "name": "RN Voters",
+          "population": 73117,
+          "turnout": 0.629,
+          "ideal": [
+            0.18,
+            0.82,
+            -0.82,
+            0.35,
+            -0.78,
+            0.96
+          ],
+          "weights": [
+            1.8,
+            1.8,
+            1.8,
+            1.8,
+            1.8,
+            1.8
+          ]
+        },
+        {
+          "id": "vg_rec",
+          "name": "REC Voters",
+          "population": 1954,
+          "turnout": 0.629,
+          "ideal": [
+            0.78,
+            0.94,
+            -0.88,
+            0.55,
+            -0.88,
+            0.98
+          ],
+          "weights": [
+            1.8,
+            1.8,
+            1.8,
+            1.8,
+            1.8,
+            1.8
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -7,8 +7,17 @@ const METHOD_LABELS = {
   sainte_lague: 'SAINTE-LAGUË',
   dhondt: "D'HONDT",
   hare: 'HARE',
-  stv: 'STV (APPROX)',
+  stv: 'STV',
+  irv: 'IRV (RANKED)',
+  runoff: 'TWO-ROUND',
   fptp: 'FPTP'
+};
+const NATIONAL_MODE_LABELS = {
+  national_pr: 'NATIONAL PR',
+  mmp_fixed: 'MMP (FIXED)',
+  mmp_leveling: 'MMP (LEVELING)',
+  parallel: 'PARALLEL MIXED',
+  runoff: 'NATIONAL RUNOFF'
 };
 
 function formatCompact(n) {
@@ -117,14 +126,57 @@ export class InspectorUI {
       const repPct = Math.round((rep.reported_pct || 1) * 100);
       const effectiveEligible = rep.eligible_voters * (rep.reported_pct || 1);
       const turnout = effectiveEligible > 0 ? (total / effectiveEligible) * 100 : 0;
-      const ranked = rankParties(rep.votes);
-      const margin = ranked.length >= 2 && total > 0 ? ((ranked[0][1] - ranked[1][1]) / total) * 100 : 0;
+
+      const dr = geo.districtId ? this.state.districtRunoffs?.[reg.id]?.[geo.districtId] : null;
+      const showR2 = dr && !dr.decided_round1 && dr.round2_votes && this.state.ballotView !== 'secondary';
+      const primaryVotes = showR2
+        ? dr.round2_votes
+        : (this.state.ballotView === 'secondary' && rep.first_votes ? rep.first_votes : rep.votes);
+      const primaryTotal = sumVotes(primaryVotes);
+      const ranked = rankParties(primaryVotes);
+      const margin = ranked.length >= 2 && primaryTotal > 0 ? ((ranked[0][1] - ranked[1][1]) / primaryTotal) * 100 : 0;
 
       statsEl.append(
-        statBox(repPct < 100 ? `Counted (${repPct}%)` : 'Votes', formatCompact(total)),
+        statBox(repPct < 100 ? `Counted (${repPct}%)` : (showR2 ? 'R2 Votes' : 'Votes'), formatCompact(showR2 ? primaryTotal : total)),
         statBox('Turnout', `${turnout.toFixed(1)}%`),
-        statBox('Margin', `+${margin.toFixed(1)}%`)
+        statBox(showR2 ? 'R2 Margin' : 'Margin', `+${margin.toFixed(1)}%`)
       );
+
+      // Uncovered direct mandate badge (Germany 2025 Zweitstimmendeckung)
+      const uncoveredList = this.state.uncoveredDistricts?.[reg.id] || [];
+      if (geo.districtId && uncoveredList.includes(geo.districtId)) {
+        barsEl.appendChild(el('div', {
+          className: 'inspector-banner inspector-banner-warn',
+          text: 'Uncovered direct mandate (Zweitstimmendeckung — seat capped by party list entitlement)'
+        }));
+      }
+
+      // Two-Round Runoff breakdown for constituency
+      if (dr) {
+        this.renderRunoffSection(barsEl, dr);
+        return;
+      }
+
+      // Two-Vote MMP breakdown (List vs Direct constituency vote)
+      if (rep.first_votes && Object.keys(rep.first_votes).length > 0) {
+        const showDirectFirst = this.state.ballotView === 'secondary';
+        barsEl.appendChild(el('div', {
+          className: 'inspector-subhead',
+          text: showDirectFirst ? 'Erststimme (Direct Constituency Vote)' : 'Zweitstimme (Party List Vote)'
+        }));
+        this.renderBars(barsEl, showDirectFirst ? rep.first_votes : rep.votes, null, showDirectFirst ? 0 : (this.state.scenario?.national_rules?.threshold || reg.threshold));
+        const otherDetails = el('details', { className: 'inspector-details' },
+          el('summary', {
+            text: showDirectFirst ? 'Zweitstimme (Party List Vote)' : 'Erststimme (Direct Constituency Vote)'
+          })
+        );
+        const inner = el('div', { className: 'inspector-bars' });
+        this.renderBars(inner, showDirectFirst ? rep.votes : rep.first_votes, null, 0);
+        otherDetails.appendChild(inner);
+        barsEl.appendChild(otherDetails);
+        return;
+      }
+
       this.renderBars(barsEl, rep.votes, null, reg.threshold);
       return;
     }
@@ -141,13 +193,18 @@ export class InspectorUI {
     const regPct = Math.min(100, Math.round((pctSum / Math.max(1, totalCount)) * 100));
     const total = sumVotes(votes);
 
+    const nr = !this.state.methodOverride ? (this.state.scenario?.national_rules || {}) : {};
     const activeMethod = this.state.methodOverride || reg.method || 'sainte_lague';
-    const usesThreshold = activeMethod !== 'fptp' && activeMethod !== 'stv';
-    const methodLabel = METHOD_LABELS[activeMethod] || activeMethod.replace('_', ' ').toUpperCase();
-    const thrLabel = Number((reg.threshold * 100).toFixed(1));
-    const splitTag = (!this.state.methodOverride && reg.district_seats > 0) ? ' + DISTRICTS' : '';
-    kickerEl.textContent = usesThreshold && reg.threshold > 0
-      ? `${regionLabel} · ${methodLabel} (${thrLabel}%)`
+    const usesThreshold = activeMethod !== 'fptp' && activeMethod !== 'stv' && activeMethod !== 'irv' && activeMethod !== 'runoff';
+    const methodLabel = nr.mode
+      ? (NATIONAL_MODE_LABELS[nr.mode] || nr.mode.toUpperCase())
+      : (METHOD_LABELS[activeMethod] || activeMethod.replace('_', ' ').toUpperCase());
+    const effThr = nr.mode ? (nr.threshold || 0) : reg.threshold;
+    const thrLabel = Number((effThr * 100).toFixed(1));
+    const splitTag = (!this.state.methodOverride && !nr.mode && reg.district_seats > 0) ? ' + DISTRICTS' : '';
+    const directClause = nr.mode && nr.min_direct_mandates > 0 ? ` / ${nr.min_direct_mandates} DIRECT` : '';
+    kickerEl.textContent = (nr.mode || usesThreshold) && effThr > 0
+      ? `${regionLabel} · ${methodLabel} (${thrLabel}%${directClause})`
       : `${regionLabel} · ${methodLabel}${splitTag}`;
     titleEl.textContent = reg.name;
 
@@ -196,11 +253,20 @@ export class InspectorUI {
       return;
     }
 
+    const allocatedSum = Object.values(seats).reduce((a, b) => a + b, 0);
     statsEl.append(
-      statBox(seatHeading, reg.seats),
+      statBox(seatHeading, nr.mode && allocatedSum > 0 ? allocatedSum : reg.seats),
       statBox('Counted', `${regPct}% (${repCount}/${totalCount})`),
       statBox('Votes', total > 0 ? formatCompact(total) : 'Exit Poll')
     );
+
+    const uncoveredReg = this.state.uncoveredDistricts?.[rid] || [];
+    if (uncoveredReg.length > 0 && !this.state.methodOverride) {
+      barsEl.appendChild(el('div', {
+        className: 'inspector-banner inspector-banner-warn',
+        text: `${uncoveredReg.length} uncovered direct mandate${uncoveredReg.length === 1 ? '' : 's'} (Zweitstimmendeckung)`
+      }));
+    }
 
     const dw = this.state.districtWinners?.[rid];
     if (dw && Object.keys(dw).length > 0 && Object.keys(dw).length <= 12 && !this.state.methodOverride) {
@@ -220,11 +286,118 @@ export class InspectorUI {
       barsEl.appendChild(strip);
     }
 
-    if (total > 0) {
-      this.renderBars(barsEl, votes, seats, usesThreshold ? reg.threshold : 0);
+    const rr = this.state.regionRunoffs?.[rid];
+    if (rr && total > 0 && (activeMethod === 'runoff' || nr.mode === 'runoff')) {
+      this.renderRunoffSection(barsEl, rr);
+    } else if (total > 0) {
+      const effDisplayThr = nr.mode ? 0 : (usesThreshold ? reg.threshold : 0);
+      this.renderBars(barsEl, votes, seats, effDisplayThr);
     } else {
       this.renderExitBars(barsEl, seats, reg.seats, seatLabel);
     }
+
+    const stvRounds = this.state.stvTraces?.[rid];
+    if (Array.isArray(stvRounds) && stvRounds.length > 0) {
+      this.renderSTVTrace(barsEl, stvRounds, activeMethod === 'irv' ? 'IRV' : 'STV');
+    }
+  }
+
+  renderRunoffSection(container, rr) {
+    let statusText = 'Round 2 Runoff';
+    if (rr.decided_round1) {
+      const w = this.state.partiesById[rr.winner];
+      statusText = `Won outright in Round 1 (${w ? w.short_name : rr.winner})`;
+    } else if (rr.withdrawn?.length) {
+      const wNames = rr.withdrawn.map((id) => this.state.partiesById[id]?.short_name || id).join(', ');
+      statusText = `Round 2 · Désistement (${wNames} withdrew)`;
+    } else if (rr.finalists?.length >= 3) {
+      statusText = `Round 2 · Triangulaire (${rr.finalists.length} finalists)`;
+    }
+    container.appendChild(el('div', { className: 'inspector-banner', text: statusText }));
+
+    if (!rr.decided_round1 && rr.round2_votes && Object.keys(rr.round2_votes).length > 0) {
+      container.appendChild(el('div', { className: 'inspector-subhead', text: 'Round 2 (Final Runoff)' }));
+      this.renderBars(container, rr.round2_votes, null, 0);
+
+      const details = el('details', { className: 'inspector-details' },
+        el('summary', { text: 'Round 1 & Voter Transfers' })
+      );
+      const r1Wrap = el('div', { className: 'inspector-bars' });
+      this.renderBars(r1Wrap, rr.round1_votes, null, 0);
+      details.appendChild(r1Wrap);
+
+      if (Array.isArray(rr.transfers) && rr.transfers.length > 0) {
+        const tList = el('div', { className: 'transfer-list' });
+        const sortedTr = [...rr.transfers].sort((a, b) => b.votes - a.votes).slice(0, 8);
+        for (const tr of sortedTr) {
+          const fromP = this.state.partiesById[tr.from];
+          const toP = tr.to ? this.state.partiesById[tr.to] : null;
+          const toLabel = tr.to ? (toP?.short_name || tr.to) : 'Abstained';
+          tList.appendChild(el('div', { className: 'transfer-row mono' },
+            el('span', { className: 'transfer-flow' },
+              swatch(fromP?.color),
+              fromP?.short_name || tr.from,
+              ' → ',
+              toP ? swatch(toP.color) : null,
+              toLabel
+            ),
+            el('strong', { text: `+${formatCompact(tr.votes)}` })
+          ));
+        }
+        details.appendChild(tList);
+      }
+      container.appendChild(details);
+    } else {
+      container.appendChild(el('div', { className: 'inspector-subhead', text: 'Round 1 (Decisive)' }));
+      this.renderBars(container, rr.round1_votes, null, 0);
+    }
+  }
+
+  renderSTVTrace(container, rounds, label) {
+    const quota = rounds[0]?.quota ? Math.round(rounds[0].quota) : 0;
+    const details = el('details', { className: 'inspector-details' },
+      el('summary', { text: `${label} Round-by-Round Count (${rounds.length} rounds${quota ? ` · Quota ${formatCompact(quota)}` : ''})` })
+    );
+    const list = el('div', { className: 'stv-trace-list' });
+    const shown = rounds.slice(0, 16);
+    for (const rd of shown) {
+      const head = el('div', { className: 'stv-round-head mono' },
+        el('strong', { text: `Round ${rd.round}` })
+      );
+      if (rd.elected?.length) {
+        const names = [...new Set(rd.elected)].map((id) => this.state.partiesById[id]?.short_name || id).join(', ');
+        head.appendChild(el('span', { className: 'stv-pill stv-pill-elected', text: `✓ ${names}` }));
+      }
+      if (rd.eliminated) {
+        const ep = this.state.partiesById[rd.eliminated];
+        head.appendChild(el('span', { className: 'stv-pill stv-pill-elim', text: `✕ ${ep?.short_name || rd.eliminated}` }));
+      }
+      if (rd.exhausted > 0) {
+        head.appendChild(el('span', { className: 'stv-pill', text: `Exh ${formatCompact(Math.round(rd.exhausted))}` }));
+      }
+
+      const card = el('div', { className: 'stv-round-card' }, head);
+      const entries = Object.entries(rd.tallies || {}).sort((a, b) => b[1] - a[1]).slice(0, 5);
+      const maxVal = Math.max(rd.quota || 1, ...entries.map(([, v]) => v));
+      for (const [pid, val] of entries) {
+        const p = this.state.partiesById[pid];
+        const col = safeColor(p?.color);
+        const pctW = Math.min(100, (val / Math.max(1, maxVal)) * 100);
+        card.appendChild(el('div', { className: 'stv-mini-row' },
+          el('span', { className: 'stv-mini-name' }, swatch(col), p?.short_name || pid),
+          el('div', { className: 'stv-mini-track' },
+            el('div', { className: 'stv-mini-fill', style: { width: `${pctW.toFixed(1)}%`, background: col } })
+          ),
+          el('span', { className: 'mono stv-mini-val', text: formatCompact(Math.round(val)) })
+        ));
+      }
+      list.appendChild(card);
+    }
+    if (rounds.length > shown.length) {
+      list.appendChild(el('div', { className: 'subtitle', text: `+ ${rounds.length - shown.length} additional rounds` }));
+    }
+    details.appendChild(list);
+    container.appendChild(details);
   }
 
   renderBars(container, votesMap, seatsMap, threshold) {
@@ -353,15 +526,21 @@ export class InspectorUI {
         : 'Region odds';
       sub = `${lead ? lead.short_name : '—'} ${probPct} (${scopeTxt}) · ${urbanTag}`;
     } else if (rep) {
-      const total = sumVotes(rep.votes);
+      const dr = geo.districtId ? this.state.districtRunoffs?.[regionId]?.[geo.districtId] : null;
+      const showR2 = dr && !dr.decided_round1 && dr.round2_votes && this.state.ballotView !== 'secondary';
+      const showDirect = !dr && this.state.ballotView === 'secondary' && rep.first_votes;
+      const activeVotes = showR2 ? dr.round2_votes : (showDirect ? rep.first_votes : rep.votes);
+      const total = sumVotes(activeVotes);
+      const r1Total = sumVotes(rep.votes);
       const repPct = Math.round((rep.reported_pct || 1) * 100);
-      const ranked = rankParties(rep.votes);
+      const ranked = rankParties(activeVotes);
       const lead = ranked.length ? this.state.partiesById[ranked[0][0]] : null;
       const leadPct = total > 0 && ranked.length ? ((ranked[0][1] / total) * 100).toFixed(1) : '0.0';
       const effElig = rep.eligible_voters * (rep.reported_pct || 1);
-      const turnout = effElig > 0 ? ((total / effElig) * 100).toFixed(1) : '0.0';
+      const turnout = effElig > 0 ? ((r1Total / effElig) * 100).toFixed(1) : '0.0';
       const pctTag = repPct < 100 ? ` · ${repPct}% in` : '';
-      sub = `${lead ? lead.short_name : '—'} ${leadPct}% · Turnout ${turnout}%${pctTag}`;
+      const modeTag = showR2 ? ' (R2)' : (dr?.decided_round1 ? ' (R1 win)' : (showDirect ? ' (1st)' : ''));
+      sub = `${lead ? lead.short_name : '—'} ${leadPct}%${modeTag} · Turnout ${turnout}%${pctTag}`;
     }
 
     clearEl(this.tooltip);

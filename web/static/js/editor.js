@@ -8,14 +8,34 @@ const METHOD_OPTIONS = [
   { value: 'dhondt', label: "D'Hondt" },
   { value: 'hare', label: 'Hare-Niemeyer' },
   { value: 'fptp', label: 'First Past the Post (FPTP)' },
-  { value: 'stv', label: 'Single Transferable Vote (STV approx)' }
+  { value: 'runoff', label: 'Two-Round Runoff' },
+  { value: 'irv', label: 'Instant-Runoff Voting (IRV / Ranked)' },
+  { value: 'stv', label: 'Single Transferable Vote (STV)' }
+];
+
+const NATIONAL_MODE_OPTIONS = [
+  { value: '', label: 'Regional Only (Default)' },
+  { value: 'national_pr', label: 'National PR (Single National Pool)' },
+  { value: 'mmp_fixed', label: 'MMP Fixed Size (DE 2025 Zweitstimmendeckung)' },
+  { value: 'mmp_leveling', label: 'MMP Compensatory (Overhang + Leveling)' },
+  { value: 'parallel', label: 'Parallel Mixed (MMM: Direct + National PR)' },
+  { value: 'runoff', label: 'National Two-Round Runoff (Presidential)' }
+];
+
+const NATIONAL_PR_METHODS = [
+  { value: '', label: 'Sainte-Laguë (Default)' },
+  { value: 'sainte_lague', label: 'Sainte-Laguë' },
+  { value: 'dhondt', label: "D'Hondt" },
+  { value: 'hare', label: 'Hare-Niemeyer' }
 ];
 
 const GEOPACK_OPTIONS = [
   { value: '', label: 'None (Synthetic Precincts)' },
   { value: 'eu_nuts3', label: 'EU NUTS-3 (eu_nuts3)' },
   { value: 'us_counties', label: 'US Counties (us_counties)' },
-  { value: 'uk_constituencies', label: 'UK Constituencies (uk_constituencies)' }
+  { value: 'uk_constituencies', label: 'UK Constituencies (uk_constituencies)' },
+  { value: 'de_wahlkreise', label: 'DE 299 Wahlkreise (de_wahlkreise)' },
+  { value: 'fr_circonscriptions', label: 'FR Circonscriptions (fr_circonscriptions)' }
 ];
 
 const CHART_OPTIONS = [
@@ -423,7 +443,8 @@ export class ScenarioEditor {
     if (!this.statsBarEl || !this.draft) return;
     clearEl(this.statsBarEl);
     const regions = this.draft.regions || [];
-    const totalSeats = regions.reduce((acc, r) => acc + (parseInt(r.seats, 10) || 0), 0);
+    const regionSeats = regions.reduce((acc, r) => acc + (parseInt(r.seats, 10) || 0), 0);
+    const totalSeats = (parseInt(this.draft.national_rules?.total_seats, 10) || 0) || regionSeats;
     const partySet = new Set();
     for (const p of (this.draft.parties || [])) {
       if (p.id) partySet.add(p.id);
@@ -849,6 +870,92 @@ export class ScenarioEditor {
       geoDetails
     );
 
+    // 3b. National Electoral Rules (National PR / MMP / Parallel / National Runoff)
+    const ensureNationalRules = () => {
+      if (!this.draft.national_rules || typeof this.draft.national_rules !== 'object') {
+        this.draft.national_rules = {};
+      }
+      return this.draft.national_rules;
+    };
+    const nr = this.draft.national_rules || {};
+    const nrSummary = el('summary', { text: `National Electoral Rules (${nr.mode || 'regional only'})` });
+    const nrDetails = el('details', { className: 'editor-details' },
+      nrSummary,
+      el('div', { className: 'editor-help', text: 'Configure nationwide PR thresholds, German-style MMP (Zweitstimmendeckung or leveling seats), parallel mixed systems, or national two-round runoffs.' }),
+      el('div', { className: 'editor-grid-3' },
+        el('label', { className: 'editor-field' },
+          el('span', { text: 'National Mode' }),
+          makeSelect(NATIONAL_MODE_OPTIONS, nr.mode || '', 'National electoral rules mode', (v) => {
+            if (!v) {
+              delete this.draft.national_rules;
+            } else {
+              ensureNationalRules().mode = v;
+            }
+            nrSummary.textContent = `National Electoral Rules (${v || 'regional only'})`;
+            this.#updateStatsBar();
+          })
+        ),
+        el('label', { className: 'editor-field' },
+          el('span', { text: 'National Divisor Method' }),
+          makeSelect(NATIONAL_PR_METHODS, nr.method || '', 'National PR divisor method', (v) => {
+            ensureNationalRules().method = v;
+          })
+        ),
+        el('label', { className: 'editor-field' },
+          el('span', { text: 'Total Seats (0 = sum)' }),
+          makeNumInput(nr.total_seats ?? 0, 'National total seats', {
+            min: 0,
+            max: 2000,
+            step: '1',
+            onInput: (raw) => {
+              const n = parseInt(raw, 10);
+              if (!Number.isNaN(n)) {
+                ensureNationalRules().total_seats = clamp(n, 0, 2000);
+                this.#updateStatsBar();
+              }
+            }
+          })
+        ),
+        el('label', { className: 'editor-field' },
+          el('span', { text: 'National Threshold %' }),
+          makeNumInput(round4((Number(nr.threshold) || 0) * 100), 'National threshold %', {
+            min: 0,
+            max: 50,
+            step: 0.5,
+            onInput: (raw) => {
+              const pct = parseFloat(raw);
+              if (Number.isFinite(pct)) ensureNationalRules().threshold = clamp(round4(pct / 100), 0, 1);
+            }
+          })
+        ),
+        el('label', { className: 'editor-field' },
+          el('span', { text: 'Min Direct Mandates' }),
+          makeNumInput(nr.min_direct_mandates ?? 0, 'Grundmandatsklausel direct wins', {
+            min: 0,
+            max: 100,
+            step: '1',
+            onInput: (raw) => {
+              const n = parseInt(raw, 10);
+              if (!Number.isNaN(n)) ensureNationalRules().min_direct_mandates = clamp(n, 0, 100);
+            }
+          })
+        ),
+        el('label', { className: 'editor-field' },
+          el('span', { text: 'Split-Ticket Strength' }),
+          makeNumInput(round4(Number(nr.split_ticket) || 0), 'Erststimme split-ticket strength', {
+            min: 0,
+            max: 1,
+            step: 0.05,
+            onInput: (raw) => {
+              const v = parseFloat(raw);
+              if (Number.isFinite(v)) ensureNationalRules().split_ticket = clamp(round4(v), 0, 1);
+            }
+          })
+        )
+      )
+    );
+    if (nr.mode) nrDetails.open = true;
+
     // 4. Previous Seats Baseline
     const prevIds = this.#collectBaselineEntries();
     const prevGrid = el('div', { className: 'editor-grid-3' });
@@ -883,6 +990,7 @@ export class ScenarioEditor {
 
     this.bodyEl.appendChild(modSec);
     this.bodyEl.appendChild(electorateSec);
+    this.bodyEl.appendChild(nrDetails);
     this.bodyEl.appendChild(metaSec);
     this.bodyEl.appendChild(prevDetails);
   }
@@ -1126,6 +1234,13 @@ export class ScenarioEditor {
         }));
       }
 
+      const exemptCheck = el('input', { type: 'checkbox' });
+      exemptCheck.checked = Boolean(p.exempt_threshold);
+      exemptCheck.addEventListener('change', (e) => {
+        if (e.target.checked) p.exempt_threshold = true;
+        else delete p.exempt_threshold;
+      });
+
       const posDetails = el('details', { className: 'editor-details' },
         el('summary', { text: 'Policy Position (6 Axes)' }),
         this.#buildAxesGrid(p.position, {
@@ -1151,6 +1266,9 @@ export class ScenarioEditor {
           delBtn
         ),
         el('div', { className: 'editor-party-controls' }, ...controls),
+        el('div', { className: 'editor-inline-row' },
+          el('label', { className: 'editor-check-label' }, exemptCheck, el('span', { text: 'Exempt from Electoral Threshold (Minority Party)' }))
+        ),
         posDetails
       ));
     }
@@ -1294,6 +1412,7 @@ export class ScenarioEditor {
       const localParties = r.parties?.length ? r.parties : (this.draft.parties || []);
 
       const tiltsDetails = this.#buildDistrictTiltsSection(r);
+      const runoffDetails = this.#buildRunoffSection(r);
 
       this.regionsListEl.appendChild(el('div', { className: 'editor-card editor-region-card' },
         el('div', { className: 'editor-item-head' },
@@ -1335,7 +1454,13 @@ export class ScenarioEditor {
           ),
           el('label', { className: 'editor-field' },
             el('span', { text: 'Method' }),
-            makeSelect(METHOD_OPTIONS, r.method || '', `${r.name} allocation method`, (v) => { r.method = v; })
+            makeSelect(METHOD_OPTIONS, r.method || '', `${r.name} allocation method`, (v) => {
+              const prev = r.method || '';
+              r.method = v;
+              if ((prev === 'runoff') !== (v === 'runoff')) {
+                this.#renderRegionsList();
+              }
+            })
           ),
           el('label', { className: 'editor-field' },
             el('span', { text: 'Threshold %' }),
@@ -1395,9 +1520,81 @@ export class ScenarioEditor {
         el('div', { className: 'editor-inline-row' },
           el('label', { className: 'editor-check-label' }, nutsCheck, el('span', { text: 'Legacy Use NUTS-3 Flag' }))
         ),
+        runoffDetails,
         tiltsDetails
       ));
     }
+  }
+
+  #buildRunoffSection(r) {
+    if (r.method !== 'runoff' && !r.runoff) return null;
+    const ensureRunoff = () => {
+      if (!r.runoff || typeof r.runoff !== 'object') r.runoff = {};
+      return r.runoff;
+    };
+    const rf = r.runoff || {};
+    const desCheck = el('input', { type: 'checkbox' });
+    desCheck.checked = Boolean(rf.desistement);
+    desCheck.addEventListener('change', (e) => {
+      ensureRunoff().desistement = e.target.checked;
+    });
+
+    return el('details', { className: 'editor-details' },
+      el('summary', { text: `Two-Round Runoff Rules${rf.desistement ? ' (Désistement ON)' : ''}` }),
+      el('div', { className: 'editor-grid-3' },
+        el('label', { className: 'editor-field' },
+          el('span', { text: 'R1 Majority %' }),
+          makeNumInput(round4((Number(rf.majority_threshold) || 0.5) * 100), `${r.name} R1 majority %`, {
+            min: 30,
+            max: 100,
+            step: 1,
+            onInput: (raw) => {
+              const v = parseFloat(raw);
+              if (Number.isFinite(v)) ensureRunoff().majority_threshold = clamp(round4(v / 100), 0.3, 1);
+            }
+          })
+        ),
+        el('label', { className: 'editor-field' },
+          el('span', { text: 'Min Registered Win %' }),
+          makeNumInput(round4((Number(rf.min_registered_win_share) || 0) * 100), `${r.name} min registered win %`, {
+            min: 0,
+            max: 50,
+            step: 0.5,
+            onInput: (raw) => {
+              const v = parseFloat(raw);
+              if (Number.isFinite(v)) ensureRunoff().min_registered_win_share = clamp(round4(v / 100), 0, 1);
+            }
+          })
+        ),
+        el('label', { className: 'editor-field' },
+          el('span', { text: 'Triangulaire Qualify %' }),
+          makeNumInput(round4((Number(rf.qualify_share) || 0) * 100), `${r.name} triangulaire qualify %`, {
+            min: 0,
+            max: 30,
+            step: 0.5,
+            onInput: (raw) => {
+              const v = parseFloat(raw);
+              if (Number.isFinite(v)) ensureRunoff().qualify_share = clamp(round4(v / 100), 0, 1);
+            }
+          })
+        ),
+        el('label', { className: 'editor-field' },
+          el('span', { text: 'Abstention Scale' }),
+          makeNumInput(round4(Number(rf.abstention_scale ?? 0.35)), `${r.name} R2 abstention scale`, {
+            min: 0,
+            max: 1,
+            step: 0.05,
+            onInput: (raw) => {
+              const v = parseFloat(raw);
+              if (Number.isFinite(v)) ensureRunoff().abstention_scale = clamp(round4(v), 0, 1);
+            }
+          })
+        )
+      ),
+      el('div', { className: 'editor-inline-row' },
+        el('label', { className: 'editor-check-label' }, desCheck, el('span', { text: 'Tactical Withdrawal (Désistement / Front Républicain)' }))
+      )
+    );
   }
 
   #buildDistrictTiltsSection(r) {

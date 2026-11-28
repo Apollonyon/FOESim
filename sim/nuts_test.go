@@ -52,16 +52,16 @@ func TestNUTS3UnitsAndTilt(t *testing.T) {
 	deReports := SimulatePrecincts(s.Regions[0], s.Parties, 0.85, 0.0, 42)
 	var saxonyAfD, saxonyTotal, bavariaAfD, bavariaTotal int
 	for _, rep := range deReports {
-		for _, v := range rep.Votes {
-			if rep.DistrictID == "DED" {
+		switch rep.DistrictID {
+		case "DED":
+			for _, v := range rep.Votes {
 				saxonyTotal += v
-			} else if rep.DistrictID == "DE2" {
+			}
+			saxonyAfD += rep.Votes["de_afd"]
+		case "DE2":
+			for _, v := range rep.Votes {
 				bavariaTotal += v
 			}
-		}
-		if rep.DistrictID == "DED" {
-			saxonyAfD += rep.Votes["de_afd"]
-		} else if rep.DistrictID == "DE2" {
 			bavariaAfD += rep.Votes["de_afd"]
 		}
 	}

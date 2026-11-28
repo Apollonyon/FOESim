@@ -433,9 +433,25 @@ export class EuropeMap {
     } else {
       const rep = this.state.precincts[precinctId];
       const fallbackSeats = this.state.regionSeats[c.regionId];
+      let activeVotes = rep?.votes;
+      if (rep && this.state.overlay !== 'turnout') {
+        const geo = this.state.precinctGeo[precinctId];
+        const distId = geo?.districtId || '';
+        const dr = distId ? this.state.districtRunoffs?.[c.regionId]?.[distId] : null;
+        const rr = this.state.regionRunoffs?.[c.regionId] || null;
+        if (this.state.ballotView === 'primary') {
+          if (dr && !dr.decided_round1 && dr.round2_votes) {
+            activeVotes = dr.round2_votes;
+          } else if (!distId && rr && !rr.decided_round1 && rr.round2_votes) {
+            activeVotes = rr.round2_votes;
+          }
+        } else if (this.state.ballotView === 'secondary' && rep.first_votes) {
+          activeVotes = rep.first_votes;
+        }
+      }
       fill = computeCountyColor(
         this.state,
-        rep?.votes,
+        activeVotes,
         rep?.eligible_voters || 0,
         fallbackSeats,
         rep?.reported_pct || 0

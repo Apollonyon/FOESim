@@ -595,24 +595,46 @@ func (s *Server) handleForecast(w http.ResponseWriter, r *http.Request) {
 }
 
 type exitPollPayload struct {
-	RegionSeats     map[string]map[string]int    `json:"region_seats"`
-	DistrictWinners map[string]map[string]string `json:"district_winners,omitempty"`
-	EUSeats         map[string]int               `json:"eu_seats"`
-	PrevEUSeats     map[string]int               `json:"prev_eu_seats,omitempty"`
-	Coalitions      []sim.Coalition              `json:"coalitions"`
-	TotalPrecincts  int                          `json:"total_precincts"`
+	RegionSeats        map[string]map[string]int    `json:"region_seats"`
+	DistrictWinners    map[string]map[string]string `json:"district_winners,omitempty"`
+	UncoveredDistricts map[string][]string          `json:"uncovered_districts,omitempty"`
+	NationalRunoff     *sim.RunoffResult            `json:"national_runoff,omitempty"`
+	RegionRunoffs      map[string]sim.RunoffResult  `json:"region_runoffs,omitempty"`
+	EUSeats            map[string]int               `json:"eu_seats"`
+	PrevEUSeats        map[string]int               `json:"prev_eu_seats,omitempty"`
+	Coalitions         []sim.Coalition              `json:"coalitions"`
+	TotalPrecincts     int                          `json:"total_precincts"`
 }
 
 type precinctPayload struct {
-	Report            sim.PrecinctReport `json:"report"`
-	RegionVotes       map[string]int     `json:"region_votes"`
-	RegionSeats       map[string]int     `json:"region_seats"`
-	DistrictWinners   map[string]string  `json:"district_winners,omitempty"`
-	EUSeats           *map[string]int    `json:"eu_seats,omitempty"`
-	Coalitions        []sim.Coalition    `json:"coalitions,omitempty"`
-	ReportedPrecincts int                `json:"reported_precincts"`
-	TotalPrecincts    int                `json:"total_precincts"`
-	CountedPct        float64            `json:"counted_pct"`
+	Report             sim.PrecinctReport           `json:"report"`
+	RegionVotes        map[string]int               `json:"region_votes"`
+	RegionFirstVotes   map[string]int               `json:"region_first_votes,omitempty"`
+	RegionSeats        map[string]int               `json:"region_seats"`
+	AllRegionSeats     map[string]map[string]int    `json:"all_region_seats,omitempty"`
+	DistrictWinners    map[string]string            `json:"district_winners,omitempty"`
+	UncoveredDistricts map[string][]string          `json:"uncovered_districts,omitempty"`
+	NationalRunoff     *sim.RunoffResult            `json:"national_runoff,omitempty"`
+	RegionRunoff       *sim.RunoffResult            `json:"region_runoff,omitempty"`
+	DistrictRunoff     *sim.RunoffResult            `json:"district_runoff,omitempty"`
+	STVRounds          []sim.STVRound               `json:"stv_rounds,omitempty"`
+	EUSeats            *map[string]int              `json:"eu_seats,omitempty"`
+	Coalitions         []sim.Coalition              `json:"coalitions,omitempty"`
+	ReportedPrecincts  int                          `json:"reported_precincts"`
+	TotalPrecincts     int                          `json:"total_precincts"`
+	CountedPct         float64                      `json:"counted_pct"`
+}
+
+type completePayload struct {
+	ReportedPrecincts  int                                  `json:"reported_precincts"`
+	TotalPrecincts     int                                  `json:"total_precincts"`
+	EUSeats            map[string]int                       `json:"eu_seats,omitempty"`
+	RegionSeats        map[string]map[string]int            `json:"region_seats,omitempty"`
+	Coalitions         []sim.Coalition                      `json:"coalitions,omitempty"`
+	UncoveredDistricts map[string][]string                  `json:"uncovered_districts,omitempty"`
+	NationalRunoff     *sim.RunoffResult                    `json:"national_runoff,omitempty"`
+	RegionRunoffs      map[string]sim.RunoffResult          `json:"region_runoffs,omitempty"`
+	STVTraces          map[string][]sim.STVRound            `json:"stv_traces,omitempty"`
 }
 
 func (s *Server) handleStream(w http.ResponseWriter, r *http.Request) {
@@ -663,24 +685,34 @@ func (s *Server) handleStream(w http.ResponseWriter, r *http.Request) {
 	w.Header().Set("Connection", "keep-alive")
 
 	state := sim.NewElectionState(scenario)
-	prepared := sim.PrepareElection(scenario.Regions, scenario.Parties, cfg)
+	state.SetTemperature(cfg.Temperature)
+	prepared := sim.PrepareScenario(scenario, cfg)
 	exitRegionSeats := prepared.ExitPollSeats()
 	exitDistrictWinners := prepared.ExitPollDistrictWinners()
+	exitUncovered := prepared.ExitPollUncoveredDistricts()
+	exitNatRunoff := prepared.ExitPollNationalRunoff()
+	exitRegRunoffs := prepared.ExitPollRegionRunoffs()
 	var prevEUSeats map[string]int
 	if len(scenario.PrevSeats) > 0 {
 		prevEUSeats = maps.Clone(scenario.PrevSeats)
 	}
 	state.SeedSeats(exitRegionSeats)
 	state.SeedDistrictWinners(exitDistrictWinners)
+	state.SeedExitVotes(prepared.ExitPollVotes())
+	state.SeedUncoveredDistricts(exitUncovered)
+	state.SeedNationalRunoff(exitNatRunoff, exitRegRunoffs)
 	_, totalPrecincts, _ := state.Progress()
 
 	if err := writeSSE(w, flusher, "exit_poll", exitPollPayload{
-		RegionSeats:     exitRegionSeats,
-		DistrictWinners: exitDistrictWinners,
-		EUSeats:         state.EUSeats(),
-		PrevEUSeats:     prevEUSeats,
-		Coalitions:      state.Coalitions(),
-		TotalPrecincts:  totalPrecincts,
+		RegionSeats:        exitRegionSeats,
+		DistrictWinners:    exitDistrictWinners,
+		UncoveredDistricts: exitUncovered,
+		NationalRunoff:     exitNatRunoff,
+		RegionRunoffs:      exitRegRunoffs,
+		EUSeats:            state.EUSeats(),
+		PrevEUSeats:        prevEUSeats,
+		Coalitions:         state.Coalitions(),
+		TotalPrecincts:     totalPrecincts,
 	}); err != nil {
 		return
 	}
@@ -689,6 +721,7 @@ func (s *Server) handleStream(w http.ResponseWriter, r *http.Request) {
 	defer cancel()
 
 	reports := prepared.Stream(streamCtx)
+	usesNationalRules := scenario.Rules.Mode != sim.NationalModeNone
 
 	for rep := range reports {
 		euChanged := state.Apply(rep)
@@ -697,16 +730,37 @@ func (s *Server) handleStream(w http.ResponseWriter, r *http.Request) {
 		payload := precinctPayload{
 			Report:            rep,
 			RegionVotes:       state.RegionVotes(rep.RegionID),
+			RegionFirstVotes:  state.RegionFirstVotes(rep.RegionID),
 			RegionSeats:       state.RegionSeats(rep.RegionID),
 			DistrictWinners:   state.DistrictWinners(rep.RegionID),
 			ReportedPrecincts: completed,
 			TotalPrecincts:    total,
 			CountedPct:        countedPct,
 		}
+		if rr := state.RegionRunoff(rep.RegionID); rr != nil {
+			payload.RegionRunoff = rr
+		}
+		if rep.DistrictID != "" {
+			if dr := state.DistrictRunoff(rep.RegionID, rep.DistrictID); dr != nil {
+				payload.DistrictRunoff = dr
+			}
+		}
 		if euChanged {
 			eu := state.EUSeats()
 			payload.EUSeats = &eu
 			payload.Coalitions = state.Coalitions()
+			if usesNationalRules {
+				payload.AllRegionSeats = state.AllRegionSeats()
+				payload.UncoveredDistricts = state.AllUncoveredDistricts()
+				if scenario.Rules.Mode == sim.NationalModeRunoff {
+					payload.NationalRunoff = state.NationalRunoff()
+				}
+			}
+			if tr := state.RegionSTVTrace(rep.RegionID); len(tr) > 0 {
+				payload.STVRounds = tr
+			}
+		} else if scenario.Rules.Mode == sim.NationalModeRunoff {
+			payload.NationalRunoff = state.NationalRunoff()
 		}
 		if err := writeSSE(w, flusher, "precinct", payload); err != nil {
 			return
@@ -716,9 +770,16 @@ func (s *Server) handleStream(w http.ResponseWriter, r *http.Request) {
 	// Only emit complete if the client did not cancel or hit the stream timeout.
 	if streamCtx.Err() == nil {
 		completed, total, _ := state.Progress()
-		_ = writeSSE(w, flusher, "complete", map[string]int{
-			"reported_precincts": completed,
-			"total_precincts":    total,
+		_ = writeSSE(w, flusher, "complete", completePayload{
+			ReportedPrecincts:  completed,
+			TotalPrecincts:     total,
+			EUSeats:            state.EUSeats(),
+			RegionSeats:        state.AllRegionSeats(),
+			Coalitions:         state.Coalitions(),
+			UncoveredDistricts: state.AllUncoveredDistricts(),
+			NationalRunoff:     state.NationalRunoff(),
+			RegionRunoffs:      state.AllRegionRunoffs(),
+			STVTraces:          state.AllSTVTraces(),
 		})
 	}
 }
@@ -728,6 +789,7 @@ func scenarioForMethod(base sim.Scenario, override sim.AllocationMethod) sim.Sce
 		return base
 	}
 	sc := base
+	sc.Rules = sim.NationalRules{} // explicit regional method override replaces national rules
 	sc.Regions = slices.Clone(base.Regions)
 	for i := range sc.Regions {
 		sc.Regions[i].Method = override
@@ -738,7 +800,7 @@ func scenarioForMethod(base sim.Scenario, override sim.AllocationMethod) sim.Sce
 
 func parseMethodOverride(raw string) sim.AllocationMethod {
 	switch sim.AllocationMethod(raw) {
-	case sim.MethodSainteLague, sim.MethodDHondt, sim.MethodHare, sim.MethodFPTP, sim.MethodSTV:
+	case sim.MethodSainteLague, sim.MethodDHondt, sim.MethodHare, sim.MethodFPTP, sim.MethodSTV, sim.MethodIRV, sim.MethodRunoff:
 		return sim.AllocationMethod(raw)
 	default:
 		return ""

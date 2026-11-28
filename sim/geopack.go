@@ -17,6 +17,8 @@ const (
 	GeoPackEU = "eu_nuts3"
 	GeoPackUS = "us_counties"
 	GeoPackUK = "uk_constituencies"
+	GeoPackDE = "de_wahlkreise"
+	GeoPackFR = "fr_circonscriptions"
 
 	maxGeoPackNameLen   = 64
 	maxGeoPackFileBytes = 32 << 20 // 32 MiB

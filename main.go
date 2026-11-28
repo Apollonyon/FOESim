@@ -131,9 +131,14 @@ func runCLI(scenario sim.Scenario) {
 		Seed:           42,
 		TargetDuration: 4 * time.Second,
 	}
+	state.SetTemperature(cfg.Temperature)
+	prepared := sim.PrepareScenario(scenario, cfg)
+	state.SeedSeats(prepared.ExitPollSeats())
+	state.SeedDistrictWinners(prepared.ExitPollDistrictWinners())
+	state.SeedExitVotes(prepared.ExitPollVotes())
 
 	fmt.Printf("=== Live Election Night: %s ===\n", scenario.Name)
-	reports := sim.StreamElection(context.Background(), regions, parties, cfg)
+	reports := prepared.Stream(context.Background())
 
 	for rep := range reports {
 		state.Apply(rep)
