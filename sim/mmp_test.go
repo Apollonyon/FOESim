@@ -100,10 +100,10 @@ func TestAllocateNationalSeats_MMPFixed_Zweitstimmendeckung(t *testing.T) {
 	}
 	districtFirstVotes := map[string]map[string]map[string]int{
 		"by": {
-			"by-1": {"cdu": 600, "spd": 400}, // 60%
-			"by-2": {"cdu": 550, "spd": 450}, // 55%
-			"by-3": {"cdu": 520, "spd": 480}, // 52%
-			"by-4": {"cdu": 500, "spd": 500 - 10}, // ~50.5%
+			"by-1": {"cdu": 600, "spd": 400},             // 60%
+			"by-2": {"cdu": 550, "spd": 450},             // 55%
+			"by-3": {"cdu": 520, "spd": 480},             // 52%
+			"by-4": {"cdu": 500, "spd": 500 - 10},        // ~50.5%
 			"by-5": {"cdu": 420, "spd": 380, "grn": 200}, // 42% -> weak
 			"by-6": {"cdu": 360, "spd": 340, "grn": 300}, // 36% -> weakest
 		},

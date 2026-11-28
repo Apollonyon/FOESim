@@ -607,34 +607,34 @@ type exitPollPayload struct {
 }
 
 type precinctPayload struct {
-	Report             sim.PrecinctReport           `json:"report"`
-	RegionVotes        map[string]int               `json:"region_votes"`
-	RegionFirstVotes   map[string]int               `json:"region_first_votes,omitempty"`
-	RegionSeats        map[string]int               `json:"region_seats"`
-	AllRegionSeats     map[string]map[string]int    `json:"all_region_seats,omitempty"`
-	DistrictWinners    map[string]string            `json:"district_winners,omitempty"`
-	UncoveredDistricts map[string][]string          `json:"uncovered_districts,omitempty"`
-	NationalRunoff     *sim.RunoffResult            `json:"national_runoff,omitempty"`
-	RegionRunoff       *sim.RunoffResult            `json:"region_runoff,omitempty"`
-	DistrictRunoff     *sim.RunoffResult            `json:"district_runoff,omitempty"`
-	STVRounds          []sim.STVRound               `json:"stv_rounds,omitempty"`
-	EUSeats            *map[string]int              `json:"eu_seats,omitempty"`
-	Coalitions         []sim.Coalition              `json:"coalitions,omitempty"`
-	ReportedPrecincts  int                          `json:"reported_precincts"`
-	TotalPrecincts     int                          `json:"total_precincts"`
-	CountedPct         float64                      `json:"counted_pct"`
+	Report             sim.PrecinctReport        `json:"report"`
+	RegionVotes        map[string]int            `json:"region_votes"`
+	RegionFirstVotes   map[string]int            `json:"region_first_votes,omitempty"`
+	RegionSeats        map[string]int            `json:"region_seats"`
+	AllRegionSeats     map[string]map[string]int `json:"all_region_seats,omitempty"`
+	DistrictWinners    map[string]string         `json:"district_winners,omitempty"`
+	UncoveredDistricts map[string][]string       `json:"uncovered_districts,omitempty"`
+	NationalRunoff     *sim.RunoffResult         `json:"national_runoff,omitempty"`
+	RegionRunoff       *sim.RunoffResult         `json:"region_runoff,omitempty"`
+	DistrictRunoff     *sim.RunoffResult         `json:"district_runoff,omitempty"`
+	STVRounds          []sim.STVRound            `json:"stv_rounds,omitempty"`
+	EUSeats            *map[string]int           `json:"eu_seats,omitempty"`
+	Coalitions         []sim.Coalition           `json:"coalitions,omitempty"`
+	ReportedPrecincts  int                       `json:"reported_precincts"`
+	TotalPrecincts     int                       `json:"total_precincts"`
+	CountedPct         float64                   `json:"counted_pct"`
 }
 
 type completePayload struct {
-	ReportedPrecincts  int                                  `json:"reported_precincts"`
-	TotalPrecincts     int                                  `json:"total_precincts"`
-	EUSeats            map[string]int                       `json:"eu_seats,omitempty"`
-	RegionSeats        map[string]map[string]int            `json:"region_seats,omitempty"`
-	Coalitions         []sim.Coalition                      `json:"coalitions,omitempty"`
-	UncoveredDistricts map[string][]string                  `json:"uncovered_districts,omitempty"`
-	NationalRunoff     *sim.RunoffResult                    `json:"national_runoff,omitempty"`
-	RegionRunoffs      map[string]sim.RunoffResult          `json:"region_runoffs,omitempty"`
-	STVTraces          map[string][]sim.STVRound            `json:"stv_traces,omitempty"`
+	ReportedPrecincts  int                         `json:"reported_precincts"`
+	TotalPrecincts     int                         `json:"total_precincts"`
+	EUSeats            map[string]int              `json:"eu_seats,omitempty"`
+	RegionSeats        map[string]map[string]int   `json:"region_seats,omitempty"`
+	Coalitions         []sim.Coalition             `json:"coalitions,omitempty"`
+	UncoveredDistricts map[string][]string         `json:"uncovered_districts,omitempty"`
+	NationalRunoff     *sim.RunoffResult           `json:"national_runoff,omitempty"`
+	RegionRunoffs      map[string]sim.RunoffResult `json:"region_runoffs,omitempty"`
+	STVTraces          map[string][]sim.STVRound   `json:"stv_traces,omitempty"`
 }
 
 func (s *Server) handleStream(w http.ResponseWriter, r *http.Request) {

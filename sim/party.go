@@ -5,11 +5,11 @@ const NonInscritsID = "ni"
 
 // Party represents a political party competing in a region or across Europe.
 type Party struct {
-	ID        string    `json:"id"`
-	Name      string    `json:"name"`
-	ShortName string    `json:"short_name"`
-	Color     string    `json:"color"`
-	Position  PolicyVec `json:"position"`
+	ID              string    `json:"id"`
+	Name            string    `json:"name"`
+	ShortName       string    `json:"short_name"`
+	Color           string    `json:"color"`
+	Position        PolicyVec `json:"position"`
 	Appeal          float64   `json:"appeal"`
 	GroupID         string    `json:"group_id,omitempty"`
 	ExemptThreshold bool      `json:"exempt_threshold,omitempty"` // national minority exemption (e.g. SSW in Germany)
